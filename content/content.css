@@ -1,0 +1,23 @@
+.retrotube-canvas {
+  position: absolute !important;
+  z-index: 1 !important;
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: #000 !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  opacity: 1 !important;
+  pointer-events: none !important;
+  visibility: visible !important;
+}
+
+.retrotube-canvas[hidden] {
+  display: none !important;
+}
+
+video.retrotube-source-hidden {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}

@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "RetroTube Shaders",
+  "version": "0.3.0",
+  "description": "Apply real RetroArch GLSL, Slang, and Cg shader presets to YouTube videos.",
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "RetroTube Shaders",
+    "default_popup": "popup/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://m.youtube.com/*"
+      ],
+      "css": ["content/content.css"],
+      "js": [
+        "shared/retroarch-presets.generated.js",
+        "shared/slang-presets.generated.js",
+        "shared/cg-presets.generated.js",
+        "shared/presets.js",
+        "content/shaders.js",
+        "content/retroarch.js",
+        "content/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["presets/glsl/*", "presets/slang/*", "presets/slang-webgl/*", "presets/cg/*", "presets/cg-webgl/*"],
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://m.youtube.com/*"
+      ]
+    }
+  ]
+}

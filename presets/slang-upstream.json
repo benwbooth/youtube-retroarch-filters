@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "source": "https://github.com/libretro/slang-shaders",
+  "commit": "3b0d6aa1d134a168478cd9c904a866d969f8882b",
+  "commitDate": "2026-07-15T11:44:30-05:00",
+  "totals": {
+    "trackedFiles": 5065,
+    "presets": 2542,
+    "runnablePresets": 2536,
+    "nonPresetFragments": 6,
+    "shaders": 1636,
+    "bytes": 70664238,
+    "categories": 36
+  },
+  "declarations": {
+    "presetReferences": 691
+  },
+  "nonPresetFragments": [
+    "bezel/koko-aio/Presets_HiresGames_Fast/refs/bezel-dark.slangp",
+    "bezel/koko-aio/Presets_HiresGames_Fast/refs/deconvergence-std.slangp",
+    "bezel/koko-aio/Presets_HiresGames_Fast/refs/leds_on_1084s.slangp",
+    "bezel/koko-aio/refs/bezel-dark.slangp",
+    "bezel/koko-aio/refs/deconvergence-std.slangp",
+    "bezel/koko-aio/refs/leds_on_1084s.slangp"
+  ],
+  "verification": {
+    "convertedShaders": 1334,
+    "parsed": 2536,
+    "compiled": 2536,
+    "rendered": 2536
+  }
+}

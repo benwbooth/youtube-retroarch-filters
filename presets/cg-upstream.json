@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "source": "https://github.com/libretro/common-shaders",
+  "commit": "9c0d839a19651dffc9898da7673574a20fb39415",
+  "commitDate": "2026-04-11T11:11:07-05:00",
+  "totals": {
+    "trackedFiles": 1353,
+    "presets": 602,
+    "shaders": 577,
+    "bytes": 17221767,
+    "categories": 36
+  },
+  "declarations": {
+    "externalTextures": 149,
+    "presetReferences": 0
+  },
+  "verification": {
+    "parsed": 602,
+    "compiled": 602,
+    "rendered": 602
+  }
+}

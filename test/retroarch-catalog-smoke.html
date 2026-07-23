@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>RetroTube RetroArch catalog smoke test</title>
+    <link rel="stylesheet" href="../content/content.css">
+    <style>
+      #player {
+        position: relative;
+        width: 320px;
+        height: 180px;
+        background: black;
+      }
+
+      video {
+        position: absolute;
+        inset: 0;
+        width: 320px;
+        height: 180px;
+      }
+    </style>
+  </head>
+  <body data-result="running">
+    <p id="result">RUNNING</p>
+    <div id="player"><video muted autoplay></video></div>
+    <script src="retroarch-catalog-smoke-setup.js"></script>
+    <script src="../shared/retroarch-presets.generated.js"></script>
+    <script src="../shared/slang-presets.generated.js"></script>
+    <script src="../shared/cg-presets.generated.js"></script>
+    <script src="../shared/presets.js"></script>
+    <script src="../content/shaders.js"></script>
+    <script src="../content/retroarch.js"></script>
+    <script src="../content/content.js"></script>
+    <script src="retroarch-catalog-smoke-assert.js"></script>
+  </body>
+</html>

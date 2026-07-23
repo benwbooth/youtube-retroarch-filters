@@ -1,0 +1,411 @@
+// glslf output by Cg compiler
+// cgc version 3.1.0013, build date Apr 24 2012
+// command line args: -profile glslf -DPARAMETER_UNIFORM=1 -I /home/ben/src/youtube-retroarch-filters/presets/cg/xbr/shaders/super-xbr -I /home/ben/src/youtube-retroarch-filters/presets/cg
+// source file: xbr/shaders/super-xbr/custom-jinc2-sharper.cg
+//vendor NVIDIA Corporation
+//version 3.1.0.13
+//profile glslf
+//program main_fragment
+//semantic main_fragment.s_p : TEXUNIT0
+//semantic main_fragment.IN
+//semantic JINC2_WINDOW_SINC
+//semantic JINC2_SINC
+//semantic JINC2_AR_STRENGTH
+//var sampler2D s_p : TEXUNIT0 : _s_p1 0 : 1 : 1
+//var float2 IN.video_size :  :  : 2 : 0
+//var float2 IN.texture_size :  : _IN1._texture_size : 2 : 1
+//var float2 IN.output_size :  :  : 2 : 0
+//var float IN.frame_count :  :  : 2 : 0
+//var float IN.frame_direction :  :  : 2 : 0
+//var float IN.frame_rotation :  :  : 2 : 0
+//var float JINC2_WINDOW_SINC :  : _JINC2_WINDOW_SINC : -1 : 1
+//var float JINC2_SINC :  : _JINC2_SINC : -1 : 1
+//var float JINC2_AR_STRENGTH :  : _JINC2_AR_STRENGTH : -1 : 1
+//var float4 VAR.color : $vin.COLOR :  : 0 : 0
+//var float2 VAR.texCoord : $vin.TEXCOORD0 : TEXCOORD0 : 0 : 1
+//var float4 main_fragment : $vout.COLOR : COL : -1 : 1
+
+#version 110
+
+struct input {
+    vec2 _video_size;
+    vec2 _texture_size;
+    vec2 _output_size;
+    float _frame_count;
+    float _frame_direction;
+    float _frame_rotation;
+};
+
+struct out_vertex {
+    vec4 _color1;
+    vec2 _texCoord;
+};
+
+vec4 _ret_0;
+vec3 _TMP50;
+vec3 _TMP49;
+vec3 _TMP48;
+vec3 _TMP47;
+vec3 _TMP46;
+vec4 _TMP42;
+vec4 _TMP41;
+vec4 _TMP40;
+vec4 _TMP39;
+vec4 _TMP38;
+float _TMP37;
+vec4 _TMP32;
+vec4 _TMP31;
+vec4 _TMP30;
+vec4 _TMP29;
+vec4 _TMP28;
+vec4 _TMP27;
+vec4 _TMP26;
+vec4 _TMP25;
+vec4 _TMP24;
+vec4 _TMP23;
+vec4 _TMP22;
+vec4 _TMP21;
+vec4 _TMP20;
+vec4 _TMP19;
+vec4 _TMP18;
+vec4 _TMP17;
+vec4 _TMP45;
+vec4 _TMP44;
+float _TMP55;
+float _TMP54;
+float _TMP53;
+float _TMP52;
+float _TMP43;
+float _TMP51;
+vec2 _TMP0;
+uniform sampler2D _s_p1;
+uniform input _IN1;
+vec2 _x0068;
+float _TMP69;
+vec2 _v0070;
+vec2 _pt20070;
+float _TMP77;
+vec2 _v0078;
+vec2 _pt20078;
+float _TMP85;
+vec2 _v0086;
+vec2 _pt20086;
+float _TMP93;
+vec2 _v0094;
+vec2 _pt20094;
+vec4 _x0102;
+vec4 _res0102;
+vec4 _x0104;
+vec4 _x0114;
+float _TMP123;
+vec2 _v0124;
+vec2 _pt20124;
+float _TMP131;
+vec2 _v0132;
+float _TMP139;
+vec2 _v0140;
+vec2 _pt20140;
+float _TMP147;
+vec2 _v0148;
+vec2 _pt20148;
+vec4 _x0156;
+vec4 _res0156;
+vec4 _x0158;
+vec4 _x0168;
+float _TMP177;
+vec2 _v0178;
+vec2 _pt20178;
+float _TMP185;
+vec2 _v0186;
+vec2 _pt20186;
+float _TMP193;
+vec2 _v0194;
+vec2 _pt20194;
+float _TMP201;
+vec2 _v0202;
+vec2 _pt20202;
+vec4 _x0210;
+vec4 _res0210;
+vec4 _x0212;
+vec4 _x0222;
+float _TMP231;
+vec2 _v0232;
+vec2 _pt20232;
+float _TMP239;
+vec2 _v0240;
+vec2 _pt20240;
+float _TMP247;
+vec2 _v0248;
+vec2 _pt20248;
+float _TMP255;
+vec2 _v0256;
+vec2 _pt20256;
+vec4 _x0264;
+vec4 _res0264;
+vec4 _x0266;
+vec4 _x0276;
+vec2 _c0286;
+vec2 _c0288;
+vec2 _c0290;
+vec2 _c0292;
+vec2 _c0294;
+vec2 _c0298;
+vec2 _c0300;
+vec2 _c0302;
+vec2 _c0304;
+vec2 _c0306;
+vec2 _c0308;
+vec2 _c0310;
+vec2 _c0312;
+vec2 _c0314;
+vec2 _c0316;
+vec3 _r0318;
+vec3 _r0320;
+vec3 _r0322;
+vec3 _r0324;
+vec4 _r0326;
+vec2 _c0340;
+vec2 _c0342;
+vec2 _c0344;
+vec2 _c0346;
+vec3 _TMP347;
+vec3 _TMP355;
+vec3 _TMP367;
+uniform float _JINC2_WINDOW_SINC;
+uniform float _JINC2_SINC;
+uniform float _JINC2_AR_STRENGTH;
+
+ // main procedure, the original name was main_fragment
+void main()
+{
+
+    vec3 _color;
+    vec2 _dx;
+    vec2 _dy;
+    vec2 _pc;
+    vec2 _tc;
+    vec3 _min_sample;
+    vec3 _max_sample;
+
+    _pc = gl_TexCoord[0].xy*_IN1._texture_size;
+    _x0068 = _pc - vec2( 5.00000000E-01, 5.00000000E-01);
+    _TMP0 = floor(_x0068);
+    _tc = _TMP0 + vec2( 5.00000000E-01, 5.00000000E-01);
+    _pt20070 = (_tc - vec2( 1.00000000E+00, 0.00000000E+00)) - vec2( 0.00000000E+00, 1.00000000E+00);
+    _v0070 = _pt20070 - _pc;
+    _TMP43 = dot(_v0070, _v0070);
+    _TMP51 = inversesqrt(_TMP43);
+    _TMP69 = 1.00000000E+00/_TMP51;
+    _pt20078 = _tc - vec2( 0.00000000E+00, 1.00000000E+00);
+    _v0078 = _pt20078 - _pc;
+    _TMP43 = dot(_v0078, _v0078);
+    _TMP51 = inversesqrt(_TMP43);
+    _TMP77 = 1.00000000E+00/_TMP51;
+    _pt20086 = (_tc + vec2( 1.00000000E+00, 0.00000000E+00)) - vec2( 0.00000000E+00, 1.00000000E+00);
+    _v0086 = _pt20086 - _pc;
+    _TMP43 = dot(_v0086, _v0086);
+    _TMP51 = inversesqrt(_TMP43);
+    _TMP85 = 1.00000000E+00/_TMP51;
+    _pt20094 = (_tc + vec2( 2.00000000E+00, 0.00000000E+00)) - vec2( 0.00000000E+00, 1.00000000E+00);
+    _v0094 = _pt20094 - _pc;
+    _TMP43 = dot(_v0094, _v0094);
+    _TMP51 = inversesqrt(_TMP43);
+    _TMP93 = 1.00000000E+00/_TMP51;
+    _x0102 = vec4(_TMP69, _TMP77, _TMP85, _TMP93);
+    _x0104 = _x0102*(_JINC2_WINDOW_SINC*3.14159274E+00);
+    _TMP52 = sin(_x0104.x);
+    _TMP53 = sin(_x0104.y);
+    _TMP54 = sin(_x0104.z);
+    _TMP55 = sin(_x0104.w);
+    _TMP44 = vec4(_TMP52, _TMP53, _TMP54, _TMP55);
+    _x0114 = _x0102*(_JINC2_SINC*3.14159274E+00);
+    _TMP52 = sin(_x0114.x);
+    _TMP53 = sin(_x0114.y);
+    _TMP54 = sin(_x0114.z);
+    _TMP55 = sin(_x0114.w);
+    _TMP45 = vec4(_TMP52, _TMP53, _TMP54, _TMP55);
+    _res0102 = vec4(_x0102.x == 0.00000000E+00 ? _JINC2_WINDOW_SINC*3.14159274E+00*_JINC2_SINC*3.14159274E+00 : ((_TMP44*_TMP45)/(_x0102*_x0102)).x, _x0102.y == 0.00000000E+00 ? _JINC2_WINDOW_SINC*3.14159274E+00*_JINC2_SINC*3.14159274E+00 : ((_TMP44*_TMP45)/(_x0102*_x0102)).y, _x0102.z == 0.00000000E+00 ? _JINC2_WINDOW_SINC*3.14159274E+00*_JINC2_SINC*3.14159274E+00 : ((_TMP44*_TMP45)/(_x0102*_x0102)).z, _x0102.w == 0.00000000E+00 ? _JINC2_WINDOW_SINC*3.14159274E+00*_JINC2_SINC*3.14159274E+00 : ((_TMP44*_TMP45)/(_x0102*_x0102)).w);
+    _pt20124 = _tc - vec2( 1.00000000E+00, 0.00000000E+00);
+    _v0124 = _pt20124 - _pc;
+    _TMP43 = dot(_v0124, _v0124);
+    _TMP51 = inversesqrt(_TMP43);
+    _TMP123 = 1.00000000E+00/_TMP51;
+    _v0132 = _tc - _pc;
+    _TMP43 = dot(_v0132, _v0132);
+    _TMP51 = inversesqrt(_TMP43);
+    _TMP131 = 1.00000000E+00/_TMP51;
+    _pt20140 = _tc + vec2( 1.00000000E+00, 0.00000000E+00);
+    _v0140 = _pt20140 - _pc;
+    _TMP43 = dot(_v0140, _v0140);
+    _TMP51 = inversesqrt(_TMP43);
+    _TMP139 = 1.00000000E+00/_TMP51;
+    _pt20148 = _tc + vec2( 2.00000000E+00, 0.00000000E+00);
+    _v0148 = _pt20148 - _pc;
+    _TMP43 = dot(_v0148, _v0148);
+    _TMP51 = inversesqrt(_TMP43);
+    _TMP147 = 1.00000000E+00/_TMP51;
+    _x0156 = vec4(_TMP123, _TMP131, _TMP139, _TMP147);
+    _x0158 = _x0156*(_JINC2_WINDOW_SINC*3.14159274E+00);
+    _TMP52 = sin(_x0158.x);
+    _TMP53 = sin(_x0158.y);
+    _TMP54 = sin(_x0158.z);
+    _TMP55 = sin(_x0158.w);
+    _TMP44 = vec4(_TMP52, _TMP53, _TMP54, _TMP55);
+    _x0168 = _x0156*(_JINC2_SINC*3.14159274E+00);
+    _TMP52 = sin(_x0168.x);
+    _TMP53 = sin(_x0168.y);
+    _TMP54 = sin(_x0168.z);
+    _TMP55 = sin(_x0168.w);
+    _TMP45 = vec4(_TMP52, _TMP53, _TMP54, _TMP55);
+    _res0156 = vec4(_x0156.x == 0.00000000E+00 ? _JINC2_WINDOW_SINC*3.14159274E+00*_JINC2_SINC*3.14159274E+00 : ((_TMP44*_TMP45)/(_x0156*_x0156)).x, _x0156.y == 0.00000000E+00 ? _JINC2_WINDOW_SINC*3.14159274E+00*_JINC2_SINC*3.14159274E+00 : ((_TMP44*_TMP45)/(_x0156*_x0156)).y, _x0156.z == 0.00000000E+00 ? _JINC2_WINDOW_SINC*3.14159274E+00*_JINC2_SINC*3.14159274E+00 : ((_TMP44*_TMP45)/(_x0156*_x0156)).z, _x0156.w == 0.00000000E+00 ? _JINC2_WINDOW_SINC*3.14159274E+00*_JINC2_SINC*3.14159274E+00 : ((_TMP44*_TMP45)/(_x0156*_x0156)).w);
+    _pt20178 = (_tc - vec2( 1.00000000E+00, 0.00000000E+00)) + vec2( 0.00000000E+00, 1.00000000E+00);
+    _v0178 = _pt20178 - _pc;
+    _TMP43 = dot(_v0178, _v0178);
+    _TMP51 = inversesqrt(_TMP43);
+    _TMP177 = 1.00000000E+00/_TMP51;
+    _pt20186 = _tc + vec2( 0.00000000E+00, 1.00000000E+00);
+    _v0186 = _pt20186 - _pc;
+    _TMP43 = dot(_v0186, _v0186);
+    _TMP51 = inversesqrt(_TMP43);
+    _TMP185 = 1.00000000E+00/_TMP51;
+    _pt20194 = _tc + vec2( 1.00000000E+00, 0.00000000E+00) + vec2( 0.00000000E+00, 1.00000000E+00);
+    _v0194 = _pt20194 - _pc;
+    _TMP43 = dot(_v0194, _v0194);
+    _TMP51 = inversesqrt(_TMP43);
+    _TMP193 = 1.00000000E+00/_TMP51;
+    _pt20202 = _tc + vec2( 2.00000000E+00, 0.00000000E+00) + vec2( 0.00000000E+00, 1.00000000E+00);
+    _v0202 = _pt20202 - _pc;
+    _TMP43 = dot(_v0202, _v0202);
+    _TMP51 = inversesqrt(_TMP43);
+    _TMP201 = 1.00000000E+00/_TMP51;
+    _x0210 = vec4(_TMP177, _TMP185, _TMP193, _TMP201);
+    _x0212 = _x0210*(_JINC2_WINDOW_SINC*3.14159274E+00);
+    _TMP52 = sin(_x0212.x);
+    _TMP53 = sin(_x0212.y);
+    _TMP54 = sin(_x0212.z);
+    _TMP55 = sin(_x0212.w);
+    _TMP44 = vec4(_TMP52, _TMP53, _TMP54, _TMP55);
+    _x0222 = _x0210*(_JINC2_SINC*3.14159274E+00);
+    _TMP52 = sin(_x0222.x);
+    _TMP53 = sin(_x0222.y);
+    _TMP54 = sin(_x0222.z);
+    _TMP55 = sin(_x0222.w);
+    _TMP45 = vec4(_TMP52, _TMP53, _TMP54, _TMP55);
+    _res0210 = vec4(_x0210.x == 0.00000000E+00 ? _JINC2_WINDOW_SINC*3.14159274E+00*_JINC2_SINC*3.14159274E+00 : ((_TMP44*_TMP45)/(_x0210*_x0210)).x, _x0210.y == 0.00000000E+00 ? _JINC2_WINDOW_SINC*3.14159274E+00*_JINC2_SINC*3.14159274E+00 : ((_TMP44*_TMP45)/(_x0210*_x0210)).y, _x0210.z == 0.00000000E+00 ? _JINC2_WINDOW_SINC*3.14159274E+00*_JINC2_SINC*3.14159274E+00 : ((_TMP44*_TMP45)/(_x0210*_x0210)).z, _x0210.w == 0.00000000E+00 ? _JINC2_WINDOW_SINC*3.14159274E+00*_JINC2_SINC*3.14159274E+00 : ((_TMP44*_TMP45)/(_x0210*_x0210)).w);
+    _pt20232 = (_tc - vec2( 1.00000000E+00, 0.00000000E+00)) + vec2( 0.00000000E+00, 2.00000000E+00);
+    _v0232 = _pt20232 - _pc;
+    _TMP43 = dot(_v0232, _v0232);
+    _TMP51 = inversesqrt(_TMP43);
+    _TMP231 = 1.00000000E+00/_TMP51;
+    _pt20240 = _tc + vec2( 0.00000000E+00, 2.00000000E+00);
+    _v0240 = _pt20240 - _pc;
+    _TMP43 = dot(_v0240, _v0240);
+    _TMP51 = inversesqrt(_TMP43);
+    _TMP239 = 1.00000000E+00/_TMP51;
+    _pt20248 = _tc + vec2( 1.00000000E+00, 0.00000000E+00) + vec2( 0.00000000E+00, 2.00000000E+00);
+    _v0248 = _pt20248 - _pc;
+    _TMP43 = dot(_v0248, _v0248);
+    _TMP51 = inversesqrt(_TMP43);
+    _TMP247 = 1.00000000E+00/_TMP51;
+    _pt20256 = _tc + vec2( 2.00000000E+00, 0.00000000E+00) + vec2( 0.00000000E+00, 2.00000000E+00);
+    _v0256 = _pt20256 - _pc;
+    _TMP43 = dot(_v0256, _v0256);
+    _TMP51 = inversesqrt(_TMP43);
+    _TMP255 = 1.00000000E+00/_TMP51;
+    _x0264 = vec4(_TMP231, _TMP239, _TMP247, _TMP255);
+    _x0266 = _x0264*(_JINC2_WINDOW_SINC*3.14159274E+00);
+    _TMP52 = sin(_x0266.x);
+    _TMP53 = sin(_x0266.y);
+    _TMP54 = sin(_x0266.z);
+    _TMP55 = sin(_x0266.w);
+    _TMP44 = vec4(_TMP52, _TMP53, _TMP54, _TMP55);
+    _x0276 = _x0264*(_JINC2_SINC*3.14159274E+00);
+    _TMP52 = sin(_x0276.x);
+    _TMP53 = sin(_x0276.y);
+    _TMP54 = sin(_x0276.z);
+    _TMP55 = sin(_x0276.w);
+    _TMP45 = vec4(_TMP52, _TMP53, _TMP54, _TMP55);
+    _res0264 = vec4(_x0264.x == 0.00000000E+00 ? _JINC2_WINDOW_SINC*3.14159274E+00*_JINC2_SINC*3.14159274E+00 : ((_TMP44*_TMP45)/(_x0264*_x0264)).x, _x0264.y == 0.00000000E+00 ? _JINC2_WINDOW_SINC*3.14159274E+00*_JINC2_SINC*3.14159274E+00 : ((_TMP44*_TMP45)/(_x0264*_x0264)).y, _x0264.z == 0.00000000E+00 ? _JINC2_WINDOW_SINC*3.14159274E+00*_JINC2_SINC*3.14159274E+00 : ((_TMP44*_TMP45)/(_x0264*_x0264)).z, _x0264.w == 0.00000000E+00 ? _JINC2_WINDOW_SINC*3.14159274E+00*_JINC2_SINC*3.14159274E+00 : ((_TMP44*_TMP45)/(_x0264*_x0264)).w);
+    _dx = vec2( 1.00000000E+00, 0.00000000E+00)/_IN1._texture_size;
+    _dy = vec2( 0.00000000E+00, 1.00000000E+00)/_IN1._texture_size;
+    _tc = _tc/_IN1._texture_size;
+    _c0286 = (_tc - _dx) - _dy;
+    _TMP17 = texture2D(_s_p1, _c0286);
+    _c0288 = _tc - _dy;
+    _TMP18 = texture2D(_s_p1, _c0288);
+    _c0290 = (_tc + _dx) - _dy;
+    _TMP19 = texture2D(_s_p1, _c0290);
+    _c0292 = (_tc + 2.00000000E+00*_dx) - _dy;
+    _TMP20 = texture2D(_s_p1, _c0292);
+    _c0294 = _tc - _dx;
+    _TMP21 = texture2D(_s_p1, _c0294);
+    _TMP22 = texture2D(_s_p1, _tc);
+    _c0298 = _tc + _dx;
+    _TMP23 = texture2D(_s_p1, _c0298);
+    _c0300 = _tc + 2.00000000E+00*_dx;
+    _TMP24 = texture2D(_s_p1, _c0300);
+    _c0302 = (_tc - _dx) + _dy;
+    _TMP25 = texture2D(_s_p1, _c0302);
+    _c0304 = _tc + _dy;
+    _TMP26 = texture2D(_s_p1, _c0304);
+    _c0306 = _tc + _dx + _dy;
+    _TMP27 = texture2D(_s_p1, _c0306);
+    _c0308 = _tc + 2.00000000E+00*_dx + _dy;
+    _TMP28 = texture2D(_s_p1, _c0308);
+    _c0310 = (_tc - _dx) + 2.00000000E+00*_dy;
+    _TMP29 = texture2D(_s_p1, _c0310);
+    _c0312 = _tc + 2.00000000E+00*_dy;
+    _TMP30 = texture2D(_s_p1, _c0312);
+    _c0314 = _tc + _dx + 2.00000000E+00*_dy;
+    _TMP31 = texture2D(_s_p1, _c0314);
+    _c0316 = _tc + 2.00000000E+00*_dx + 2.00000000E+00*_dy;
+    _TMP32 = texture2D(_s_p1, _c0316);
+    _r0318 = _res0102.x*_TMP17.xyz;
+    _r0318 = _r0318 + _res0102.y*_TMP18.xyz;
+    _r0318 = _r0318 + _res0102.z*_TMP19.xyz;
+    _r0318 = _r0318 + _res0102.w*_TMP20.xyz;
+    _r0320 = _res0156.x*_TMP21.xyz;
+    _r0320 = _r0320 + _res0156.y*_TMP22.xyz;
+    _r0320 = _r0320 + _res0156.z*_TMP23.xyz;
+    _r0320 = _r0320 + _res0156.w*_TMP24.xyz;
+    _color = _r0318 + _r0320;
+    _r0322 = _res0210.x*_TMP25.xyz;
+    _r0322 = _r0322 + _res0210.y*_TMP26.xyz;
+    _r0322 = _r0322 + _res0210.z*_TMP27.xyz;
+    _r0322 = _r0322 + _res0210.w*_TMP28.xyz;
+    _color = _color + _r0322;
+    _r0324 = _res0264.x*_TMP29.xyz;
+    _r0324 = _r0324 + _res0264.y*_TMP30.xyz;
+    _r0324 = _r0324 + _res0264.z*_TMP31.xyz;
+    _r0324 = _r0324 + _res0264.w*_TMP32.xyz;
+    _color = _color + _r0324;
+    _r0326.x = dot(_res0102, vec4( 1.00000000E+00, 1.00000000E+00, 1.00000000E+00, 1.00000000E+00));
+    _r0326.y = dot(_res0156, vec4( 1.00000000E+00, 1.00000000E+00, 1.00000000E+00, 1.00000000E+00));
+    _r0326.z = dot(_res0210, vec4( 1.00000000E+00, 1.00000000E+00, 1.00000000E+00, 1.00000000E+00));
+    _r0326.w = dot(_res0264, vec4( 1.00000000E+00, 1.00000000E+00, 1.00000000E+00, 1.00000000E+00));
+    _TMP37 = dot(_r0326, vec4( 1.00000000E+00, 1.00000000E+00, 1.00000000E+00, 1.00000000E+00));
+    _color = _color/_TMP37;
+    _TMP38 = texture2D(_s_p1, gl_TexCoord[0].xy);
+    _c0340 = gl_TexCoord[0].xy + _dx;
+    _TMP39 = texture2D(_s_p1, _c0340);
+    _c0342 = gl_TexCoord[0].xy - _dx;
+    _TMP40 = texture2D(_s_p1, _c0342);
+    _c0344 = gl_TexCoord[0].xy + _dy;
+    _TMP41 = texture2D(_s_p1, _c0344);
+    _c0346 = gl_TexCoord[0].xy - _dy;
+    _TMP42 = texture2D(_s_p1, _c0346);
+    _TMP46 = min(_TMP41.xyz, _TMP42.xyz);
+    _TMP47 = min(_TMP40.xyz, _TMP46);
+    _TMP347 = min(_TMP39.xyz, _TMP47);
+    _TMP48 = max(_TMP41.xyz, _TMP42.xyz);
+    _TMP49 = max(_TMP40.xyz, _TMP48);
+    _TMP355 = max(_TMP39.xyz, _TMP49);
+    _min_sample = min(_TMP347, _TMP38.xyz);
+    _max_sample = max(_TMP355, _TMP38.xyz);
+    _TMP50 = min(_max_sample, _color);
+    _TMP367 = max(_min_sample, _TMP50);
+    _color = _color + _JINC2_AR_STRENGTH*(_TMP367 - _color);
+    _ret_0 = vec4(_color.x, _color.y, _color.z, 1.00000000E+00);
+    gl_FragColor = _ret_0;
+    return;
+} // main end

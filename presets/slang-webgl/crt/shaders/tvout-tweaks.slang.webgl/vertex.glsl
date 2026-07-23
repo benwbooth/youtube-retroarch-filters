@@ -1,0 +1,39 @@
+#version 300 es
+
+struct UBO
+{
+    mat4 MVP;
+};
+
+uniform UBO global;
+
+struct Push
+{
+    vec4 SourceSize;
+    vec4 OriginalSize;
+    vec4 OutputSize;
+    uint FrameCount;
+    float TVOUT_RESOLUTION;
+    float TVOUT_COMPOSITE_CONNECTION;
+    float TVOUT_TV_COLOR_LEVELS;
+    float TVOUT_RESOLUTION_Y;
+    float TVOUT_RESOLUTION_I;
+    float TVOUT_RESOLUTION_Q;
+};
+
+uniform Push params;
+
+layout(location = 0) in vec4 Position;
+out vec2 vTexCoord;
+layout(location = 1) in vec2 TexCoord;
+mat3 RGB_to_YIQ;
+mat3 YIQ_to_RGB;
+
+void main()
+{
+    RGB_to_YIQ = mat3(vec3(0.2989999949932098388671875, 0.58700001239776611328125, 0.114000000059604644775390625), vec3(0.595715999603271484375, -0.2744530141353607177734375, -0.3212629854679107666015625), vec3(0.211456000804901123046875, -0.52259099483489990234375, 0.311134994029998779296875));
+    YIQ_to_RGB = mat3(vec3(1.0, 0.9563000202178955078125, 0.620999991893768310546875), vec3(1.0, -0.2721000015735626220703125, -0.64740002155303955078125), vec3(1.0, -1.10699999332427978515625, 1.70459997653961181640625));
+    gl_Position = global.MVP * Position;
+    vTexCoord = TexCoord;
+}
+

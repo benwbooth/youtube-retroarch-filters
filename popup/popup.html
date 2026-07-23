@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RetroTube Shaders</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <p class="eyebrow">VIDEO SHADER</p>
+          <div class="title-row">
+            <h1>RetroTube</h1>
+            <span id="version" class="version" aria-label="Extension version"></span>
+          </div>
+        </div>
+        <label class="power" title="Enable shader">
+          <input id="enabled" type="checkbox">
+          <span class="power-track" aria-hidden="true"><span></span></span>
+          <span class="sr-only">Enable shader</span>
+        </label>
+      </header>
+
+      <div class="screen" aria-hidden="true">
+        <div class="screen-glow"></div>
+        <div class="scanlines"></div>
+        <span>RT</span>
+      </div>
+
+      <section class="controls" aria-label="Shader settings">
+        <label class="field" for="preset">
+          <span>Preset</span>
+          <select id="preset"></select>
+        </label>
+
+        <div id="builtin-controls" class="control-group">
+          <label class="field" for="intensity">
+            <span>Effect strength <output id="intensity-value">70%</output></span>
+            <input id="intensity" type="range" min="0" max="100" step="1" value="70">
+          </label>
+
+          <label class="field" for="pixel-size">
+            <span>Pixel size <output id="pixel-size-value">3×</output></span>
+            <input id="pixel-size" type="range" min="1" max="8" step="1" value="3">
+          </label>
+        </div>
+
+        <div id="retroarch-controls" class="control-group" hidden>
+          <label class="field" for="input-height">
+            <span>Virtual source</span>
+            <select id="input-height">
+              <option value="240">240p</option>
+              <option value="224">224p</option>
+              <option value="480">480p</option>
+              <option value="0">Native video</option>
+            </select>
+          </label>
+          <p class="hint">RetroArch shaders expect a low-resolution emulator frame.</p>
+          <div class="parameter-heading">
+            <span>Shader parameters</span>
+            <span id="format-badge" class="format-badge">GLSLP</span>
+          </div>
+          <div id="shader-parameters" class="parameter-list"></div>
+        </div>
+      </section>
+
+      <footer>
+        <p id="status" class="status" role="status"><span></span>Checking YouTube…</p>
+        <button id="reset" type="button">Reset</button>
+      </footer>
+    </main>
+    <script src="../shared/retroarch-presets.generated.js"></script>
+    <script src="../shared/slang-presets.generated.js"></script>
+    <script src="../shared/cg-presets.generated.js"></script>
+    <script src="../shared/presets.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,73 @@
+// glslv output by Cg compiler
+// cgc version 3.1.0013, build date Apr 24 2012
+// command line args: -profile glslv -DPARAMETER_UNIFORM=1 -I /home/ben/src/youtube-retroarch-filters/presets/cg/warp/shaders -I /home/ben/src/youtube-retroarch-filters/presets/cg
+// source file: warp/shaders/dilation.cg
+//vendor NVIDIA Corporation
+//version 3.1.0.13
+//profile glslv
+//program main_vertex
+//semantic main_vertex.modelViewProj
+//semantic main_vertex.IN
+//semantic DILATION_Y_WEIGHT
+//semantic DILATION_U_WEIGHT
+//semantic DILATION_V_WEIGHT
+//var float4x4 modelViewProj :  : _modelViewProj1[0], 4 : 3 : 1
+//var float2 IN.video_size :  :  : 4 : 0
+//var float2 IN.texture_size :  : _IN1._texture_size : 4 : 1
+//var float2 IN.output_size :  :  : 4 : 0
+//var float4 position : $vin.POSITION : ATTR0 : 0 : 1
+//var float4 color : $vin.COLOR : ATTR3 : 1 : 1
+//var float2 texCoord1 : $vin.TEXCOORD0 : ATTR8 : 2 : 1
+//var float4 main_vertex.position : $vout.POSITION : HPOS : -1 : 1
+//var float4 main_vertex.color : $vout.COLOR : COL0 : -1 : 1
+//var float2 main_vertex.texCoord : $vout.TEXCOORD0 : TEX0 : -1 : 1
+//var float4 main_vertex.t2 : $vout.TEXCOORD2 : TEX2 : -1 : 1
+//var float4 main_vertex.t3 : $vout.TEXCOORD3 : TEX3 : -1 : 1
+//var float4 main_vertex.t4 : $vout.TEXCOORD4 : TEX4 : -1 : 1
+
+#version 110
+
+struct input {
+    vec2 _video_size;
+    vec2 _texture_size;
+    vec2 _output_size;
+};
+
+struct out_vertex {
+    vec4 _position2;
+    vec4 _color2;
+    vec2 _texCoord2;
+    vec4 _t2;
+    vec4 _t3;
+    vec4 _t4;
+};
+
+uniform vec4 _modelViewProj1[4];
+uniform input _IN1;
+vec4 _r0006;
+
+ // main procedure, the original name was main_vertex
+void main()
+{
+
+    out_vertex _OUT;
+    vec2 _ps;
+    vec2 _texCoord;
+
+    _r0006.x = dot(_modelViewProj1[0], gl_Vertex);
+    _r0006.y = dot(_modelViewProj1[1], gl_Vertex);
+    _r0006.z = dot(_modelViewProj1[2], gl_Vertex);
+    _r0006.w = dot(_modelViewProj1[3], gl_Vertex);
+    _ps = vec2(1.00000000E+00/_IN1._texture_size.x, 1.00000000E+00/_IN1._texture_size.y);
+    _texCoord = gl_MultiTexCoord0.xy + vec2( 1.00000001E-07, 1.00000001E-07);
+    _OUT._t2 = _texCoord.xxxy + vec4(-_ps.x, 0.00000000E+00, _ps.x, -_ps.y);
+    _OUT._t3 = _texCoord.xxxy + vec4(-_ps.x, 0.00000000E+00, _ps.x, 0.00000000E+00);
+    _OUT._t4 = _texCoord.xxxy + vec4(-_ps.x, 0.00000000E+00, _ps.x, _ps.y);
+    gl_TexCoord[2] = _OUT._t2;
+    gl_TexCoord[0].xy = _texCoord;
+    gl_TexCoord[3] = _OUT._t3;
+    gl_TexCoord[4] = _OUT._t4;
+    gl_Position = _r0006;
+    gl_FrontColor = gl_Color;
+    return;
+} // main end

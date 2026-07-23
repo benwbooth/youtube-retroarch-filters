@@ -1,0 +1,35 @@
+#version 300 es
+
+struct UBO
+{
+    mat4 MVP;
+};
+
+uniform UBO global;
+
+struct Push
+{
+    vec4 OutputSize;
+    vec4 OriginalSize;
+    vec4 SourceSize;
+    float shadow_blur2;
+};
+
+uniform Push registers;
+
+layout(location = 0) in vec4 Position;
+out vec2 vTexCoord;
+layout(location = 1) in vec2 TexCoord;
+out vec2 texel;
+out vec2 lower_bound;
+out vec2 upper_bound;
+
+void main()
+{
+    gl_Position = global.MVP * Position;
+    vTexCoord = TexCoord;
+    texel = registers.SourceSize.zw;
+    lower_bound = vec2(0.0);
+    upper_bound = texel * (registers.OutputSize.xy - vec2(1.0));
+}
+

@@ -1,0 +1,271 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { readFile } from "node:fs/promises";
+import { test } from "node:test";
+import vm from "node:vm";
+
+const root = new URL("../", import.meta.url);
+const manifest = JSON.parse(await readFile(new URL("manifest.json", root), "utf8"));
+const upstream = JSON.parse(await readFile(new URL("presets/glsl-upstream.json", root), "utf8"));
+const slangUpstream = JSON.parse(await readFile(new URL("presets/slang-upstream.json", root), "utf8"));
+const cgUpstream = JSON.parse(await readFile(new URL("presets/cg-upstream.json", root), "utf8"));
+
+async function text(path) {
+  return readFile(new URL(path, root), "utf8");
+}
+
+test("manifest is a narrowly scoped Manifest V3 extension", () => {
+  assert.equal(manifest.manifest_version, 3);
+  assert.deepEqual(manifest.permissions, ["storage"]);
+  assert.deepEqual(manifest.content_scripts[0].matches, [
+    "https://www.youtube.com/*",
+    "https://m.youtube.com/*",
+  ]);
+});
+
+test("every file referenced by the manifest exists", async () => {
+  const referencedFiles = [
+    manifest.action.default_popup,
+    ...manifest.content_scripts.flatMap((entry) => [...entry.css, ...entry.js]),
+  ];
+
+  for (const file of referencedFiles) {
+    assert.ok((await text(file)).length > 0, `${file} should not be empty`);
+  }
+});
+
+test("extension JavaScript parses", () => {
+  for (const file of [
+    "content/shaders.js",
+    "content/retroarch.js",
+    "content/content.js",
+    "shared/presets.js",
+    "popup/popup.js",
+    "test/shader-smoke.js",
+    "test/renderer-smoke-setup.js",
+    "test/retroarch-renderer-smoke-setup.js",
+    "test/retroarch-catalog-smoke-setup.js",
+    "test/retroarch-catalog-smoke-assert.js",
+    "test/renderer-smoke-assert.js",
+  ]) {
+    const result = spawnSync(process.execPath, ["--check", file], {
+      cwd: new URL(root).pathname,
+      encoding: "utf8",
+    });
+    assert.equal(result.status, 0, result.stderr);
+  }
+});
+
+test("popup derives its visible version from the loaded manifest", async () => {
+  const markup = await text("popup/popup.html");
+  const script = await text("popup/popup.js");
+
+  assert.match(markup, /id="version"[^>]*aria-label="Extension version"/);
+  assert.match(script, /chrome\.runtime\.getManifest\(\)\.version/);
+  assert.equal(manifest.version, JSON.parse(await text("package.json")).version);
+});
+
+test("popup loads and labels all three RetroArch catalogs", async () => {
+  const markup = await text("popup/popup.html");
+  const script = await text("popup/popup.js");
+
+  assert.match(markup, /shared\/retroarch-presets\.generated\.js/);
+  assert.match(markup, /shared\/slang-presets\.generated\.js/);
+  assert.match(markup, /shared\/cg-presets\.generated\.js/);
+  assert.match(markup, /id="format-badge"/);
+  assert.match(script, /glslp:\s*"GLSLP"/);
+  assert.match(script, /slangp:\s*"Slang"/);
+  assert.match(script, /cgp:\s*"Cg"/);
+});
+
+test("shared catalog exposes every built-in and bundled RetroArch preset", async () => {
+  const context = vm.createContext({});
+  vm.runInContext(await text("shared/retroarch-presets.generated.js"), context);
+  vm.runInContext(await text("shared/slang-presets.generated.js"), context);
+  vm.runInContext(await text("shared/cg-presets.generated.js"), context);
+  vm.runInContext(await text("shared/presets.js"), context);
+  const catalog = context.RetroTubePresetCatalog;
+  const shaders = await text("content/shaders.js");
+
+  for (const preset of catalog.BUILTIN_PRESETS) {
+    assert.match(shaders, new RegExp(`(?:"${preset.id}"|${preset.id}):\\s*\\d`));
+  }
+  assert.equal(catalog.BUILTIN_PRESETS.length, 6);
+  const expected = upstream.totals.presets + slangUpstream.totals.runnablePresets + cgUpstream.totals.presets;
+  assert.equal(catalog.RETROARCH_PRESETS.length, expected);
+  assert.equal(catalog.RETROARCH_PRESETS.length, 3757);
+  assert.equal(new Set(catalog.RETROARCH_PRESETS.map(({ id }) => id)).size, expected);
+  assert.equal(new Set(catalog.RETROARCH_PRESETS.map(({ path }) => path)).size, expected);
+  assert.deepEqual(
+    JSON.parse(JSON.stringify(Object.fromEntries(
+      ["glslp", "slangp", "cgp"].map((format) => [
+        format,
+        catalog.RETROARCH_PRESETS.filter((preset) => preset.format === format).length,
+      ]),
+    ))),
+    { glslp: 619, slangp: 2536, cgp: 602 },
+  );
+  for (const preset of catalog.RETROARCH_PRESETS) {
+    assert.ok((await text(preset.path)).length > 0, `${preset.path} should exist`);
+  }
+});
+
+test("checked-in conversion and browser audits cover every runnable preset", async () => {
+  const glslAudit = JSON.parse(await text("presets/glsl-browser-audit.json"));
+  const slangAudit = JSON.parse(await text("presets/slang-browser-audit.json"));
+  const cgAudit = JSON.parse(await text("presets/cg-browser-audit.json"));
+  const slangConversion = JSON.parse(await text("presets/slang-webgl/conversion-report.json"));
+  const cgConversion = JSON.parse(await text("presets/cg-webgl/conversion-report.json"));
+
+  for (const [inventory, audit, total] of [
+    [upstream, glslAudit, upstream.totals.presets],
+    [slangUpstream, slangAudit, slangUpstream.totals.runnablePresets],
+    [cgUpstream, cgAudit, cgUpstream.totals.presets],
+  ]) {
+    assert.equal(audit.source, inventory.source);
+    assert.equal(audit.commit, inventory.commit);
+    assert.deepEqual(
+      { total: audit.summary.total, active: audit.summary.active, failed: audit.summary.failed },
+      { total, active: total, failed: 0 },
+    );
+    assert.deepEqual(
+      inventory.verification,
+      inventory === slangUpstream
+        ? { convertedShaders: 1334, parsed: total, compiled: total, rendered: total }
+        : { parsed: total, compiled: total, rendered: total },
+    );
+  }
+
+  assert.deepEqual(
+    slangConversion.summary,
+    { presets: 2542, presetErrors: 6, referencedShaders: 1334, converted: 1334, failed: 0 },
+  );
+  assert.equal(slangConversion.summary.presetErrors, slangUpstream.totals.nonPresetFragments);
+  assert.deepEqual(
+    cgConversion.summary,
+    { presets: 602, presetErrors: 0, referencedShaders: 470, converted: 470, failed: 0 },
+  );
+});
+
+test("extension package contains no remotely hosted executable code", async () => {
+  for (const file of [
+    "popup/popup.html",
+    "popup/popup.js",
+    "content/content.js",
+    "content/shaders.js",
+    "content/retroarch.js",
+    "shared/presets.js",
+  ]) {
+    const source = await text(file);
+    assert.doesNotMatch(source, /<script[^>]+src=["']https?:/i);
+    assert.doesNotMatch(source, /\beval\s*\(/);
+    assert.doesNotMatch(source, /\bnew\s+Function\s*\(/);
+  }
+});
+
+test("renderer output is opaque and does not crossfade the source frame", async () => {
+  const shader = await text("content/shaders.js");
+  const styles = await text("content/content.css");
+
+  assert.doesNotMatch(shader, /mix\(original,\s*filtered/);
+  assert.match(shader, /gl_FragColor\s*=\s*vec4\([^;]+,\s*1\.0\)/);
+  assert.match(styles, /video\.retrotube-source-hidden\s*\{[^}]*visibility:\s*hidden\s*!important/s);
+  assert.match(styles, /\.retrotube-canvas\s*\{[^}]*opacity:\s*1\s*!important/s);
+});
+
+test("GLSLP parser handles pass settings, quoted values, and parameters", async () => {
+  const context = vm.createContext({});
+  vm.runInContext(await text("content/retroarch.js"), context);
+  const runtime = context.RetroTubeRetroArch;
+  const parsed = runtime.parsePreset(`
+    # comment
+    // C++-style comment
+    /* block
+       comment */
+    shaders = "2"
+    shader0 = "first.glsl"
+    scale_type0 = source
+    scale0 = 2.0
+    filter_linear0 = true # inline comments are legal
+    shader1 = "second.glsl""
+    cg_shader = "legacy.cg" // Cg presets also use C++ comments
+    tolerated_without_equals "2.7"
+  `);
+  assert.equal(parsed.values.shaders, "2");
+  assert.equal(parsed.values.shader0, "first.glsl");
+  assert.equal(parsed.values.filter_linear0, "true");
+  assert.equal(parsed.values.shader1, "second.glsl");
+  assert.equal(parsed.values.cg_shader, "legacy.cg");
+  assert.equal(parsed.values.tolerated_without_equals, "2.7");
+
+  const parameters = runtime.parseParameters(`
+    #pragma parameter GAIN "Image gain" 1.0 0.0 2.0 0.05
+    #pragma parameter TITLE "Decorative title" 0 0 0.0.001 0.001
+    #pragma parameter VERSIONED "Algorithm 1.2.3" 1 0 2 1
+  `);
+  assert.deepEqual(
+    JSON.parse(JSON.stringify(parameters[0])),
+    { id: "GAIN", label: "Image gain", default: 1, min: 0, max: 2, step: 0.05 },
+  );
+  assert.deepEqual(
+    JSON.parse(JSON.stringify(parameters[1])),
+    { id: "TITLE", label: "Decorative title", default: 0, min: 0, max: 0, step: 0.001 },
+  );
+  assert.equal(parameters[2].label, "Algorithm 1.2.3");
+});
+
+test("RetroArch preprocessor produces separate WebGL shader stages", async () => {
+  const context = vm.createContext({});
+  vm.runInContext(await text("content/retroarch.js"), context);
+  const source = `#version 110\n#pragma parameter GAIN "Gain" 1.0 0.0 2.0 0.1\nvoid main() {}`;
+  const vertex = context.RetroTubeRetroArch.preprocessShader(source, "VERTEX");
+  const fragment = context.RetroTubeRetroArch.preprocessShader(source, "FRAGMENT");
+  assert.match(vertex, /^#define VERTEX\n#define PARAMETER_UNIFORM/);
+  assert.match(fragment, /^#define FRAGMENT\n#define PARAMETER_UNIFORM/);
+  assert.doesNotMatch(vertex, /#version 110|#pragma parameter/);
+
+  const legacySource = `
+    attribute vec4 VertexCoord;
+    varying vec2 texCoord;
+    uniform sampler2D Texture;
+    void main() { gl_FragColor = texture2D(Texture, texCoord); }
+  `;
+  const vertexWebGL2 = context.RetroTubeRetroArch.preprocessShader(legacySource, "VERTEX", true);
+  const fragmentWebGL2 = context.RetroTubeRetroArch.preprocessShader(legacySource, "FRAGMENT", true);
+  assert.match(vertexWebGL2, /^#version 300 es\n#define VERTEX/);
+  assert.match(vertexWebGL2, /\bin vec4 VertexCoord;/);
+  assert.match(vertexWebGL2, /\bout vec2 texCoord;/);
+  assert.match(fragmentWebGL2, /^#version 300 es\n#define FRAGMENT/);
+  assert.match(fragmentWebGL2, /\bin vec2 texCoord;/);
+  assert.match(fragmentWebGL2, /out vec4 RetroTubeFragColor;/);
+  assert.match(fragmentWebGL2, /RetroTubeFragColor = texture\(Texture, texCoord\)/);
+  assert.doesNotMatch(fragmentWebGL2, /\b(?:gl_FragColor|texture2D|varying)\b/);
+
+  const cgSource = `
+    #define float2 vec2
+    uniform int FrameCount;
+    void main() {
+      const int scl = 3;
+      int i = 1;
+      vec3 df[4];
+      vec3 t = (7 * (df[1] + df[2]) - 3 * (df[0] + df[3])) / 16;
+      vec2 offset = vec2(-i, 0);
+      float phase = FrameCount * 4.0001;
+      float field = mod(FrameCount, 2.0);
+      vec2 legacy = float2(phase, field);
+    }
+  `;
+  const cgWebGL2 = context.RetroTubeRetroArch.preprocessShader(cgSource, "FRAGMENT", true);
+  assert.match(cgWebGL2, /#define float2 vec2/);
+  assert.match(cgWebGL2, /7\.0 \* \(df\[1\] \+ df\[2\]\)/);
+  assert.match(cgWebGL2, /vec2\(-float\(i\), 0\.0\)/);
+  assert.match(cgWebGL2, /float\(FrameCount\) \* 4\.0001/);
+  assert.match(cgWebGL2, /mod\(float\(FrameCount\), 2\.0\)/);
+});
+
+test("bundled two-pass preset retains its official pass graph", async () => {
+  const preset = await text("presets/glsl/crt/crt-blurPi.glslp");
+  assert.match(preset, /shaders\s*=\s*2/);
+  assert.match(preset, /shader0\s*=\s*shaders\/crt-blurPi\.glsl/);
+  assert.match(preset, /shader1\s*=\s*shaders\/crt-blurPiScanlines\.glsl/);
+});

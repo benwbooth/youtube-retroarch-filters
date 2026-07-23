@@ -1,0 +1,4831 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-23T06:28:07.363Z",
+  "source": "https://github.com/libretro/common-shaders",
+  "commit": "9c0d839a19651dffc9898da7673574a20fb39415",
+  "summary": {
+    "total": 602,
+    "active": 602,
+    "failed": 0,
+    "retried": 214
+  },
+  "errorGroups": [],
+  "results": [
+    {
+      "id": "libretro-cg:anti-aliasing/aa-shader-4.o-level2.cgp",
+      "path": "presets/cg/anti-aliasing/aa-shader-4.o-level2.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 2
+    },
+    {
+      "id": "libretro-cg:anti-aliasing/aa-shader-4.o.cgp",
+      "path": "presets/cg/anti-aliasing/aa-shader-4.o.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 2
+    },
+    {
+      "id": "libretro-cg:anti-aliasing/advanced-aa.cgp",
+      "path": "presets/cg/anti-aliasing/advanced-aa.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 2
+    },
+    {
+      "id": "libretro-cg:anti-aliasing/fx-aa.cgp",
+      "path": "presets/cg/anti-aliasing/fx-aa.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:anti-aliasing/fxaa-edge-detect.cgp",
+      "path": "presets/cg/anti-aliasing/fxaa-edge-detect.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:anti-aliasing/reverse-aa.cgp",
+      "path": "presets/cg/anti-aliasing/reverse-aa.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 1
+    },
+    {
+      "id": "libretro-cg:bicubic/bicubic-fast.cgp",
+      "path": "presets/cg/bicubic/bicubic-fast.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:bicubic/bicubic-normal.cgp",
+      "path": "presets/cg/bicubic/bicubic-normal.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:bicubic/bicubic-sharp.cgp",
+      "path": "presets/cg/bicubic/bicubic-sharp.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:bicubic/bicubic-sharper.cgp",
+      "path": "presets/cg/bicubic/bicubic-sharper.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:bilinear.cgp",
+      "path": "presets/cg/bilinear.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur10x10shared-gamma-encode-every-fbo-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur10x10shared-gamma-encode-every-fbo-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur10x10shared-mipmap-gamma-encode-every-fbo-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur10x10shared-mipmap-gamma-encode-every-fbo-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur10x10shared-mipmap-srgb-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur10x10shared-mipmap-srgb-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur10x10shared-srgb-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur10x10shared-srgb-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur11fast-gamma-encode-every-fbo-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur11fast-gamma-encode-every-fbo-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur11fast-mipmap-gamma-encode-every-fbo-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur11fast-mipmap-gamma-encode-every-fbo-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur11fast-mipmap-srgb-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur11fast-mipmap-srgb-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur11fast-srgb-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur11fast-srgb-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur11resize-gamma-encode-every-fbo-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur11resize-gamma-encode-every-fbo-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur11resize-mipmap-gamma-encode-every-fbo-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur11resize-mipmap-gamma-encode-every-fbo-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur11resize-mipmap-srgb-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur11resize-mipmap-srgb-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur11resize-srgb-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur11resize-srgb-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur12x12shared-gamma-encode-every-fbo-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur12x12shared-gamma-encode-every-fbo-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur12x12shared-mipmap-gamma-encode-every-fbo-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur12x12shared-mipmap-gamma-encode-every-fbo-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur12x12shared-mipmap-srgb-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur12x12shared-mipmap-srgb-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur12x12shared-srgb-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur12x12shared-srgb-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur3fast-gamma-encode-every-fbo-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur3fast-gamma-encode-every-fbo-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur3fast-mipmap-gamma-encode-every-fbo-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur3fast-mipmap-gamma-encode-every-fbo-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur3fast-mipmap-srgb-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur3fast-mipmap-srgb-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur3fast-srgb-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur3fast-srgb-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur3resize-gamma-encode-every-fbo-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur3resize-gamma-encode-every-fbo-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur3resize-mipmap-gamma-encode-every-fbo-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur3resize-mipmap-gamma-encode-every-fbo-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur3resize-mipmap-srgb-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur3resize-mipmap-srgb-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur3resize-srgb-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur3resize-srgb-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur3x3-gamma-encode-every-fbo-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur3x3-gamma-encode-every-fbo-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur3x3-mipmap-gamma-encode-every-fbo-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur3x3-mipmap-gamma-encode-every-fbo-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur3x3-mipmap-srgb-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur3x3-mipmap-srgb-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur3x3-srgb-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur3x3-srgb-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur3x3resize-gamma-encode-every-fbo-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur3x3resize-gamma-encode-every-fbo-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur3x3resize-mipmap-gamma-encode-every-fbo-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur3x3resize-mipmap-gamma-encode-every-fbo-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur3x3resize-mipmap-srgb-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur3x3resize-mipmap-srgb-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur3x3resize-srgb-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur3x3resize-srgb-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur5fast-gamma-encode-every-fbo-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur5fast-gamma-encode-every-fbo-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur5fast-mipmap-gamma-encode-every-fbo-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur5fast-mipmap-gamma-encode-every-fbo-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur5fast-mipmap-srgb-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur5fast-mipmap-srgb-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur5fast-srgb-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur5fast-srgb-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur5resize-gamma-encode-every-fbo-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur5resize-gamma-encode-every-fbo-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur5resize-mipmap-gamma-encode-every-fbo-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur5resize-mipmap-gamma-encode-every-fbo-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur5resize-mipmap-srgb-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur5resize-mipmap-srgb-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur5resize-srgb-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur5resize-srgb-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur5x5-gamma-encode-every-fbo-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur5x5-gamma-encode-every-fbo-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur5x5-mipmap-gamma-encode-every-fbo-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur5x5-mipmap-gamma-encode-every-fbo-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur5x5-mipmap-srgb-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur5x5-mipmap-srgb-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur5x5-srgb-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur5x5-srgb-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur6x6shared-gamma-encode-every-fbo-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur6x6shared-gamma-encode-every-fbo-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur6x6shared-mipmap-gamma-encode-every-fbo-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur6x6shared-mipmap-gamma-encode-every-fbo-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur6x6shared-mipmap-srgb-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur6x6shared-mipmap-srgb-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur6x6shared-srgb-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur6x6shared-srgb-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur7fast-gamma-encode-every-fbo-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur7fast-gamma-encode-every-fbo-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur7fast-mipmap-gamma-encode-every-fbo-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur7fast-mipmap-gamma-encode-every-fbo-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur7fast-mipmap-srgb-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur7fast-mipmap-srgb-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur7fast-srgb-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur7fast-srgb-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur7resize-gamma-encode-every-fbo-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur7resize-gamma-encode-every-fbo-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur7resize-mipmap-gamma-encode-every-fbo-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur7resize-mipmap-gamma-encode-every-fbo-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur7resize-mipmap-srgb-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur7resize-mipmap-srgb-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur7resize-srgb-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur7resize-srgb-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur7x7-gamma-encode-every-fbo-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur7x7-gamma-encode-every-fbo-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur7x7-mipmap-gamma-encode-every-fbo-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur7x7-mipmap-gamma-encode-every-fbo-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur7x7-mipmap-srgb-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur7x7-mipmap-srgb-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur7x7-srgb-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur7x7-srgb-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur8x8shared-gamma-encode-every-fbo-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur8x8shared-gamma-encode-every-fbo-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur8x8shared-mipmap-gamma-encode-every-fbo-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur8x8shared-mipmap-gamma-encode-every-fbo-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur8x8shared-mipmap-srgb-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur8x8shared-mipmap-srgb-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur8x8shared-srgb-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur8x8shared-srgb-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur9fast-gamma-encode-every-fbo-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur9fast-gamma-encode-every-fbo-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur9fast-mipmap-gamma-encode-every-fbo-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur9fast-mipmap-gamma-encode-every-fbo-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur9fast-mipmap-srgb-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur9fast-mipmap-srgb-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur9fast-srgb-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur9fast-srgb-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur9resize-gamma-encode-every-fbo-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur9resize-gamma-encode-every-fbo-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur9resize-mipmap-gamma-encode-every-fbo-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur9resize-mipmap-gamma-encode-every-fbo-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur9resize-mipmap-srgb-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur9resize-mipmap-srgb-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur9resize-srgb-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur9resize-srgb-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur9x9-gamma-encode-every-fbo-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur9x9-gamma-encode-every-fbo-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur9x9-mipmap-gamma-encode-every-fbo-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur9x9-mipmap-gamma-encode-every-fbo-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur9x9-mipmap-srgb-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur9x9-mipmap-srgb-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/benchmark-presets/benchmark-blur9x9-srgb-six-times.cgp",
+      "path": "presets/cg/blurs/benchmark-presets/benchmark-blur9x9-srgb-six-times.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/large-input-quality-test-presets/test-large-input-blur10x10shared-gamma-encode-every-fbo.cgp",
+      "path": "presets/cg/blurs/large-input-quality-test-presets/test-large-input-blur10x10shared-gamma-encode-every-fbo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/large-input-quality-test-presets/test-large-input-blur10x10shared-mipmap-gamma-encode-every-fbo.cgp",
+      "path": "presets/cg/blurs/large-input-quality-test-presets/test-large-input-blur10x10shared-mipmap-gamma-encode-every-fbo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/large-input-quality-test-presets/test-large-input-blur10x10shared-mipmap-srgb.cgp",
+      "path": "presets/cg/blurs/large-input-quality-test-presets/test-large-input-blur10x10shared-mipmap-srgb.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/large-input-quality-test-presets/test-large-input-blur10x10shared-srgb.cgp",
+      "path": "presets/cg/blurs/large-input-quality-test-presets/test-large-input-blur10x10shared-srgb.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/large-input-quality-test-presets/test-large-input-blur12x12shared-gamma-encode-every-fbo.cgp",
+      "path": "presets/cg/blurs/large-input-quality-test-presets/test-large-input-blur12x12shared-gamma-encode-every-fbo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/large-input-quality-test-presets/test-large-input-blur12x12shared-mipmap-gamma-encode-every-fbo.cgp",
+      "path": "presets/cg/blurs/large-input-quality-test-presets/test-large-input-blur12x12shared-mipmap-gamma-encode-every-fbo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/large-input-quality-test-presets/test-large-input-blur12x12shared-mipmap-srgb.cgp",
+      "path": "presets/cg/blurs/large-input-quality-test-presets/test-large-input-blur12x12shared-mipmap-srgb.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/large-input-quality-test-presets/test-large-input-blur12x12shared-srgb.cgp",
+      "path": "presets/cg/blurs/large-input-quality-test-presets/test-large-input-blur12x12shared-srgb.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/large-input-quality-test-presets/test-large-input-blur6x6shared-gamma-encode-every-fbo.cgp",
+      "path": "presets/cg/blurs/large-input-quality-test-presets/test-large-input-blur6x6shared-gamma-encode-every-fbo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/large-input-quality-test-presets/test-large-input-blur6x6shared-mipmap-gamma-encode-every-fbo.cgp",
+      "path": "presets/cg/blurs/large-input-quality-test-presets/test-large-input-blur6x6shared-mipmap-gamma-encode-every-fbo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/large-input-quality-test-presets/test-large-input-blur6x6shared-mipmap-srgb.cgp",
+      "path": "presets/cg/blurs/large-input-quality-test-presets/test-large-input-blur6x6shared-mipmap-srgb.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/large-input-quality-test-presets/test-large-input-blur6x6shared-srgb.cgp",
+      "path": "presets/cg/blurs/large-input-quality-test-presets/test-large-input-blur6x6shared-srgb.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/large-input-quality-test-presets/test-large-input-blur8x8shared-gamma-encode-every-fbo.cgp",
+      "path": "presets/cg/blurs/large-input-quality-test-presets/test-large-input-blur8x8shared-gamma-encode-every-fbo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/large-input-quality-test-presets/test-large-input-blur8x8shared-mipmap-gamma-encode-every-fbo.cgp",
+      "path": "presets/cg/blurs/large-input-quality-test-presets/test-large-input-blur8x8shared-mipmap-gamma-encode-every-fbo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/large-input-quality-test-presets/test-large-input-blur8x8shared-mipmap-srgb.cgp",
+      "path": "presets/cg/blurs/large-input-quality-test-presets/test-large-input-blur8x8shared-mipmap-srgb.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/large-input-quality-test-presets/test-large-input-blur8x8shared-srgb.cgp",
+      "path": "presets/cg/blurs/large-input-quality-test-presets/test-large-input-blur8x8shared-srgb.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur10x10shared-gamma-encode-every-fbo.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur10x10shared-gamma-encode-every-fbo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur10x10shared-mipmap-gamma-encode-every-fbo.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur10x10shared-mipmap-gamma-encode-every-fbo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur10x10shared-mipmap-srgb.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur10x10shared-mipmap-srgb.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur10x10shared-srgb.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur10x10shared-srgb.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur11fast-gamma-encode-every-fbo.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur11fast-gamma-encode-every-fbo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur11fast-srgb.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur11fast-srgb.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur11resize-gamma-encode-every-fbo.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur11resize-gamma-encode-every-fbo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur11resize-srgb.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur11resize-srgb.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur12x12shared-gamma-encode-every-fbo.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur12x12shared-gamma-encode-every-fbo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur12x12shared-mipmap-gamma-encode-every-fbo.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur12x12shared-mipmap-gamma-encode-every-fbo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur12x12shared-mipmap-srgb.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur12x12shared-mipmap-srgb.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur12x12shared-srgb.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur12x12shared-srgb.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur3fast-gamma-encode-every-fbo.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur3fast-gamma-encode-every-fbo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur3fast-srgb.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur3fast-srgb.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur3resize-gamma-encode-every-fbo.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur3resize-gamma-encode-every-fbo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur3resize-srgb.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur3resize-srgb.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur3x3-gamma-encode-every-fbo.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur3x3-gamma-encode-every-fbo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur3x3-srgb.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur3x3-srgb.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur3x3resize-gamma-encode-every-fbo.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur3x3resize-gamma-encode-every-fbo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur3x3resize-srgb.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur3x3resize-srgb.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur5fast-gamma-encode-every-fbo.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur5fast-gamma-encode-every-fbo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur5fast-srgb.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur5fast-srgb.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur5resize-gamma-encode-every-fbo.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur5resize-gamma-encode-every-fbo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur5resize-srgb.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur5resize-srgb.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur5x5-gamma-encode-every-fbo.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur5x5-gamma-encode-every-fbo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur5x5-srgb.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur5x5-srgb.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur6x6shared-gamma-encode-every-fbo.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur6x6shared-gamma-encode-every-fbo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur6x6shared-mipmap-gamma-encode-every-fbo.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur6x6shared-mipmap-gamma-encode-every-fbo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur6x6shared-mipmap-srgb.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur6x6shared-mipmap-srgb.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur6x6shared-srgb.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur6x6shared-srgb.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur7fast-gamma-encode-every-fbo.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur7fast-gamma-encode-every-fbo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur7fast-srgb.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur7fast-srgb.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur7resize-gamma-encode-every-fbo.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur7resize-gamma-encode-every-fbo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur7resize-srgb.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur7resize-srgb.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur7x7-gamma-encode-every-fbo.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur7x7-gamma-encode-every-fbo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur7x7-srgb.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur7x7-srgb.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur8x8shared-gamma-encode-every-fbo.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur8x8shared-gamma-encode-every-fbo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur8x8shared-mipmap-gamma-encode-every-fbo.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur8x8shared-mipmap-gamma-encode-every-fbo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur8x8shared-mipmap-srgb.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur8x8shared-mipmap-srgb.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur8x8shared-srgb.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur8x8shared-srgb.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur9fast-gamma-encode-every-fbo.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur9fast-gamma-encode-every-fbo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur9fast-srgb.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur9fast-srgb.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur9resize-gamma-encode-every-fbo.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur9resize-gamma-encode-every-fbo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur9resize-srgb.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur9resize-srgb.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur9x9-gamma-encode-every-fbo.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur9x9-gamma-encode-every-fbo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:blurs/quality-test-presets/test-blur9x9-srgb.cgp",
+      "path": "presets/cg/blurs/quality-test-presets/test-blur9x9-srgb.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:borders/bigblur.cgp",
+      "path": "presets/cg/borders/bigblur.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 14
+    },
+    {
+      "id": "libretro-cg:borders/color-grid.cgp",
+      "path": "presets/cg/borders/color-grid.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 14
+    },
+    {
+      "id": "libretro-cg:borders/gameboy-player/gameboy-player+crt-easymode.cgp",
+      "path": "presets/cg/borders/gameboy-player/gameboy-player+crt-easymode.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 25
+    },
+    {
+      "id": "libretro-cg:borders/gameboy-player/gameboy-player+crt-royale.cgp",
+      "path": "presets/cg/borders/gameboy-player/gameboy-player+crt-royale.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 53
+    },
+    {
+      "id": "libretro-cg:borders/gameboy-player/gameboy-player-gba-color+crt-easymode.cgp",
+      "path": "presets/cg/borders/gameboy-player/gameboy-player-gba-color+crt-easymode.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 26
+    },
+    {
+      "id": "libretro-cg:borders/gameboy-player/gameboy-player-gba-color.cgp",
+      "path": "presets/cg/borders/gameboy-player/gameboy-player-gba-color.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 9
+    },
+    {
+      "id": "libretro-cg:borders/gameboy-player/gameboy-player-tvout+interlacing.cgp",
+      "path": "presets/cg/borders/gameboy-player/gameboy-player-tvout+interlacing.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 37
+    },
+    {
+      "id": "libretro-cg:borders/gameboy-player/gameboy-player-tvout-gba-color+interlacing.cgp",
+      "path": "presets/cg/borders/gameboy-player/gameboy-player-tvout-gba-color+interlacing.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 38
+    },
+    {
+      "id": "libretro-cg:borders/gameboy-player/gameboy-player-tvout-gba-color.cgp",
+      "path": "presets/cg/borders/gameboy-player/gameboy-player-tvout-gba-color.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 35
+    },
+    {
+      "id": "libretro-cg:borders/gameboy-player/gameboy-player-tvout.cgp",
+      "path": "presets/cg/borders/gameboy-player/gameboy-player-tvout.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 34
+    },
+    {
+      "id": "libretro-cg:borders/gameboy-player/gameboy-player.cgp",
+      "path": "presets/cg/borders/gameboy-player/gameboy-player.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 8
+    },
+    {
+      "id": "libretro-cg:borders/imgborder.cgp",
+      "path": "presets/cg/borders/imgborder.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 10
+    },
+    {
+      "id": "libretro-cg:borders/mudlord.cgp",
+      "path": "presets/cg/borders/mudlord.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 21
+    },
+    {
+      "id": "libretro-cg:borders/sgb/sgb+crt-easymode.cgp",
+      "path": "presets/cg/borders/sgb/sgb+crt-easymode.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 25
+    },
+    {
+      "id": "libretro-cg:borders/sgb/sgb+crt-royale.cgp",
+      "path": "presets/cg/borders/sgb/sgb+crt-royale.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 53
+    },
+    {
+      "id": "libretro-cg:borders/sgb/sgb-tvout+interlacing.cgp",
+      "path": "presets/cg/borders/sgb/sgb-tvout+interlacing.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 37
+    },
+    {
+      "id": "libretro-cg:borders/sgb/sgb.cgp",
+      "path": "presets/cg/borders/sgb/sgb.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 8
+    },
+    {
+      "id": "libretro-cg:borders/sgba/sgba-gba-color+crt-easymode-halation.cgp",
+      "path": "presets/cg/borders/sgba/sgba-gba-color+crt-easymode-halation.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 29
+    },
+    {
+      "id": "libretro-cg:borders/sgba/sgba-gba-color.cgp",
+      "path": "presets/cg/borders/sgba/sgba-gba-color.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 9
+    },
+    {
+      "id": "libretro-cg:borders/sgba/sgba-tvout+interlacing.cgp",
+      "path": "presets/cg/borders/sgba/sgba-tvout+interlacing.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 37
+    },
+    {
+      "id": "libretro-cg:borders/sgba/sgba-tvout-gba-color+interlacing.cgp",
+      "path": "presets/cg/borders/sgba/sgba-tvout-gba-color+interlacing.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 38
+    },
+    {
+      "id": "libretro-cg:borders/sgba/sgba.cgp",
+      "path": "presets/cg/borders/sgba/sgba.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 8
+    },
+    {
+      "id": "libretro-cg:borders/shiny-iterations.cgp",
+      "path": "presets/cg/borders/shiny-iterations.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 14
+    },
+    {
+      "id": "libretro-cg:borders/snow.cgp",
+      "path": "presets/cg/borders/snow.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 15
+    },
+    {
+      "id": "libretro-cg:borders/voronoi.cgp",
+      "path": "presets/cg/borders/voronoi.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 12
+    },
+    {
+      "id": "libretro-cg:borders/water.cgp",
+      "path": "presets/cg/borders/water.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 12
+    },
+    {
+      "id": "libretro-cg:cgp/2x2xscalehq.cgp",
+      "path": "presets/cg/cgp/2x2xscalehq.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 23
+    },
+    {
+      "id": "libretro-cg:cgp/2xbr-crt-hyllian.cgp",
+      "path": "presets/cg/cgp/2xbr-crt-hyllian.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 13
+    },
+    {
+      "id": "libretro-cg:cgp/2xbr-hybrid-crt-hyllian.cgp",
+      "path": "presets/cg/cgp/2xbr-hybrid-crt-hyllian.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 13
+    },
+    {
+      "id": "libretro-cg:cgp/2xbr-jinc2-sharper-hybrid.cgp",
+      "path": "presets/cg/cgp/2xbr-jinc2-sharper-hybrid.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 3
+    },
+    {
+      "id": "libretro-cg:cgp/2xbr-reverse-aa.cgp",
+      "path": "presets/cg/cgp/2xbr-reverse-aa.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 1
+    },
+    {
+      "id": "libretro-cg:cgp/crt-reverse-aa-ddt.cgp",
+      "path": "presets/cg/cgp/crt-reverse-aa-ddt.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:cgp/crt-royale-kurozumi.cgp",
+      "path": "presets/cg/cgp/crt-royale-kurozumi.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 46
+    },
+    {
+      "id": "libretro-cg:cgp/gameboy-colors.cgp",
+      "path": "presets/cg/cgp/gameboy-colors.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 20
+    },
+    {
+      "id": "libretro-cg:cgp/gameboy-screen-grid+motionblur.cgp",
+      "path": "presets/cg/cgp/gameboy-screen-grid+motionblur.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 21
+    },
+    {
+      "id": "libretro-cg:cgp/gameboy-screen-grid.cgp",
+      "path": "presets/cg/cgp/gameboy-screen-grid.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 21
+    },
+    {
+      "id": "libretro-cg:cgp/lowquality-lcd+motionblur.cgp",
+      "path": "presets/cg/cgp/lowquality-lcd+motionblur.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 21
+    },
+    {
+      "id": "libretro-cg:cgp/lowquality-lcd.cgp",
+      "path": "presets/cg/cgp/lowquality-lcd.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 21
+    },
+    {
+      "id": "libretro-cg:cgp/n64-aa-crt.cgp",
+      "path": "presets/cg/cgp/n64-aa-crt.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 15
+    },
+    {
+      "id": "libretro-cg:cgp/n64-vifilter/vifilter-480i.cgp",
+      "path": "presets/cg/cgp/n64-vifilter/vifilter-480i.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 3
+    },
+    {
+      "id": "libretro-cg:cgp/n64-vifilter/vifilter-angrylion-force240p.cgp",
+      "path": "presets/cg/cgp/n64-vifilter/vifilter-angrylion-force240p.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 3
+    },
+    {
+      "id": "libretro-cg:cgp/n64-vifilter/vifilter-crt.cgp",
+      "path": "presets/cg/cgp/n64-vifilter/vifilter-crt.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 19
+    },
+    {
+      "id": "libretro-cg:cgp/n64-vifilter/vifilter-scanline.cgp",
+      "path": "presets/cg/cgp/n64-vifilter/vifilter-scanline.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 6
+    },
+    {
+      "id": "libretro-cg:cgp/n64-vifilter/vifilter.cgp",
+      "path": "presets/cg/cgp/n64-vifilter/vifilter.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 3
+    },
+    {
+      "id": "libretro-cg:cgp/nes-color-decoder+colorimetry+pixellate.cgp",
+      "path": "presets/cg/cgp/nes-color-decoder+colorimetry+pixellate.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 10
+    },
+    {
+      "id": "libretro-cg:cgp/nes-color-decoder+pixellate.cgp",
+      "path": "presets/cg/cgp/nes-color-decoder+pixellate.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 7
+    },
+    {
+      "id": "libretro-cg:cgp/retro-v2+gba-color.cgp",
+      "path": "presets/cg/cgp/retro-v2+gba-color.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 2
+    },
+    {
+      "id": "libretro-cg:cgp/retro-v2+gbc-color.cgp",
+      "path": "presets/cg/cgp/retro-v2+gbc-color.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 2
+    },
+    {
+      "id": "libretro-cg:cgp/retro-v2+image-adjustment.cgp",
+      "path": "presets/cg/cgp/retro-v2+image-adjustment.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 21
+    },
+    {
+      "id": "libretro-cg:cgp/retro-v2+nds-color.cgp",
+      "path": "presets/cg/cgp/retro-v2+nds-color.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 1
+    },
+    {
+      "id": "libretro-cg:cgp/retro-v2+psp-color.cgp",
+      "path": "presets/cg/cgp/retro-v2+psp-color.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 1
+    },
+    {
+      "id": "libretro-cg:cgp/retro-v2+vba-color.cgp",
+      "path": "presets/cg/cgp/retro-v2+vba-color.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 2
+    },
+    {
+      "id": "libretro-cg:cgp/simple2x.cgp",
+      "path": "presets/cg/cgp/simple2x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:cgp/tvout+interlacing/gtu-famicom-240p+interlacing.cgp",
+      "path": "presets/cg/cgp/tvout+interlacing/gtu-famicom-240p+interlacing.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 32
+    },
+    {
+      "id": "libretro-cg:cgp/tvout+interlacing/gtuv50-240p+interlacing.cgp",
+      "path": "presets/cg/cgp/tvout+interlacing/gtuv50-240p+interlacing.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 27
+    },
+    {
+      "id": "libretro-cg:cgp/tvout+interlacing/tvout+cbod+interlacing.cgp",
+      "path": "presets/cg/cgp/tvout+interlacing/tvout+cbod+interlacing.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 29
+    },
+    {
+      "id": "libretro-cg:cgp/tvout+interlacing/tvout+gdapt+interlacing.cgp",
+      "path": "presets/cg/cgp/tvout+interlacing/tvout+gdapt+interlacing.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 33
+    },
+    {
+      "id": "libretro-cg:cgp/tvout+interlacing/tvout+interlacing.cgp",
+      "path": "presets/cg/cgp/tvout+interlacing/tvout+interlacing.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 29
+    },
+    {
+      "id": "libretro-cg:cgp/tvout+interlacing/tvout+mdapt+interlacing.cgp",
+      "path": "presets/cg/cgp/tvout+interlacing/tvout+mdapt+interlacing.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 38
+    },
+    {
+      "id": "libretro-cg:cgp/tvout+interlacing/tvout+nes-color-decoder+interlacing.cgp",
+      "path": "presets/cg/cgp/tvout+interlacing/tvout+nes-color-decoder+interlacing.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 36
+    },
+    {
+      "id": "libretro-cg:cgp/tvout+interlacing/tvout+ntsc-256px-composite+interlacing.cgp",
+      "path": "presets/cg/cgp/tvout+interlacing/tvout+ntsc-256px-composite+interlacing.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 29
+    },
+    {
+      "id": "libretro-cg:cgp/tvout+interlacing/tvout+ntsc-256px-svideo+interlacing.cgp",
+      "path": "presets/cg/cgp/tvout+interlacing/tvout+ntsc-256px-svideo+interlacing.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 29
+    },
+    {
+      "id": "libretro-cg:cgp/tvout+interlacing/tvout+ntsc-2phase-composite+interlacing.cgp",
+      "path": "presets/cg/cgp/tvout+interlacing/tvout+ntsc-2phase-composite+interlacing.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 29
+    },
+    {
+      "id": "libretro-cg:cgp/tvout+interlacing/tvout+ntsc-2phase-svideo+interlacing.cgp",
+      "path": "presets/cg/cgp/tvout+interlacing/tvout+ntsc-2phase-svideo+interlacing.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 29
+    },
+    {
+      "id": "libretro-cg:cgp/tvout+interlacing/tvout+ntsc-320px-composite+interlacing.cgp",
+      "path": "presets/cg/cgp/tvout+interlacing/tvout+ntsc-320px-composite+interlacing.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 29
+    },
+    {
+      "id": "libretro-cg:cgp/tvout+interlacing/tvout+ntsc-320px-svideo+interlacing.cgp",
+      "path": "presets/cg/cgp/tvout+interlacing/tvout+ntsc-320px-svideo+interlacing.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 29
+    },
+    {
+      "id": "libretro-cg:cgp/tvout+interlacing/tvout+ntsc-3phase-composite+interlacing.cgp",
+      "path": "presets/cg/cgp/tvout+interlacing/tvout+ntsc-3phase-composite+interlacing.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 29
+    },
+    {
+      "id": "libretro-cg:cgp/tvout+interlacing/tvout+ntsc-3phase-svideo+interlacing.cgp",
+      "path": "presets/cg/cgp/tvout+interlacing/tvout+ntsc-3phase-svideo+interlacing.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 29
+    },
+    {
+      "id": "libretro-cg:cgp/tvout+interlacing/tvout+ntsc-nes+interlacing.cgp",
+      "path": "presets/cg/cgp/tvout+interlacing/tvout+ntsc-nes+interlacing.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 36
+    },
+    {
+      "id": "libretro-cg:cgp/tvout+interlacing/tvout+snes-hires-blend+interlacing.cgp",
+      "path": "presets/cg/cgp/tvout+interlacing/tvout+snes-hires-blend+interlacing.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 29
+    },
+    {
+      "id": "libretro-cg:cgp/tvout+interlacing/tvout-jinc-sharpen+interlacing.cgp",
+      "path": "presets/cg/cgp/tvout+interlacing/tvout-jinc-sharpen+interlacing.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 32
+    },
+    {
+      "id": "libretro-cg:cgp/tvout/gtu-famicom-240p.cgp",
+      "path": "presets/cg/cgp/tvout/gtu-famicom-240p.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 29
+    },
+    {
+      "id": "libretro-cg:cgp/tvout/gtuv50-240p.cgp",
+      "path": "presets/cg/cgp/tvout/gtuv50-240p.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 24
+    },
+    {
+      "id": "libretro-cg:cgp/tvout/tvout+cbod.cgp",
+      "path": "presets/cg/cgp/tvout/tvout+cbod.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 26
+    },
+    {
+      "id": "libretro-cg:cgp/tvout/tvout+gdapt.cgp",
+      "path": "presets/cg/cgp/tvout/tvout+gdapt.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 30
+    },
+    {
+      "id": "libretro-cg:cgp/tvout/tvout+mdapt.cgp",
+      "path": "presets/cg/cgp/tvout/tvout+mdapt.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 35
+    },
+    {
+      "id": "libretro-cg:cgp/tvout/tvout+nes-color-decoder.cgp",
+      "path": "presets/cg/cgp/tvout/tvout+nes-color-decoder.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 33
+    },
+    {
+      "id": "libretro-cg:cgp/tvout/tvout+ntsc-256px-composite.cgp",
+      "path": "presets/cg/cgp/tvout/tvout+ntsc-256px-composite.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 26
+    },
+    {
+      "id": "libretro-cg:cgp/tvout/tvout+ntsc-256px-svideo.cgp",
+      "path": "presets/cg/cgp/tvout/tvout+ntsc-256px-svideo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 26
+    },
+    {
+      "id": "libretro-cg:cgp/tvout/tvout+ntsc-2phase-composite.cgp",
+      "path": "presets/cg/cgp/tvout/tvout+ntsc-2phase-composite.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 26
+    },
+    {
+      "id": "libretro-cg:cgp/tvout/tvout+ntsc-2phase-svideo.cgp",
+      "path": "presets/cg/cgp/tvout/tvout+ntsc-2phase-svideo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 26
+    },
+    {
+      "id": "libretro-cg:cgp/tvout/tvout+ntsc-320px-composite.cgp",
+      "path": "presets/cg/cgp/tvout/tvout+ntsc-320px-composite.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 26
+    },
+    {
+      "id": "libretro-cg:cgp/tvout/tvout+ntsc-320px-svideo.cgp",
+      "path": "presets/cg/cgp/tvout/tvout+ntsc-320px-svideo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 26
+    },
+    {
+      "id": "libretro-cg:cgp/tvout/tvout+ntsc-3phase-composite.cgp",
+      "path": "presets/cg/cgp/tvout/tvout+ntsc-3phase-composite.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 26
+    },
+    {
+      "id": "libretro-cg:cgp/tvout/tvout+ntsc-3phase-svideo.cgp",
+      "path": "presets/cg/cgp/tvout/tvout+ntsc-3phase-svideo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 26
+    },
+    {
+      "id": "libretro-cg:cgp/tvout/tvout+ntsc-nes.cgp",
+      "path": "presets/cg/cgp/tvout/tvout+ntsc-nes.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 33
+    },
+    {
+      "id": "libretro-cg:cgp/tvout/tvout+snes-hires-blend.cgp",
+      "path": "presets/cg/cgp/tvout/tvout+snes-hires-blend.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 26
+    },
+    {
+      "id": "libretro-cg:cgp/tvout/tvout-jinc-sharpen.cgp",
+      "path": "presets/cg/cgp/tvout/tvout-jinc-sharpen.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 29
+    },
+    {
+      "id": "libretro-cg:cgp/tvout/tvout-pixelsharp.cgp",
+      "path": "presets/cg/cgp/tvout/tvout-pixelsharp.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 26
+    },
+    {
+      "id": "libretro-cg:cgp/tvout/tvout.cgp",
+      "path": "presets/cg/cgp/tvout/tvout.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 26
+    },
+    {
+      "id": "libretro-cg:cgp/xbr-dilation-smart-blur-4xsoft.cgp",
+      "path": "presets/cg/cgp/xbr-dilation-smart-blur-4xsoft.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 9
+    },
+    {
+      "id": "libretro-cg:cgp/xbr-dtt-dilation-soft2-aa-gamma.cgp",
+      "path": "presets/cg/cgp/xbr-dtt-dilation-soft2-aa-gamma.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 8
+    },
+    {
+      "id": "libretro-cg:cgp/xbr-hybrid-bicubic.cgp",
+      "path": "presets/cg/cgp/xbr-hybrid-bicubic.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:cgp/xbr-hybrid-ddt.cgp",
+      "path": "presets/cg/cgp/xbr-hybrid-ddt.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:cgp/xbr-hybrid-lanczos.cgp",
+      "path": "presets/cg/cgp/xbr-hybrid-lanczos.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:cgp/xbr-hybrid-sharp-lanczos.cgp",
+      "path": "presets/cg/cgp/xbr-hybrid-sharp-lanczos.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 3
+    },
+    {
+      "id": "libretro-cg:cgp/xbr-smart-blur.cgp",
+      "path": "presets/cg/cgp/xbr-smart-blur.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 3
+    },
+    {
+      "id": "libretro-cg:cgp/xsoft+scalefx-level2aa+sharpsmoother.cgp",
+      "path": "presets/cg/cgp/xsoft+scalefx-level2aa+sharpsmoother.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 13
+    },
+    {
+      "id": "libretro-cg:cgp/xsoft+scalefx-level2aa.cgp",
+      "path": "presets/cg/cgp/xsoft+scalefx-level2aa.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 5
+    },
+    {
+      "id": "libretro-cg:crt/4xbr-hybrid-crt-b.cgp",
+      "path": "presets/cg/crt/4xbr-hybrid-crt-b.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:crt/4xbr-hybrid-crt.cgp",
+      "path": "presets/cg/crt/4xbr-hybrid-crt.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:crt/GTU-famicom-radeon.cgp",
+      "path": "presets/cg/crt/GTU-famicom-radeon.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 14
+    },
+    {
+      "id": "libretro-cg:crt/GTU-famicom.cgp",
+      "path": "presets/cg/crt/GTU-famicom.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 14
+    },
+    {
+      "id": "libretro-cg:crt/GritsScanlines.cgp",
+      "path": "presets/cg/crt/GritsScanlines.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 2
+    },
+    {
+      "id": "libretro-cg:crt/crt-aperture.cgp",
+      "path": "presets/cg/crt/crt-aperture.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 14
+    },
+    {
+      "id": "libretro-cg:crt/crt-caligari.cgp",
+      "path": "presets/cg/crt/crt-caligari.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 5
+    },
+    {
+      "id": "libretro-cg:crt/crt-cgwg-fast.cgp",
+      "path": "presets/cg/crt/crt-cgwg-fast.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 1
+    },
+    {
+      "id": "libretro-cg:crt/crt-easymode-halation.cgp",
+      "path": "presets/cg/crt/crt-easymode-halation.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 20
+    },
+    {
+      "id": "libretro-cg:crt/crt-easymode.cgp",
+      "path": "presets/cg/crt/crt-easymode.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 17
+    },
+    {
+      "id": "libretro-cg:crt/crt-geom.cgp",
+      "path": "presets/cg/crt/crt-geom.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 16
+    },
+    {
+      "id": "libretro-cg:crt/crt-hyllian-3d.cgp",
+      "path": "presets/cg/crt/crt-hyllian-3d.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 14
+    },
+    {
+      "id": "libretro-cg:crt/crt-hyllian-fast.cgp",
+      "path": "presets/cg/crt/crt-hyllian-fast.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:crt/crt-hyllian-glow.cgp",
+      "path": "presets/cg/crt/crt-hyllian-glow.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 13
+    },
+    {
+      "id": "libretro-cg:crt/crt-hyllian-multipass.cgp",
+      "path": "presets/cg/crt/crt-hyllian-multipass.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 12
+    },
+    {
+      "id": "libretro-cg:crt/crt-hyllian.cgp",
+      "path": "presets/cg/crt/crt-hyllian.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 13
+    },
+    {
+      "id": "libretro-cg:crt/crt-interlaced-halation.cgp",
+      "path": "presets/cg/crt/crt-interlaced-halation.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:crt/crt-lottes-fast.cgp",
+      "path": "presets/cg/crt/crt-lottes-fast.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 8
+    },
+    {
+      "id": "libretro-cg:crt/crt-lottes-halation.cgp",
+      "path": "presets/cg/crt/crt-lottes-halation.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 13
+    },
+    {
+      "id": "libretro-cg:crt/crt-lottes-multipass.cgp",
+      "path": "presets/cg/crt/crt-lottes-multipass.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 12
+    },
+    {
+      "id": "libretro-cg:crt/crt-lottes.cgp",
+      "path": "presets/cg/crt/crt-lottes.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 13
+    },
+    {
+      "id": "libretro-cg:crt/crt-nes-mini.cgp",
+      "path": "presets/cg/crt/crt-nes-mini.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:crt/crt-reverse-aa.cgp",
+      "path": "presets/cg/crt/crt-reverse-aa.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:crt/crt-royale-fake-bloom-intel.cgp",
+      "path": "presets/cg/crt/crt-royale-fake-bloom-intel.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 45
+    },
+    {
+      "id": "libretro-cg:crt/crt-royale-fake-bloom.cgp",
+      "path": "presets/cg/crt/crt-royale-fake-bloom.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 45
+    },
+    {
+      "id": "libretro-cg:crt/crt-royale-gdapt.cgp",
+      "path": "presets/cg/crt/crt-royale-gdapt.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 49
+    },
+    {
+      "id": "libretro-cg:crt/crt-royale-intel.cgp",
+      "path": "presets/cg/crt/crt-royale-intel.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 45
+    },
+    {
+      "id": "libretro-cg:crt/crt-royale-ntsc-256px-composite.cgp",
+      "path": "presets/cg/crt/crt-royale-ntsc-256px-composite.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 45
+    },
+    {
+      "id": "libretro-cg:crt/crt-royale-ntsc-256px-svideo.cgp",
+      "path": "presets/cg/crt/crt-royale-ntsc-256px-svideo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 45
+    },
+    {
+      "id": "libretro-cg:crt/crt-royale-ntsc-320px-composite.cgp",
+      "path": "presets/cg/crt/crt-royale-ntsc-320px-composite.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 45
+    },
+    {
+      "id": "libretro-cg:crt/crt-royale-ntsc-320px-svideo.cgp",
+      "path": "presets/cg/crt/crt-royale-ntsc-320px-svideo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 45
+    },
+    {
+      "id": "libretro-cg:crt/crt-royale-pal-r57shell.cgp",
+      "path": "presets/cg/crt/crt-royale-pal-r57shell.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 61
+    },
+    {
+      "id": "libretro-cg:crt/crt-royale-tvout+image-adjustment.cgp",
+      "path": "presets/cg/crt/crt-royale-tvout+image-adjustment.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 71
+    },
+    {
+      "id": "libretro-cg:crt/crt-royale.cgp",
+      "path": "presets/cg/crt/crt-royale.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 45
+    },
+    {
+      "id": "libretro-cg:crt/crt-super-xbr.cgp",
+      "path": "presets/cg/crt/crt-super-xbr.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 19
+    },
+    {
+      "id": "libretro-cg:crt/crtglow_gauss.cgp",
+      "path": "presets/cg/crt/crtglow_gauss.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 7
+    },
+    {
+      "id": "libretro-cg:crt/crtglow_gauss_ntsc_3phase.cgp",
+      "path": "presets/cg/crt/crtglow_gauss_ntsc_3phase.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 7
+    },
+    {
+      "id": "libretro-cg:crt/crtglow_lanczos.cgp",
+      "path": "presets/cg/crt/crtglow_lanczos.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 6
+    },
+    {
+      "id": "libretro-cg:crt/dotmask.cgp",
+      "path": "presets/cg/crt/dotmask.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:crt/gtuv50-radeon.cgp",
+      "path": "presets/cg/crt/gtuv50-radeon.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 8
+    },
+    {
+      "id": "libretro-cg:crt/gtuv50.cgp",
+      "path": "presets/cg/crt/gtuv50.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 8
+    },
+    {
+      "id": "libretro-cg:crt/ntsc-shadowmask-interlacing.cgp",
+      "path": "presets/cg/crt/ntsc-shadowmask-interlacing.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 26
+    },
+    {
+      "id": "libretro-cg:crt/ntsc-shadowmask-noblend.cgp",
+      "path": "presets/cg/crt/ntsc-shadowmask-noblend.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 23
+    },
+    {
+      "id": "libretro-cg:crt/ntsc-shadowmask.cgp",
+      "path": "presets/cg/crt/ntsc-shadowmask.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 23
+    },
+    {
+      "id": "libretro-cg:crt/phosphor-trails.cgp",
+      "path": "presets/cg/crt/phosphor-trails.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 2
+    },
+    {
+      "id": "libretro-cg:crt/phosphorlut-4k.cgp",
+      "path": "presets/cg/crt/phosphorlut-4k.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 27
+    },
+    {
+      "id": "libretro-cg:crt/phosphorlut-shadowmask.cgp",
+      "path": "presets/cg/crt/phosphorlut-shadowmask.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 23
+    },
+    {
+      "id": "libretro-cg:crt/shaders/phosphor.cgp",
+      "path": "presets/cg/crt/shaders/phosphor.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 3
+    },
+    {
+      "id": "libretro-cg:crt/shaders/phosphorlut-v3/phosphorlut-4k-noblend.cgp",
+      "path": "presets/cg/crt/shaders/phosphorlut-v3/phosphorlut-4k-noblend.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 27
+    },
+    {
+      "id": "libretro-cg:crt/shaders/phosphorlut-v3/phosphorlut-aperturemask-interlacing-noblend.cgp",
+      "path": "presets/cg/crt/shaders/phosphorlut-v3/phosphorlut-aperturemask-interlacing-noblend.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 26
+    },
+    {
+      "id": "libretro-cg:crt/shaders/phosphorlut-v3/phosphorlut-aperturemask-interlacing.cgp",
+      "path": "presets/cg/crt/shaders/phosphorlut-v3/phosphorlut-aperturemask-interlacing.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 26
+    },
+    {
+      "id": "libretro-cg:crt/shaders/phosphorlut-v3/phosphorlut-aperturemask-noblend.cgp",
+      "path": "presets/cg/crt/shaders/phosphorlut-v3/phosphorlut-aperturemask-noblend.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 23
+    },
+    {
+      "id": "libretro-cg:crt/shaders/phosphorlut-v3/phosphorlut-aperturemask.cgp",
+      "path": "presets/cg/crt/shaders/phosphorlut-v3/phosphorlut-aperturemask.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 23
+    },
+    {
+      "id": "libretro-cg:crt/shaders/phosphorlut-v3/phosphorlut-shadowmask-interlacing-noblend.cgp",
+      "path": "presets/cg/crt/shaders/phosphorlut-v3/phosphorlut-shadowmask-interlacing-noblend.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 26
+    },
+    {
+      "id": "libretro-cg:crt/shaders/phosphorlut-v3/phosphorlut-shadowmask-interlacing.cgp",
+      "path": "presets/cg/crt/shaders/phosphorlut-v3/phosphorlut-shadowmask-interlacing.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 26
+    },
+    {
+      "id": "libretro-cg:crt/shaders/phosphorlut-v3/phosphorlut-shadowmask-noblend.cgp",
+      "path": "presets/cg/crt/shaders/phosphorlut-v3/phosphorlut-shadowmask-noblend.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 23
+    },
+    {
+      "id": "libretro-cg:crt/snes-hires-blend.cgp",
+      "path": "presets/cg/crt/snes-hires-blend.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:crt/tv-highcontrast-hd-1152x672.cgp",
+      "path": "presets/cg/crt/tv-highcontrast-hd-1152x672.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:crt/tv-highcontrast-hd.cgp",
+      "path": "presets/cg/crt/tv-highcontrast-hd.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:crt/tvout-tweaks.cgp",
+      "path": "presets/cg/crt/tvout-tweaks.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 6
+    },
+    {
+      "id": "libretro-cg:crt/zfast-crt.cgp",
+      "path": "presets/cg/crt/zfast-crt.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 6
+    },
+    {
+      "id": "libretro-cg:ddt/ddt-extended.cgp",
+      "path": "presets/cg/ddt/ddt-extended.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:ddt/ddt-sharp.cgp",
+      "path": "presets/cg/ddt/ddt-sharp.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:ddt/ddt-waterpaint.cgp",
+      "path": "presets/cg/ddt/ddt-waterpaint.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:ddt/ddt.cgp",
+      "path": "presets/cg/ddt/ddt.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:denoisers/crt-fast-bilateral-super-xbr.cgp",
+      "path": "presets/cg/denoisers/crt-fast-bilateral-super-xbr.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 20
+    },
+    {
+      "id": "libretro-cg:denoisers/fast-bilateral-super-2xbr-3d-3p.cgp",
+      "path": "presets/cg/denoisers/fast-bilateral-super-2xbr-3d-3p.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 9
+    },
+    {
+      "id": "libretro-cg:denoisers/fast-bilateral-super-xbr-4p.cgp",
+      "path": "presets/cg/denoisers/fast-bilateral-super-xbr-4p.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 7
+    },
+    {
+      "id": "libretro-cg:denoisers/fast-bilateral-super-xbr-6p.cgp",
+      "path": "presets/cg/denoisers/fast-bilateral-super-xbr-6p.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 7
+    },
+    {
+      "id": "libretro-cg:denoisers/fast-bilateral-super-xbr-natural-vision.cgp",
+      "path": "presets/cg/denoisers/fast-bilateral-super-xbr-natural-vision.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 12
+    },
+    {
+      "id": "libretro-cg:denoisers/fast-bilateral-super-xbr.cgp",
+      "path": "presets/cg/denoisers/fast-bilateral-super-xbr.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 7
+    },
+    {
+      "id": "libretro-cg:denoisers/fast-bilateral.cgp",
+      "path": "presets/cg/denoisers/fast-bilateral.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 1
+    },
+    {
+      "id": "libretro-cg:dithering/cbod_v1.cgp",
+      "path": "presets/cg/dithering/cbod_v1.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:dithering/gdapt+xbr-hybrid+aa.cgp",
+      "path": "presets/cg/dithering/gdapt+xbr-hybrid+aa.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 6
+    },
+    {
+      "id": "libretro-cg:dithering/gdapt+xbr-hybrid+ddt.cgp",
+      "path": "presets/cg/dithering/gdapt+xbr-hybrid+ddt.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:dithering/gdapt.cgp",
+      "path": "presets/cg/dithering/gdapt.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:dithering/gendither.cgp",
+      "path": "presets/cg/dithering/gendither.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:dithering/mdapt+xbr-hybrid+aa.cgp",
+      "path": "presets/cg/dithering/mdapt+xbr-hybrid+aa.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 11
+    },
+    {
+      "id": "libretro-cg:dithering/mdapt+xbr-hybrid+ddt.cgp",
+      "path": "presets/cg/dithering/mdapt+xbr-hybrid+ddt.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 9
+    },
+    {
+      "id": "libretro-cg:dithering/mdapt.cgp",
+      "path": "presets/cg/dithering/mdapt.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 9
+    },
+    {
+      "id": "libretro-cg:eagle/super-eagle.cgp",
+      "path": "presets/cg/eagle/super-eagle.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:gpu/3dfx_4x1.cgp",
+      "path": "presets/cg/gpu/3dfx_4x1.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 1
+    },
+    {
+      "id": "libretro-cg:gpu/shaders/old/3dfx_4x1.cgp",
+      "path": "presets/cg/gpu/shaders/old/3dfx_4x1.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 1
+    },
+    {
+      "id": "libretro-cg:handheld/bevel.cgp",
+      "path": "presets/cg/handheld/bevel.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 1
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/dmg-2x.cgp",
+      "path": "presets/cg/handheld/console-border/dmg-2x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 20
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/dmg-3x.cgp",
+      "path": "presets/cg/handheld/console-border/dmg-3x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 20
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/dmg-4x.cgp",
+      "path": "presets/cg/handheld/console-border/dmg-4x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 20
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/dmg-5x.cgp",
+      "path": "presets/cg/handheld/console-border/dmg-5x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 20
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/dmg-6x.cgp",
+      "path": "presets/cg/handheld/console-border/dmg-6x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 20
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gb-dmg-alt-2x.cgp",
+      "path": "presets/cg/handheld/console-border/gb-dmg-alt-2x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 18
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gb-dmg-alt-3x.cgp",
+      "path": "presets/cg/handheld/console-border/gb-dmg-alt-3x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 18
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gb-dmg-alt-4x.cgp",
+      "path": "presets/cg/handheld/console-border/gb-dmg-alt-4x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 18
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gb-dmg-alt-5x.cgp",
+      "path": "presets/cg/handheld/console-border/gb-dmg-alt-5x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 18
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gb-dmg-alt-6x.cgp",
+      "path": "presets/cg/handheld/console-border/gb-dmg-alt-6x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 18
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gb-dmg-alt-7x.cgp",
+      "path": "presets/cg/handheld/console-border/gb-dmg-alt-7x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 18
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gb-light-alt-2x.cgp",
+      "path": "presets/cg/handheld/console-border/gb-light-alt-2x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 18
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gb-light-alt-3x.cgp",
+      "path": "presets/cg/handheld/console-border/gb-light-alt-3x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 18
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gb-light-alt-4x.cgp",
+      "path": "presets/cg/handheld/console-border/gb-light-alt-4x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 18
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gb-light-alt-5x.cgp",
+      "path": "presets/cg/handheld/console-border/gb-light-alt-5x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 18
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gb-light-alt-6x.cgp",
+      "path": "presets/cg/handheld/console-border/gb-light-alt-6x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 18
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gb-light-alt-7x.cgp",
+      "path": "presets/cg/handheld/console-border/gb-light-alt-7x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 18
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gb-pocket-2x.cgp",
+      "path": "presets/cg/handheld/console-border/gb-pocket-2x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 20
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gb-pocket-3x.cgp",
+      "path": "presets/cg/handheld/console-border/gb-pocket-3x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 20
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gb-pocket-4x.cgp",
+      "path": "presets/cg/handheld/console-border/gb-pocket-4x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 20
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gb-pocket-5x.cgp",
+      "path": "presets/cg/handheld/console-border/gb-pocket-5x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 20
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gb-pocket-6x.cgp",
+      "path": "presets/cg/handheld/console-border/gb-pocket-6x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 20
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gb-pocket-alt-2x.cgp",
+      "path": "presets/cg/handheld/console-border/gb-pocket-alt-2x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 18
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gb-pocket-alt-3x.cgp",
+      "path": "presets/cg/handheld/console-border/gb-pocket-alt-3x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 18
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gb-pocket-alt-4x.cgp",
+      "path": "presets/cg/handheld/console-border/gb-pocket-alt-4x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 18
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gb-pocket-alt-5x.cgp",
+      "path": "presets/cg/handheld/console-border/gb-pocket-alt-5x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 18
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gb-pocket-alt-6x.cgp",
+      "path": "presets/cg/handheld/console-border/gb-pocket-alt-6x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 18
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gb-pocket-alt-7x.cgp",
+      "path": "presets/cg/handheld/console-border/gb-pocket-alt-7x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 18
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gba-2x.cgp",
+      "path": "presets/cg/handheld/console-border/gba-2x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gba-3x.cgp",
+      "path": "presets/cg/handheld/console-border/gba-3x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gba-4x.cgp",
+      "path": "presets/cg/handheld/console-border/gba-4x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gba-5x.cgp",
+      "path": "presets/cg/handheld/console-border/gba-5x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gba-6x.cgp",
+      "path": "presets/cg/handheld/console-border/gba-6x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gba-lcd-grid-v2-2x.cgp",
+      "path": "presets/cg/handheld/console-border/gba-lcd-grid-v2-2x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 19
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gba-lcd-grid-v2-3x.cgp",
+      "path": "presets/cg/handheld/console-border/gba-lcd-grid-v2-3x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 19
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gba-lcd-grid-v2-4x.cgp",
+      "path": "presets/cg/handheld/console-border/gba-lcd-grid-v2-4x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 19
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gba-lcd-grid-v2-5x.cgp",
+      "path": "presets/cg/handheld/console-border/gba-lcd-grid-v2-5x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 19
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gba-lcd-grid-v2-6x.cgp",
+      "path": "presets/cg/handheld/console-border/gba-lcd-grid-v2-6x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 19
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gba-retro-v2-2x.cgp",
+      "path": "presets/cg/handheld/console-border/gba-retro-v2-2x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 6
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gba-retro-v2-3x.cgp",
+      "path": "presets/cg/handheld/console-border/gba-retro-v2-3x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 6
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gba-retro-v2-4x.cgp",
+      "path": "presets/cg/handheld/console-border/gba-retro-v2-4x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 6
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gba-retro-v2-5x.cgp",
+      "path": "presets/cg/handheld/console-border/gba-retro-v2-5x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 6
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gba-retro-v2-6x.cgp",
+      "path": "presets/cg/handheld/console-border/gba-retro-v2-6x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 6
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gbc-2x.cgp",
+      "path": "presets/cg/handheld/console-border/gbc-2x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gbc-3x.cgp",
+      "path": "presets/cg/handheld/console-border/gbc-3x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gbc-4x.cgp",
+      "path": "presets/cg/handheld/console-border/gbc-4x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gbc-5x.cgp",
+      "path": "presets/cg/handheld/console-border/gbc-5x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gbc-6x.cgp",
+      "path": "presets/cg/handheld/console-border/gbc-6x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gbc-lcd-grid-v2-2x.cgp",
+      "path": "presets/cg/handheld/console-border/gbc-lcd-grid-v2-2x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 19
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gbc-lcd-grid-v2-3x.cgp",
+      "path": "presets/cg/handheld/console-border/gbc-lcd-grid-v2-3x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 19
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gbc-lcd-grid-v2-4x.cgp",
+      "path": "presets/cg/handheld/console-border/gbc-lcd-grid-v2-4x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 19
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gbc-lcd-grid-v2-5x.cgp",
+      "path": "presets/cg/handheld/console-border/gbc-lcd-grid-v2-5x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 19
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gbc-lcd-grid-v2-6x.cgp",
+      "path": "presets/cg/handheld/console-border/gbc-lcd-grid-v2-6x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 19
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gbc-lcd-grid-v2-7x.cgp",
+      "path": "presets/cg/handheld/console-border/gbc-lcd-grid-v2-7x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 19
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gbc-retro-v2-2x.cgp",
+      "path": "presets/cg/handheld/console-border/gbc-retro-v2-2x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 6
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gbc-retro-v2-3x.cgp",
+      "path": "presets/cg/handheld/console-border/gbc-retro-v2-3x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 6
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gbc-retro-v2-4x.cgp",
+      "path": "presets/cg/handheld/console-border/gbc-retro-v2-4x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 6
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gbc-retro-v2-5x.cgp",
+      "path": "presets/cg/handheld/console-border/gbc-retro-v2-5x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 6
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gbc-retro-v2-6x.cgp",
+      "path": "presets/cg/handheld/console-border/gbc-retro-v2-6x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 6
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gbc-retro-v2-7x.cgp",
+      "path": "presets/cg/handheld/console-border/gbc-retro-v2-7x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 6
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gg-2x.cgp",
+      "path": "presets/cg/handheld/console-border/gg-2x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gg-3x.cgp",
+      "path": "presets/cg/handheld/console-border/gg-3x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gg-4x.cgp",
+      "path": "presets/cg/handheld/console-border/gg-4x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gg-5x.cgp",
+      "path": "presets/cg/handheld/console-border/gg-5x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/gg-6x.cgp",
+      "path": "presets/cg/handheld/console-border/gg-6x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/ngpc-2x.cgp",
+      "path": "presets/cg/handheld/console-border/ngpc-2x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/ngpc-3x.cgp",
+      "path": "presets/cg/handheld/console-border/ngpc-3x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/ngpc-4x.cgp",
+      "path": "presets/cg/handheld/console-border/ngpc-4x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/ngpc-5x.cgp",
+      "path": "presets/cg/handheld/console-border/ngpc-5x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/ngpc-6x.cgp",
+      "path": "presets/cg/handheld/console-border/ngpc-6x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/psp-2x.cgp",
+      "path": "presets/cg/handheld/console-border/psp-2x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 3
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/psp-3x.cgp",
+      "path": "presets/cg/handheld/console-border/psp-3x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/psp-4x.cgp",
+      "path": "presets/cg/handheld/console-border/psp-4x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/psp-5x.cgp",
+      "path": "presets/cg/handheld/console-border/psp-5x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:handheld/console-border/psp-6x.cgp",
+      "path": "presets/cg/handheld/console-border/psp-6x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:handheld/dot.cgp",
+      "path": "presets/cg/handheld/dot.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:handheld/ds-hybrid-sabr.cgp",
+      "path": "presets/cg/handheld/ds-hybrid-sabr.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 2
+    },
+    {
+      "id": "libretro-cg:handheld/gb-light-shader.cgp",
+      "path": "presets/cg/handheld/gb-light-shader.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 13
+    },
+    {
+      "id": "libretro-cg:handheld/gb-palette-dmg.cgp",
+      "path": "presets/cg/handheld/gb-palette-dmg.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:handheld/gb-palette-light.cgp",
+      "path": "presets/cg/handheld/gb-palette-light.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:handheld/gb-palette-pocket.cgp",
+      "path": "presets/cg/handheld/gb-palette-pocket.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:handheld/gb-pocket-shader.cgp",
+      "path": "presets/cg/handheld/gb-pocket-shader.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 13
+    },
+    {
+      "id": "libretro-cg:handheld/gb-shader.cgp",
+      "path": "presets/cg/handheld/gb-shader.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 13
+    },
+    {
+      "id": "libretro-cg:handheld/gba-color.cgp",
+      "path": "presets/cg/handheld/gba-color.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 1
+    },
+    {
+      "id": "libretro-cg:handheld/gbc-color.cgp",
+      "path": "presets/cg/handheld/gbc-color.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 1
+    },
+    {
+      "id": "libretro-cg:handheld/gbc-gambatte-color.cgp",
+      "path": "presets/cg/handheld/gbc-gambatte-color.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:handheld/lcd-cgwg.cgp",
+      "path": "presets/cg/handheld/lcd-cgwg.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 1
+    },
+    {
+      "id": "libretro-cg:handheld/lcd-grid-v2-gba-color-motionblur.cgp",
+      "path": "presets/cg/handheld/lcd-grid-v2-gba-color-motionblur.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 16
+    },
+    {
+      "id": "libretro-cg:handheld/lcd-grid-v2-gba-color.cgp",
+      "path": "presets/cg/handheld/lcd-grid-v2-gba-color.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 15
+    },
+    {
+      "id": "libretro-cg:handheld/lcd-grid-v2-gbc-color-motionblur.cgp",
+      "path": "presets/cg/handheld/lcd-grid-v2-gbc-color-motionblur.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 16
+    },
+    {
+      "id": "libretro-cg:handheld/lcd-grid-v2-gbc-color.cgp",
+      "path": "presets/cg/handheld/lcd-grid-v2-gbc-color.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 15
+    },
+    {
+      "id": "libretro-cg:handheld/lcd-grid-v2-motionblur.cgp",
+      "path": "presets/cg/handheld/lcd-grid-v2-motionblur.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 15
+    },
+    {
+      "id": "libretro-cg:handheld/lcd-grid-v2-nds-color-motionblur.cgp",
+      "path": "presets/cg/handheld/lcd-grid-v2-nds-color-motionblur.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 15
+    },
+    {
+      "id": "libretro-cg:handheld/lcd-grid-v2-nds-color.cgp",
+      "path": "presets/cg/handheld/lcd-grid-v2-nds-color.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 14
+    },
+    {
+      "id": "libretro-cg:handheld/lcd-grid-v2-palm-color-motionblur.cgp",
+      "path": "presets/cg/handheld/lcd-grid-v2-palm-color-motionblur.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 15
+    },
+    {
+      "id": "libretro-cg:handheld/lcd-grid-v2-palm-color.cgp",
+      "path": "presets/cg/handheld/lcd-grid-v2-palm-color.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 14
+    },
+    {
+      "id": "libretro-cg:handheld/lcd-grid-v2-psp-color-motionblur.cgp",
+      "path": "presets/cg/handheld/lcd-grid-v2-psp-color-motionblur.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 15
+    },
+    {
+      "id": "libretro-cg:handheld/lcd-grid-v2-psp-color.cgp",
+      "path": "presets/cg/handheld/lcd-grid-v2-psp-color.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 14
+    },
+    {
+      "id": "libretro-cg:handheld/lcd-grid-v2-vba-color-motionblur.cgp",
+      "path": "presets/cg/handheld/lcd-grid-v2-vba-color-motionblur.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 16
+    },
+    {
+      "id": "libretro-cg:handheld/lcd-grid-v2-vba-color.cgp",
+      "path": "presets/cg/handheld/lcd-grid-v2-vba-color.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 15
+    },
+    {
+      "id": "libretro-cg:handheld/lcd-grid-v2.cgp",
+      "path": "presets/cg/handheld/lcd-grid-v2.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 14
+    },
+    {
+      "id": "libretro-cg:handheld/lcd-shader-gba-color.cgp",
+      "path": "presets/cg/handheld/lcd-shader-gba-color.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 18
+    },
+    {
+      "id": "libretro-cg:handheld/lcd-shader-gbc-color.cgp",
+      "path": "presets/cg/handheld/lcd-shader-gbc-color.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 18
+    },
+    {
+      "id": "libretro-cg:handheld/lcd-shader-nds-color.cgp",
+      "path": "presets/cg/handheld/lcd-shader-nds-color.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 17
+    },
+    {
+      "id": "libretro-cg:handheld/lcd-shader-palm-color.cgp",
+      "path": "presets/cg/handheld/lcd-shader-palm-color.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 17
+    },
+    {
+      "id": "libretro-cg:handheld/lcd-shader-psp-color.cgp",
+      "path": "presets/cg/handheld/lcd-shader-psp-color.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 17
+    },
+    {
+      "id": "libretro-cg:handheld/lcd-shader-vba-color.cgp",
+      "path": "presets/cg/handheld/lcd-shader-vba-color.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 18
+    },
+    {
+      "id": "libretro-cg:handheld/lcd-shader.cgp",
+      "path": "presets/cg/handheld/lcd-shader.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 17
+    },
+    {
+      "id": "libretro-cg:handheld/lcd3x.cgp",
+      "path": "presets/cg/handheld/lcd3x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:handheld/nds-color.cgp",
+      "path": "presets/cg/handheld/nds-color.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:handheld/nds.cgp",
+      "path": "presets/cg/handheld/nds.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 38
+    },
+    {
+      "id": "libretro-cg:handheld/palm-color.cgp",
+      "path": "presets/cg/handheld/palm-color.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:handheld/psp-color.cgp",
+      "path": "presets/cg/handheld/psp-color.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:handheld/retro-v2.cgp",
+      "path": "presets/cg/handheld/retro-v2.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 1
+    },
+    {
+      "id": "libretro-cg:handheld/shaders/lcd-shader/backup-2/lcd-shader.cgp",
+      "path": "presets/cg/handheld/shaders/lcd-shader/backup-2/lcd-shader.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:handheld/shaders/lcd-shader/backup-3/lcd-shader.cgp",
+      "path": "presets/cg/handheld/shaders/lcd-shader/backup-3/lcd-shader.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:handheld/shaders/lcd-shader/backup/lcd-shader.cgp",
+      "path": "presets/cg/handheld/shaders/lcd-shader/backup/lcd-shader.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:handheld/vba-color.cgp",
+      "path": "presets/cg/handheld/vba-color.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 1
+    },
+    {
+      "id": "libretro-cg:handheld/zfast-lcd.cgp",
+      "path": "presets/cg/handheld/zfast-lcd.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 2
+    },
+    {
+      "id": "libretro-cg:hqx/hq2x.cgp",
+      "path": "presets/cg/hqx/hq2x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 3
+    },
+    {
+      "id": "libretro-cg:hqx/hq3x.cgp",
+      "path": "presets/cg/hqx/hq3x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 3
+    },
+    {
+      "id": "libretro-cg:hqx/hq4x.cgp",
+      "path": "presets/cg/hqx/hq4x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 3
+    },
+    {
+      "id": "libretro-cg:hqx/single-pass/hq2x.cgp",
+      "path": "presets/cg/hqx/single-pass/hq2x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 3
+    },
+    {
+      "id": "libretro-cg:hqx/single-pass/hq3x.cgp",
+      "path": "presets/cg/hqx/single-pass/hq3x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 3
+    },
+    {
+      "id": "libretro-cg:hqx/single-pass/hq4x.cgp",
+      "path": "presets/cg/hqx/single-pass/hq4x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 3
+    },
+    {
+      "id": "libretro-cg:interpolation/aann.cgp",
+      "path": "presets/cg/interpolation/aann.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:interpolation/pixellate.cgp",
+      "path": "presets/cg/interpolation/pixellate.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:interpolation/quilez.cgp",
+      "path": "presets/cg/interpolation/quilez.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:interpolation/sharp-bilinear.cgp",
+      "path": "presets/cg/interpolation/sharp-bilinear.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 2
+    },
+    {
+      "id": "libretro-cg:interpolation/smootheststep.cgp",
+      "path": "presets/cg/interpolation/smootheststep.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:interpolation/smoothstep.cgp",
+      "path": "presets/cg/interpolation/smoothstep.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:motionblur/braid-rewind.cgp",
+      "path": "presets/cg/motionblur/braid-rewind.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:motionblur/feedback.cgp",
+      "path": "presets/cg/motionblur/feedback.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 1
+    },
+    {
+      "id": "libretro-cg:motionblur/motionblur-blue.cgp",
+      "path": "presets/cg/motionblur/motionblur-blue.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:motionblur/motionblur-color.cgp",
+      "path": "presets/cg/motionblur/motionblur-color.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:motionblur/motionblur-simple.cgp",
+      "path": "presets/cg/motionblur/motionblur-simple.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:motionblur/response-time.cgp",
+      "path": "presets/cg/motionblur/response-time.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 1
+    },
+    {
+      "id": "libretro-cg:mudlord/bloom.cgp",
+      "path": "presets/cg/mudlord/bloom.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 3
+    },
+    {
+      "id": "libretro-cg:mudlord/blur.cgp",
+      "path": "presets/cg/mudlord/blur.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 1
+    },
+    {
+      "id": "libretro-cg:mudlord/emboss.cgp",
+      "path": "presets/cg/mudlord/emboss.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:mudlord/mud-mudlord.cgp",
+      "path": "presets/cg/mudlord/mud-mudlord.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:mudlord/noise-mudlord.cgp",
+      "path": "presets/cg/mudlord/noise-mudlord.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:mudlord/oldtv.cgp",
+      "path": "presets/cg/mudlord/oldtv.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 11
+    },
+    {
+      "id": "libretro-cg:mudlord/sharpen.cgp",
+      "path": "presets/cg/mudlord/sharpen.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 1
+    },
+    {
+      "id": "libretro-cg:mudlord/toon.cgp",
+      "path": "presets/cg/mudlord/toon.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:mudlord/waterpaint-mudlord.cgp",
+      "path": "presets/cg/mudlord/waterpaint-mudlord.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 2
+    },
+    {
+      "id": "libretro-cg:nearest.cgp",
+      "path": "presets/cg/nearest.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:nedi/fast-bilateral-nedi.cgp",
+      "path": "presets/cg/nedi/fast-bilateral-nedi.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:nedi/nedi.cgp",
+      "path": "presets/cg/nedi/nedi.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 3
+    },
+    {
+      "id": "libretro-cg:neon/neon-variation-1.cgp",
+      "path": "presets/cg/neon/neon-variation-1.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:ntsc/artifact-colors.cgp",
+      "path": "presets/cg/ntsc/artifact-colors.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 6
+    },
+    {
+      "id": "libretro-cg:ntsc/ntsc-256px-gauss-scanline.cgp",
+      "path": "presets/cg/ntsc/ntsc-256px-gauss-scanline.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 2
+    },
+    {
+      "id": "libretro-cg:ntsc/ntsc-256px-svideo-gauss-scanline.cgp",
+      "path": "presets/cg/ntsc/ntsc-256px-svideo-gauss-scanline.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 2
+    },
+    {
+      "id": "libretro-cg:ntsc/ntsc-256px-svideo.cgp",
+      "path": "presets/cg/ntsc/ntsc-256px-svideo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 2
+    },
+    {
+      "id": "libretro-cg:ntsc/ntsc-256px.cgp",
+      "path": "presets/cg/ntsc/ntsc-256px.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 2
+    },
+    {
+      "id": "libretro-cg:ntsc/ntsc-320px-gauss-scanline.cgp",
+      "path": "presets/cg/ntsc/ntsc-320px-gauss-scanline.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 2
+    },
+    {
+      "id": "libretro-cg:ntsc/ntsc-320px-svideo-gauss-scanline.cgp",
+      "path": "presets/cg/ntsc/ntsc-320px-svideo-gauss-scanline.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 2
+    },
+    {
+      "id": "libretro-cg:ntsc/ntsc-320px-svideo.cgp",
+      "path": "presets/cg/ntsc/ntsc-320px-svideo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 2
+    },
+    {
+      "id": "libretro-cg:ntsc/ntsc-320px.cgp",
+      "path": "presets/cg/ntsc/ntsc-320px.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 2
+    },
+    {
+      "id": "libretro-cg:ntsc/ntsc-nes.cgp",
+      "path": "presets/cg/ntsc/ntsc-nes.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 7
+    },
+    {
+      "id": "libretro-cg:ntsc/ntsc-svideo.cgp",
+      "path": "presets/cg/ntsc/ntsc-svideo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 2
+    },
+    {
+      "id": "libretro-cg:ntsc/ntsc-vcr.cgp",
+      "path": "presets/cg/ntsc/ntsc-vcr.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 22
+    },
+    {
+      "id": "libretro-cg:ntsc/ntsc.cgp",
+      "path": "presets/cg/ntsc/ntsc.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 2
+    },
+    {
+      "id": "libretro-cg:pal/pal-r57shell-moire-only.cgp",
+      "path": "presets/cg/pal/pal-r57shell-moire-only.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:pal/pal-r57shell-nes-svideo.cgp",
+      "path": "presets/cg/pal/pal-r57shell-nes-svideo.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:pal/pal-r57shell.cgp",
+      "path": "presets/cg/pal/pal-r57shell.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 16
+    },
+    {
+      "id": "libretro-cg:pal/pal-singlepass.cgp",
+      "path": "presets/cg/pal/pal-singlepass.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 3
+    },
+    {
+      "id": "libretro-cg:python/python.cgp",
+      "path": "presets/cg/python/python.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:quad/biquad.cgp",
+      "path": "presets/cg/quad/biquad.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 1
+    },
+    {
+      "id": "libretro-cg:quad/quad_interp.cgp",
+      "path": "presets/cg/quad/quad_interp.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 3
+    },
+    {
+      "id": "libretro-cg:reshade/bsnes-gamma-ramp.cgp",
+      "path": "presets/cg/reshade/bsnes-gamma-ramp.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 1
+    },
+    {
+      "id": "libretro-cg:reshade/gba.cgp",
+      "path": "presets/cg/reshade/gba.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 1
+    },
+    {
+      "id": "libretro-cg:reshade/halftone-print.cgp",
+      "path": "presets/cg/reshade/halftone-print.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 2
+    },
+    {
+      "id": "libretro-cg:reshade/lut.cgp",
+      "path": "presets/cg/reshade/lut.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 1
+    },
+    {
+      "id": "libretro-cg:reshade/nds.cgp",
+      "path": "presets/cg/reshade/nds.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 1
+    },
+    {
+      "id": "libretro-cg:reshade/vba.cgp",
+      "path": "presets/cg/reshade/vba.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 1
+    },
+    {
+      "id": "libretro-cg:sabr/sabr-v1.1.cgp",
+      "path": "presets/cg/sabr/sabr-v1.1.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:sabr/sabr-v3.0.cgp",
+      "path": "presets/cg/sabr/sabr-v3.0.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:scalefx/scalefx+rAA.cgp",
+      "path": "presets/cg/scalefx/scalefx+rAA.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 9
+    },
+    {
+      "id": "libretro-cg:scalefx/scalefx-hybrid.cgp",
+      "path": "presets/cg/scalefx/scalefx-hybrid.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:scalefx/scalefx.cgp",
+      "path": "presets/cg/scalefx/scalefx.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 3
+    },
+    {
+      "id": "libretro-cg:scalefx/shaders/old/scalefx.cgp",
+      "path": "presets/cg/scalefx/shaders/old/scalefx.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 1
+    },
+    {
+      "id": "libretro-cg:scalefx/shaders/old/scalefx9.cgp",
+      "path": "presets/cg/scalefx/shaders/old/scalefx9.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 1
+    },
+    {
+      "id": "libretro-cg:scalefx/shaders/old/scalefx_hybrid.cgp",
+      "path": "presets/cg/scalefx/shaders/old/scalefx_hybrid.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 2
+    },
+    {
+      "id": "libretro-cg:scalefx/shaders/old/xsoft+scalefx+sharpsmoother.cgp",
+      "path": "presets/cg/scalefx/shaders/old/xsoft+scalefx+sharpsmoother.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 9
+    },
+    {
+      "id": "libretro-cg:scalefx/shaders/old/xsoft+scalefx.cgp",
+      "path": "presets/cg/scalefx/shaders/old/xsoft+scalefx.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:scalefx/shaders/old/xsoft+scalefx_hybrid.cgp",
+      "path": "presets/cg/scalefx/shaders/old/xsoft+scalefx_hybrid.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 5
+    },
+    {
+      "id": "libretro-cg:scalefx/shaders/old/xsofter+scalefx.cgp",
+      "path": "presets/cg/scalefx/shaders/old/xsofter+scalefx.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:scalefx/shaders/old/xsofter+scalefx_hybrid.cgp",
+      "path": "presets/cg/scalefx/shaders/old/xsofter+scalefx_hybrid.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 5
+    },
+    {
+      "id": "libretro-cg:scalehq/2xScaleHQ.cgp",
+      "path": "presets/cg/scalehq/2xScaleHQ.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:scalehq/4xScaleHQ.cgp",
+      "path": "presets/cg/scalehq/4xScaleHQ.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:scalenx/scale2x.cgp",
+      "path": "presets/cg/scalenx/scale2x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:scalenx/scale2xSFX.cgp",
+      "path": "presets/cg/scalenx/scale2xSFX.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 3
+    },
+    {
+      "id": "libretro-cg:scalenx/scale2xplus.cgp",
+      "path": "presets/cg/scalenx/scale2xplus.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:scalenx/scale3x.cgp",
+      "path": "presets/cg/scalenx/scale3x.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:scalenx/scale3xSFX.cgp",
+      "path": "presets/cg/scalenx/scale3xSFX.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 3
+    },
+    {
+      "id": "libretro-cg:sharpen/adaptive-sharpen-multipass.cgp",
+      "path": "presets/cg/sharpen/adaptive-sharpen-multipass.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 2
+    },
+    {
+      "id": "libretro-cg:sharpen/adaptive-sharpen.cgp",
+      "path": "presets/cg/sharpen/adaptive-sharpen.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 1
+    },
+    {
+      "id": "libretro-cg:sharpen/super-xbr-super-res.cgp",
+      "path": "presets/cg/sharpen/super-xbr-super-res.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 10
+    },
+    {
+      "id": "libretro-cg:waterpaint/water.cgp",
+      "path": "presets/cg/waterpaint/water.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:waterpaint/waterpaint-hc.cgp",
+      "path": "presets/cg/waterpaint/waterpaint-hc.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:waterpaint/waterpaint.cgp",
+      "path": "presets/cg/waterpaint/waterpaint.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:windowed/jinc2-sharp.cgp",
+      "path": "presets/cg/windowed/jinc2-sharp.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 3
+    },
+    {
+      "id": "libretro-cg:windowed/jinc2-sharper-3d.cgp",
+      "path": "presets/cg/windowed/jinc2-sharper-3d.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:windowed/jinc2-sharper.cgp",
+      "path": "presets/cg/windowed/jinc2-sharper.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 3
+    },
+    {
+      "id": "libretro-cg:windowed/jinc2.cgp",
+      "path": "presets/cg/windowed/jinc2.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 3
+    },
+    {
+      "id": "libretro-cg:windowed/lanczos12.cgp",
+      "path": "presets/cg/windowed/lanczos12.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:windowed/lanczos16.cgp",
+      "path": "presets/cg/windowed/lanczos16.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:windowed/lanczos2-sharp-3d.cgp",
+      "path": "presets/cg/windowed/lanczos2-sharp-3d.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:windowed/lanczos2-sharp.cgp",
+      "path": "presets/cg/windowed/lanczos2-sharp.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 3
+    },
+    {
+      "id": "libretro-cg:windowed/lanczos4.cgp",
+      "path": "presets/cg/windowed/lanczos4.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:windowed/lanczos6.cgp",
+      "path": "presets/cg/windowed/lanczos6.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:xbr/5xbr-retro.cgp",
+      "path": "presets/cg/xbr/5xbr-retro.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:xbr/shaders/xbr-lv2-multipass/xbr-lv2-a.cgp",
+      "path": "presets/cg/xbr/shaders/xbr-lv2-multipass/xbr-lv2-a.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:xbr/shaders/xbr-lv2-multipass/xbr-lv2-b.cgp",
+      "path": "presets/cg/xbr/shaders/xbr-lv2-multipass/xbr-lv2-b.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:xbr/shaders/xbr-lv2-multipass/xbr-lv2-c.cgp",
+      "path": "presets/cg/xbr/shaders/xbr-lv2-multipass/xbr-lv2-c.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:xbr/shaders/xbr-lv2-multipass/xbr-lv2-d.cgp",
+      "path": "presets/cg/xbr/shaders/xbr-lv2-multipass/xbr-lv2-d.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:xbr/shaders/xbr-lv2-multipass/xbr-lv2-dilation-a.cgp",
+      "path": "presets/cg/xbr/shaders/xbr-lv2-multipass/xbr-lv2-dilation-a.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 3
+    },
+    {
+      "id": "libretro-cg:xbr/shaders/xbr-lv2-multipass/xbr-lv2-dilation-b.cgp",
+      "path": "presets/cg/xbr/shaders/xbr-lv2-multipass/xbr-lv2-dilation-b.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 3
+    },
+    {
+      "id": "libretro-cg:xbr/shaders/xbr-lv2-multipass/xbr-lv2-dilation-c.cgp",
+      "path": "presets/cg/xbr/shaders/xbr-lv2-multipass/xbr-lv2-dilation-c.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 3
+    },
+    {
+      "id": "libretro-cg:xbr/shaders/xbr-lv2-multipass/xbr-lv2-dilation-d.cgp",
+      "path": "presets/cg/xbr/shaders/xbr-lv2-multipass/xbr-lv2-dilation-d.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 3
+    },
+    {
+      "id": "libretro-cg:xbr/shaders/xbr-lv2-multipass/xbr-lv2-noblend-dilation-c.cgp",
+      "path": "presets/cg/xbr/shaders/xbr-lv2-multipass/xbr-lv2-noblend-dilation-c.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 3
+    },
+    {
+      "id": "libretro-cg:xbr/super-2xbr-3d-2p.cgp",
+      "path": "presets/cg/xbr/super-2xbr-3d-2p.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 6
+    },
+    {
+      "id": "libretro-cg:xbr/super-2xbr-3d-3p-smoother.cgp",
+      "path": "presets/cg/xbr/super-2xbr-3d-3p-smoother.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 6
+    },
+    {
+      "id": "libretro-cg:xbr/super-4xbr-3d-4p.cgp",
+      "path": "presets/cg/xbr/super-4xbr-3d-4p.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 6
+    },
+    {
+      "id": "libretro-cg:xbr/super-4xbr-3d-6p-smoother.cgp",
+      "path": "presets/cg/xbr/super-4xbr-3d-6p-smoother.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 3
+    },
+    {
+      "id": "libretro-cg:xbr/super-8xbr-3d-6p.cgp",
+      "path": "presets/cg/xbr/super-8xbr-3d-6p.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 6
+    },
+    {
+      "id": "libretro-cg:xbr/super-xbr-2p.cgp",
+      "path": "presets/cg/xbr/super-xbr-2p.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 6
+    },
+    {
+      "id": "libretro-cg:xbr/super-xbr-3p-smoother.cgp",
+      "path": "presets/cg/xbr/super-xbr-3p-smoother.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 6
+    },
+    {
+      "id": "libretro-cg:xbr/super-xbr-6p-adaptive.cgp",
+      "path": "presets/cg/xbr/super-xbr-6p-adaptive.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 7
+    },
+    {
+      "id": "libretro-cg:xbr/super-xbr-6p-small-details.cgp",
+      "path": "presets/cg/xbr/super-xbr-6p-small-details.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 6
+    },
+    {
+      "id": "libretro-cg:xbr/super-xbr-6p.cgp",
+      "path": "presets/cg/xbr/super-xbr-6p.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 6
+    },
+    {
+      "id": "libretro-cg:xbr/super-xbr-deposterize.cgp",
+      "path": "presets/cg/xbr/super-xbr-deposterize.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 10
+    },
+    {
+      "id": "libretro-cg:xbr/super-xbr-fast-3p.cgp",
+      "path": "presets/cg/xbr/super-xbr-fast-3p.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 6
+    },
+    {
+      "id": "libretro-cg:xbr/super-xbr-fast-6p.cgp",
+      "path": "presets/cg/xbr/super-xbr-fast-6p.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 3
+    },
+    {
+      "id": "libretro-cg:xbr/xbr-hybrid.cgp",
+      "path": "presets/cg/xbr/xbr-hybrid.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:xbr/xbr-lv1-noblend.cgp",
+      "path": "presets/cg/xbr/xbr-lv1-noblend.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 2
+    },
+    {
+      "id": "libretro-cg:xbr/xbr-lv2-3d.cgp",
+      "path": "presets/cg/xbr/xbr-lv2-3d.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 6
+    },
+    {
+      "id": "libretro-cg:xbr/xbr-lv2-accuracy-multipass.cgp",
+      "path": "presets/cg/xbr/xbr-lv2-accuracy-multipass.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 3
+    },
+    {
+      "id": "libretro-cg:xbr/xbr-lv2-accuracy-smart-blur.cgp",
+      "path": "presets/cg/xbr/xbr-lv2-accuracy-smart-blur.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 6
+    },
+    {
+      "id": "libretro-cg:xbr/xbr-lv2-deposterize.cgp",
+      "path": "presets/cg/xbr/xbr-lv2-deposterize.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 8
+    },
+    {
+      "id": "libretro-cg:xbr/xbr-lv2-fast.cgp",
+      "path": "presets/cg/xbr/xbr-lv2-fast.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:xbr/xbr-lv2-multipass.cgp",
+      "path": "presets/cg/xbr/xbr-lv2-multipass.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:xbr/xbr-lv2-noblend.cgp",
+      "path": "presets/cg/xbr/xbr-lv2-noblend.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 2
+    },
+    {
+      "id": "libretro-cg:xbr/xbr-lv2-small-details.cgp",
+      "path": "presets/cg/xbr/xbr-lv2-small-details.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:xbr/xbr-lv2.cgp",
+      "path": "presets/cg/xbr/xbr-lv2.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:xbr/xbr-lv3-multipass.cgp",
+      "path": "presets/cg/xbr/xbr-lv3-multipass.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:xbr/xbr-lv3-noblend.cgp",
+      "path": "presets/cg/xbr/xbr-lv3-noblend.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 3
+    },
+    {
+      "id": "libretro-cg:xbr/xbr-lv3.cgp",
+      "path": "presets/cg/xbr/xbr-lv3.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:xbr/xbr-mlv4-dilation.cgp",
+      "path": "presets/cg/xbr/xbr-mlv4-dilation.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:xbr/xbr-mlv4-multipass.cgp",
+      "path": "presets/cg/xbr/xbr-mlv4-multipass.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:xbrz/2xbrz-linear.cgp",
+      "path": "presets/cg/xbrz/2xbrz-linear.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:xbrz/3xbrz-linear.cgp",
+      "path": "presets/cg/xbrz/3xbrz-linear.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:xbrz/4xbrz-linear.cgp",
+      "path": "presets/cg/xbrz/4xbrz-linear.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:xbrz/5xbrz-linear.cgp",
+      "path": "presets/cg/xbrz/5xbrz-linear.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:xbrz/6xbrz-linear.cgp",
+      "path": "presets/cg/xbrz/6xbrz-linear.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:xbrz/xbrz-freescale-multipass.cgp",
+      "path": "presets/cg/xbrz/xbrz-freescale-multipass.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:xbrz/xbrz-freescale.cgp",
+      "path": "presets/cg/xbrz/xbrz-freescale.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:xsai/super-2xsai.cgp",
+      "path": "presets/cg/xsai/super-2xsai.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:xsal/2xsal-level2-crt.cgp",
+      "path": "presets/cg/xsal/2xsal-level2-crt.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:xsal/2xsal.cgp",
+      "path": "presets/cg/xsal/2xsal.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:xsal/4xsal-level2-crt.cgp",
+      "path": "presets/cg/xsal/4xsal-level2-crt.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:xsal/4xsal-level2-hq.cgp",
+      "path": "presets/cg/xsal/4xsal-level2-hq.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:xsal/4xsal-level2.cgp",
+      "path": "presets/cg/xsal/4xsal-level2.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 0
+    },
+    {
+      "id": "libretro-cg:xsal/4xsal-level3-xbr-fast.cgp",
+      "path": "presets/cg/xsal/4xsal-level3-xbr-fast.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:xsal/4xsal-level3-xbr-soft-fast.cgp",
+      "path": "presets/cg/xsal/4xsal-level3-xbr-soft-fast.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 4
+    },
+    {
+      "id": "libretro-cg:xsal/4xsal-level3-xbr-soft.cgp",
+      "path": "presets/cg/xsal/4xsal-level3-xbr-soft.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 5
+    },
+    {
+      "id": "libretro-cg:xsal/4xsal-level3-xbr.cgp",
+      "path": "presets/cg/xsal/4xsal-level3-xbr.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 5
+    },
+    {
+      "id": "libretro-cg:xsoft/4xsoft.cgp",
+      "path": "presets/cg/xsoft/4xsoft.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 3
+    },
+    {
+      "id": "libretro-cg:xsoft/4xsoftSdB.cgp",
+      "path": "presets/cg/xsoft/4xsoftSdB.cgp",
+      "status": "active",
+      "engine": "retroarch-cgp",
+      "message": "",
+      "parameters": 3
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>RetroTube renderer smoke test</title>
+    <link rel="stylesheet" href="../content/content.css">
+    <style>
+      #player {
+        position: relative;
+        width: 320px;
+        height: 180px;
+        background: black;
+      }
+
+      video {
+        position: absolute;
+        inset: 0;
+        width: 320px;
+        height: 180px;
+      }
+    </style>
+  </head>
+  <body data-result="running">
+    <p id="result">RUNNING</p>
+    <div id="player"><video muted autoplay></video></div>
+    <script src="renderer-smoke-setup.js"></script>
+    <script src="../shared/presets.js"></script>
+    <script src="../content/shaders.js"></script>
+    <script src="../content/retroarch.js"></script>
+    <script src="../content/content.js"></script>
+    <script src="renderer-smoke-assert.js"></script>
+  </body>
+</html>

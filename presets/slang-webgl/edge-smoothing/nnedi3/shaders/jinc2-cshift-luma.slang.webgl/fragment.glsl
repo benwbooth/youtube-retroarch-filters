@@ -1,0 +1,179 @@
+#version 300 es
+precision highp float;
+precision highp int;
+
+struct UBO
+{
+    highp mat4 MVP;
+};
+
+uniform UBO global;
+
+struct Push
+{
+    highp vec4 SourceSize;
+    highp vec4 OriginalSize;
+    highp vec4 OutputSize;
+    uint FrameCount;
+    highp float JINC2_WINDOW_SINC;
+    highp float JINC2_SINC;
+    highp float JINC2_AR_STRENGTH;
+    highp float NNEDI_CSHIFT_PIXELS;
+};
+
+uniform Push params;
+
+uniform highp sampler2D Source;
+
+in highp vec2 vTexCoord;
+layout(location = 0) out highp vec4 FragColor;
+
+highp float d(highp vec2 pt1, highp vec2 pt2)
+{
+    highp vec2 v = pt2 - pt1;
+    return sqrt(dot(v, v));
+}
+
+highp vec4 resampler(highp vec4 x)
+{
+    highp float _70;
+    if (x.x == 0.0)
+    {
+        _70 = (params.JINC2_WINDOW_SINC * 3.1415927410125732421875) * (params.JINC2_SINC * 3.1415927410125732421875);
+    }
+    else
+    {
+        _70 = (sin(x.x * (params.JINC2_WINDOW_SINC * 3.1415927410125732421875)) * sin(x.x * (params.JINC2_SINC * 3.1415927410125732421875))) / (x.x * x.x);
+    }
+    highp vec4 res;
+    res.x = _70;
+    highp float _116;
+    if (x.y == 0.0)
+    {
+        _116 = (params.JINC2_WINDOW_SINC * 3.1415927410125732421875) * (params.JINC2_SINC * 3.1415927410125732421875);
+    }
+    else
+    {
+        _116 = (sin(x.y * (params.JINC2_WINDOW_SINC * 3.1415927410125732421875)) * sin(x.y * (params.JINC2_SINC * 3.1415927410125732421875))) / (x.y * x.y);
+    }
+    res.y = _116;
+    highp float _154;
+    if (x.z == 0.0)
+    {
+        _154 = (params.JINC2_WINDOW_SINC * 3.1415927410125732421875) * (params.JINC2_SINC * 3.1415927410125732421875);
+    }
+    else
+    {
+        _154 = (sin(x.z * (params.JINC2_WINDOW_SINC * 3.1415927410125732421875)) * sin(x.z * (params.JINC2_SINC * 3.1415927410125732421875))) / (x.z * x.z);
+    }
+    res.z = _154;
+    highp float _192;
+    if (x.w == 0.0)
+    {
+        _192 = (params.JINC2_WINDOW_SINC * 3.1415927410125732421875) * (params.JINC2_SINC * 3.1415927410125732421875);
+    }
+    else
+    {
+        _192 = (sin(x.w * (params.JINC2_WINDOW_SINC * 3.1415927410125732421875)) * sin(x.w * (params.JINC2_SINC * 3.1415927410125732421875))) / (x.w * x.w);
+    }
+    res.w = _192;
+    return res;
+}
+
+highp float min4(highp float a, highp float b, highp float c, highp float d_1)
+{
+    return min(a, min(b, min(c, d_1)));
+}
+
+highp float max4(highp float a, highp float b, highp float c, highp float d_1)
+{
+    return max(a, max(b, max(c, d_1)));
+}
+
+void main()
+{
+    highp vec2 dx = vec2(1.0, 0.0);
+    highp vec2 dy = vec2(0.0, 1.0);
+    highp vec2 pc = vec2((vTexCoord.x / params.SourceSize.z) - params.NNEDI_CSHIFT_PIXELS, (vTexCoord.y / params.SourceSize.w) - params.NNEDI_CSHIFT_PIXELS);
+    highp vec2 tc = floor(pc - vec2(0.5)) + vec2(0.5);
+    highp vec2 param = pc;
+    highp vec2 param_1 = (tc - dx) - dy;
+    highp vec2 param_2 = pc;
+    highp vec2 param_3 = tc - dy;
+    highp vec2 param_4 = pc;
+    highp vec2 param_5 = (tc + dx) - dy;
+    highp vec2 param_6 = pc;
+    highp vec2 param_7 = (tc + (dx * 2.0)) - dy;
+    highp vec4 param_8 = vec4(d(param, param_1), d(param_2, param_3), d(param_4, param_5), d(param_6, param_7));
+    highp mat4 weights;
+    weights[0] = resampler(param_8);
+    highp vec2 param_9 = pc;
+    highp vec2 param_10 = tc - dx;
+    highp vec2 param_11 = pc;
+    highp vec2 param_12 = tc;
+    highp vec2 param_13 = pc;
+    highp vec2 param_14 = tc + dx;
+    highp vec2 param_15 = pc;
+    highp vec2 param_16 = tc + (dx * 2.0);
+    highp vec4 param_17 = vec4(d(param_9, param_10), d(param_11, param_12), d(param_13, param_14), d(param_15, param_16));
+    weights[1] = resampler(param_17);
+    highp vec2 param_18 = pc;
+    highp vec2 param_19 = (tc - dx) + dy;
+    highp vec2 param_20 = pc;
+    highp vec2 param_21 = tc + dy;
+    highp vec2 param_22 = pc;
+    highp vec2 param_23 = (tc + dx) + dy;
+    highp vec2 param_24 = pc;
+    highp vec2 param_25 = (tc + (dx * 2.0)) + dy;
+    highp vec4 param_26 = vec4(d(param_18, param_19), d(param_20, param_21), d(param_22, param_23), d(param_24, param_25));
+    weights[2] = resampler(param_26);
+    highp vec2 param_27 = pc;
+    highp vec2 param_28 = (tc - dx) + (dy * 2.0);
+    highp vec2 param_29 = pc;
+    highp vec2 param_30 = tc + (dy * 2.0);
+    highp vec2 param_31 = pc;
+    highp vec2 param_32 = (tc + dx) + (dy * 2.0);
+    highp vec2 param_33 = pc;
+    highp vec2 param_34 = (tc + (dx * 2.0)) + (dy * 2.0);
+    highp vec4 param_35 = vec4(d(param_27, param_28), d(param_29, param_30), d(param_31, param_32), d(param_33, param_34));
+    weights[3] = resampler(param_35);
+    dx *= params.SourceSize.zw;
+    dy *= params.SourceSize.zw;
+    tc *= params.SourceSize.zw;
+    highp float c00 = texture(Source, (tc - dx) - dy).x;
+    highp float c10 = texture(Source, tc - dy).x;
+    highp float c20 = texture(Source, (tc + dx) - dy).x;
+    highp float c30 = texture(Source, (tc + (dx * 2.0)) - dy).x;
+    highp float c01 = texture(Source, tc - dx).x;
+    highp float c11 = texture(Source, tc).x;
+    highp float c21 = texture(Source, tc + dx).x;
+    highp float c31 = texture(Source, tc + (dx * 2.0)).x;
+    highp float c02 = texture(Source, (tc - dx) + dy).x;
+    highp float c12 = texture(Source, tc + dy).x;
+    highp float c22 = texture(Source, (tc + dx) + dy).x;
+    highp float c32 = texture(Source, (tc + (dx * 2.0)) + dy).x;
+    highp float c03 = texture(Source, (tc - dx) + (dy * 2.0)).x;
+    highp float c13 = texture(Source, tc + (dy * 2.0)).x;
+    highp float c23 = texture(Source, (tc + dx) + (dy * 2.0)).x;
+    highp float c33 = texture(Source, (tc + (dx * 2.0)) + (dy * 2.0)).x;
+    highp float param_36 = c11;
+    highp float param_37 = c21;
+    highp float param_38 = c12;
+    highp float param_39 = c22;
+    highp float min_sample = min4(param_36, param_37, param_38, param_39);
+    highp float param_40 = c11;
+    highp float param_41 = c21;
+    highp float param_42 = c12;
+    highp float param_43 = c22;
+    highp float max_sample = max4(param_40, param_41, param_42, param_43);
+    highp float color = dot(vec4(c00, c10, c20, c30), weights[0]);
+    color += dot(vec4(c01, c11, c21, c31), weights[1]);
+    color += dot(vec4(c02, c12, c22, c32), weights[2]);
+    color += dot(vec4(c03, c13, c23, c33), weights[3]);
+    color /= dot(weights * vec4(1.0), vec4(1.0));
+    highp float aux = color;
+    color = clamp(color, min_sample, max_sample);
+    color = mix(aux, color, params.JINC2_AR_STRENGTH);
+    FragColor = vec4(color, 1.0, 1.0, 1.0);
+}
+

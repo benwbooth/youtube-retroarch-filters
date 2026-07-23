@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "source": "https://github.com/libretro/glsl-shaders",
+  "commit": "2b2c5ee3fd8e1a3884e20ed424fd9bfbc51cbb3d",
+  "commitDate": "2026-06-03T13:28:37-05:00",
+  "totals": {
+    "trackedFiles": 1486,
+    "presets": 619,
+    "bytes": 35257666,
+    "categories": 45
+  },
+  "declarations": {
+    "externalTextures": 203,
+    "sRGBFramebuffers": 38,
+    "floatFramebuffers": 80,
+    "presetReferences": 1
+  },
+  "verification": {
+    "parsed": 619,
+    "compiled": 619,
+    "rendered": 619
+  }
+}

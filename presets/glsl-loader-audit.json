@@ -1,0 +1,4346 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-23T06:29:24.719Z",
+  "summary": {
+    "total": 619,
+    "loaderReady": 619,
+    "unsupported": 0,
+    "invalid": 0
+  },
+  "errorGroups": [],
+  "results": [
+    {
+      "id": "libretro-glsl:anti-aliasing/aa-shader-4.0-level2.glslp",
+      "path": "presets/glsl/anti-aliasing/aa-shader-4.0-level2.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 3
+    },
+    {
+      "id": "libretro-glsl:anti-aliasing/aa-shader-4.0.glslp",
+      "path": "presets/glsl/anti-aliasing/aa-shader-4.0.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:anti-aliasing/advanced-aa.glslp",
+      "path": "presets/glsl/anti-aliasing/advanced-aa.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:anti-aliasing/fxaa+linear.glslp",
+      "path": "presets/glsl/anti-aliasing/fxaa+linear.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:anti-aliasing/fxaa.glslp",
+      "path": "presets/glsl/anti-aliasing/fxaa.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:anti-aliasing/reverse-aa.glslp",
+      "path": "presets/glsl/anti-aliasing/reverse-aa.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:bezel/uborder/base_presets/uborder-bezel-reflections/uborder-bezel-reflections-crt-nobody.glslp",
+      "path": "presets/glsl/bezel/uborder/base_presets/uborder-bezel-reflections/uborder-bezel-reflections-crt-nobody.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 74
+    },
+    {
+      "id": "libretro-glsl:bezel/uborder/uborder-bezel-reflections.glslp",
+      "path": "presets/glsl/bezel/uborder/uborder-bezel-reflections.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 74
+    },
+    {
+      "id": "libretro-glsl:bilinear.glslp",
+      "path": "presets/glsl/bilinear.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:blurs/dual_filter_2_pass.glslp",
+      "path": "presets/glsl/blurs/dual_filter_2_pass.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:blurs/dual_filter_4_pass.glslp",
+      "path": "presets/glsl/blurs/dual_filter_4_pass.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:blurs/dual_filter_6_pass.glslp",
+      "path": "presets/glsl/blurs/dual_filter_6_pass.glslp",
+      "status": "loader-ready",
+      "passes": 8,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:blurs/gauss_4tap.glslp",
+      "path": "presets/glsl/blurs/gauss_4tap.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:blurs/gizmo-composite-blur.glslp",
+      "path": "presets/glsl/blurs/gizmo-composite-blur.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 5
+    },
+    {
+      "id": "libretro-glsl:blurs/kawase_blur_5pass.glslp",
+      "path": "presets/glsl/blurs/kawase_blur_5pass.glslp",
+      "status": "loader-ready",
+      "passes": 7,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:blurs/kawase_blur_9pass.glslp",
+      "path": "presets/glsl/blurs/kawase_blur_9pass.glslp",
+      "status": "loader-ready",
+      "passes": 11,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:blurs/kawase_glow.glslp",
+      "path": "presets/glsl/blurs/kawase_glow.glslp",
+      "status": "loader-ready",
+      "passes": 8,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:borders/bigblur.glslp",
+      "path": "presets/glsl/borders/bigblur.glslp",
+      "status": "loader-ready",
+      "passes": 9,
+      "parameters": 14
+    },
+    {
+      "id": "libretro-glsl:borders/blur_fill.glslp",
+      "path": "presets/glsl/borders/blur_fill.glslp",
+      "status": "loader-ready",
+      "passes": 11,
+      "parameters": 31
+    },
+    {
+      "id": "libretro-glsl:borders/blur_fill_stronger_blur.glslp",
+      "path": "presets/glsl/borders/blur_fill_stronger_blur.glslp",
+      "status": "loader-ready",
+      "passes": 11,
+      "parameters": 31
+    },
+    {
+      "id": "libretro-glsl:borders/blur_fill_weaker_blur.glslp",
+      "path": "presets/glsl/borders/blur_fill_weaker_blur.glslp",
+      "status": "loader-ready",
+      "passes": 11,
+      "parameters": 31
+    },
+    {
+      "id": "libretro-glsl:borders/color-grid.glslp",
+      "path": "presets/glsl/borders/color-grid.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 14
+    },
+    {
+      "id": "libretro-glsl:borders/gameboy-player/gameboy-player-crt-easymode.glslp",
+      "path": "presets/glsl/borders/gameboy-player/gameboy-player-crt-easymode.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 29
+    },
+    {
+      "id": "libretro-glsl:borders/gameboy-player/gameboy-player-crt-geom-1x.glslp",
+      "path": "presets/glsl/borders/gameboy-player/gameboy-player-crt-geom-1x.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 30
+    },
+    {
+      "id": "libretro-glsl:borders/gameboy-player/gameboy-player-crt-royale.glslp",
+      "path": "presets/glsl/borders/gameboy-player/gameboy-player-crt-royale.glslp",
+      "status": "loader-ready",
+      "passes": 13,
+      "parameters": 56
+    },
+    {
+      "id": "libretro-glsl:borders/gameboy-player/gameboy-player-gba-color+crt-easymode.glslp",
+      "path": "presets/glsl/borders/gameboy-player/gameboy-player-gba-color+crt-easymode.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 30
+    },
+    {
+      "id": "libretro-glsl:borders/gameboy-player/gameboy-player-gba-color.glslp",
+      "path": "presets/glsl/borders/gameboy-player/gameboy-player-gba-color.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 13
+    },
+    {
+      "id": "libretro-glsl:borders/gameboy-player/gameboy-player-tvout+interlacing.glslp",
+      "path": "presets/glsl/borders/gameboy-player/gameboy-player-tvout+interlacing.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 44
+    },
+    {
+      "id": "libretro-glsl:borders/gameboy-player/gameboy-player-tvout-gba-color+interlacing.glslp",
+      "path": "presets/glsl/borders/gameboy-player/gameboy-player-tvout-gba-color+interlacing.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 45
+    },
+    {
+      "id": "libretro-glsl:borders/gameboy-player/gameboy-player-tvout-gba-color.glslp",
+      "path": "presets/glsl/borders/gameboy-player/gameboy-player-tvout-gba-color.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 42
+    },
+    {
+      "id": "libretro-glsl:borders/gameboy-player/gameboy-player-tvout.glslp",
+      "path": "presets/glsl/borders/gameboy-player/gameboy-player-tvout.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 41
+    },
+    {
+      "id": "libretro-glsl:borders/gameboy-player/gameboy-player.glslp",
+      "path": "presets/glsl/borders/gameboy-player/gameboy-player.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 12
+    },
+    {
+      "id": "libretro-glsl:borders/imgborder/imgborder-1080p.glslp",
+      "path": "presets/glsl/borders/imgborder/imgborder-1080p.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:borders/imgborder/imgborder-1440p.glslp",
+      "path": "presets/glsl/borders/imgborder/imgborder-1440p.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:borders/imgborder/imgborder-2160p.glslp",
+      "path": "presets/glsl/borders/imgborder/imgborder-2160p.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:borders/imgborder/imgborder-2560x1600.glslp",
+      "path": "presets/glsl/borders/imgborder/imgborder-2560x1600.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:borders/mudlord.glslp",
+      "path": "presets/glsl/borders/mudlord.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 21
+    },
+    {
+      "id": "libretro-glsl:borders/sgb/sgb-crt-easymode.glslp",
+      "path": "presets/glsl/borders/sgb/sgb-crt-easymode.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 29
+    },
+    {
+      "id": "libretro-glsl:borders/sgb/sgb-crt-geom-1x.glslp",
+      "path": "presets/glsl/borders/sgb/sgb-crt-geom-1x.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 30
+    },
+    {
+      "id": "libretro-glsl:borders/sgb/sgb-crt-royale.glslp",
+      "path": "presets/glsl/borders/sgb/sgb-crt-royale.glslp",
+      "status": "loader-ready",
+      "passes": 13,
+      "parameters": 56
+    },
+    {
+      "id": "libretro-glsl:borders/sgb/sgb-gbc-color-tvout+interlacing.glslp",
+      "path": "presets/glsl/borders/sgb/sgb-gbc-color-tvout+interlacing.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 45
+    },
+    {
+      "id": "libretro-glsl:borders/sgb/sgb-gbc-color.glslp",
+      "path": "presets/glsl/borders/sgb/sgb-gbc-color.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 13
+    },
+    {
+      "id": "libretro-glsl:borders/sgb/sgb-tvout+interlacing.glslp",
+      "path": "presets/glsl/borders/sgb/sgb-tvout+interlacing.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 44
+    },
+    {
+      "id": "libretro-glsl:borders/sgb/sgb.glslp",
+      "path": "presets/glsl/borders/sgb/sgb.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 12
+    },
+    {
+      "id": "libretro-glsl:borders/sgba/sgba-gba-color.glslp",
+      "path": "presets/glsl/borders/sgba/sgba-gba-color.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 13
+    },
+    {
+      "id": "libretro-glsl:borders/sgba/sgba-tvout+interlacing.glslp",
+      "path": "presets/glsl/borders/sgba/sgba-tvout+interlacing.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 44
+    },
+    {
+      "id": "libretro-glsl:borders/sgba/sgba-tvout-gba-color+interlacing.glslp",
+      "path": "presets/glsl/borders/sgba/sgba-tvout-gba-color+interlacing.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 45
+    },
+    {
+      "id": "libretro-glsl:borders/sgba/sgba.glslp",
+      "path": "presets/glsl/borders/sgba/sgba.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 12
+    },
+    {
+      "id": "libretro-glsl:borders/shiny-iterations.glslp",
+      "path": "presets/glsl/borders/shiny-iterations.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 14
+    },
+    {
+      "id": "libretro-glsl:borders/snow.glslp",
+      "path": "presets/glsl/borders/snow.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 15
+    },
+    {
+      "id": "libretro-glsl:borders/voronoi.glslp",
+      "path": "presets/glsl/borders/voronoi.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 12
+    },
+    {
+      "id": "libretro-glsl:borders/water.glslp",
+      "path": "presets/glsl/borders/water.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 12
+    },
+    {
+      "id": "libretro-glsl:cel/MMJ_Cel_Shader.glslp",
+      "path": "presets/glsl/cel/MMJ_Cel_Shader.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:cel/MMJ_Cel_Shader_MP.glslp",
+      "path": "presets/glsl/cel/MMJ_Cel_Shader_MP.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:cel/advcartoon.glslp",
+      "path": "presets/glsl/cel/advcartoon.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:cel/presets/MMJ_Cel_Shader_3dfx.glslp",
+      "path": "presets/glsl/cel/presets/MMJ_Cel_Shader_3dfx.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 11
+    },
+    {
+      "id": "libretro-glsl:cel/presets/MMJ_Cel_Shader_strong.glslp",
+      "path": "presets/glsl/cel/presets/MMJ_Cel_Shader_strong.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 10
+    },
+    {
+      "id": "libretro-glsl:cel/presets/MMJ_Cel_Shader_strong_extra.glslp",
+      "path": "presets/glsl/cel/presets/MMJ_Cel_Shader_strong_extra.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 11
+    },
+    {
+      "id": "libretro-glsl:cel/presets/MMJ_Cel_Shader_variant.glslp",
+      "path": "presets/glsl/cel/presets/MMJ_Cel_Shader_variant.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 9
+    },
+    {
+      "id": "libretro-glsl:cel/presets/MMJ_Cel_Shader_vhs.glslp",
+      "path": "presets/glsl/cel/presets/MMJ_Cel_Shader_vhs.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 11
+    },
+    {
+      "id": "libretro-glsl:cel/presets/MMJ_Cel_Shader_vhs_variant.glslp",
+      "path": "presets/glsl/cel/presets/MMJ_Cel_Shader_vhs_variant.glslp",
+      "status": "loader-ready",
+      "passes": 7,
+      "parameters": 11
+    },
+    {
+      "id": "libretro-glsl:cel/presets/MMJ_Cel_Shader_vhs_variant_bayer.glslp",
+      "path": "presets/glsl/cel/presets/MMJ_Cel_Shader_vhs_variant_bayer.glslp",
+      "status": "loader-ready",
+      "passes": 8,
+      "parameters": 13
+    },
+    {
+      "id": "libretro-glsl:cel/presets/MMJ_Cel_Shader_vhs_variant_deposterize.glslp",
+      "path": "presets/glsl/cel/presets/MMJ_Cel_Shader_vhs_variant_deposterize.glslp",
+      "status": "loader-ready",
+      "passes": 9,
+      "parameters": 15
+    },
+    {
+      "id": "libretro-glsl:cel/presets/MMJ_Cel_Shader_vhs_variant_gendither.glslp",
+      "path": "presets/glsl/cel/presets/MMJ_Cel_Shader_vhs_variant_gendither.glslp",
+      "status": "loader-ready",
+      "passes": 8,
+      "parameters": 11
+    },
+    {
+      "id": "libretro-glsl:cel/presets/MMJ_Cel_Shader_vhs_variant_natural_colors.glslp",
+      "path": "presets/glsl/cel/presets/MMJ_Cel_Shader_vhs_variant_natural_colors.glslp",
+      "status": "loader-ready",
+      "passes": 10,
+      "parameters": 20
+    },
+    {
+      "id": "libretro-glsl:cel/presets/MMJ_Cel_Shader_vhs_variant_ntsc.glslp",
+      "path": "presets/glsl/cel/presets/MMJ_Cel_Shader_vhs_variant_ntsc.glslp",
+      "status": "loader-ready",
+      "passes": 8,
+      "parameters": 12
+    },
+    {
+      "id": "libretro-glsl:cel/presets/MMJ_Cel_shader_cmyk_halftone.glslp",
+      "path": "presets/glsl/cel/presets/MMJ_Cel_shader_cmyk_halftone.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 9
+    },
+    {
+      "id": "libretro-glsl:crt/CRT-beam.glslp",
+      "path": "presets/glsl/crt/CRT-beam.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 16
+    },
+    {
+      "id": "libretro-glsl:crt/GritsScanlines.glslp",
+      "path": "presets/glsl/crt/GritsScanlines.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:crt/crt-1tap.glslp",
+      "path": "presets/glsl/crt/crt-1tap.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 7
+    },
+    {
+      "id": "libretro-glsl:crt/crt-Cyclon.glslp",
+      "path": "presets/glsl/crt/crt-Cyclon.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 36
+    },
+    {
+      "id": "libretro-glsl:crt/crt-aperture.glslp",
+      "path": "presets/glsl/crt/crt-aperture.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 16
+    },
+    {
+      "id": "libretro-glsl:crt/crt-blurPi-soft.glslp",
+      "path": "presets/glsl/crt/crt-blurPi-soft.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 4
+    },
+    {
+      "id": "libretro-crt-blurpi",
+      "path": "presets/glsl/crt/crt-blurPi.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 4
+    },
+    {
+      "id": "libretro-glsl:crt/crt-caligari.glslp",
+      "path": "presets/glsl/crt/crt-caligari.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 5
+    },
+    {
+      "id": "libretro-glsl:crt/crt-cgwg-fast.glslp",
+      "path": "presets/glsl/crt/crt-cgwg-fast.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:crt/crt-consumer-1w-ntsc.glslp",
+      "path": "presets/glsl/crt/crt-consumer-1w-ntsc.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 20
+    },
+    {
+      "id": "libretro-glsl:crt/crt-consumer-arcade.glslp",
+      "path": "presets/glsl/crt/crt-consumer-arcade.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 16
+    },
+    {
+      "id": "libretro-glsl:crt/crt-consumer-classic.glslp",
+      "path": "presets/glsl/crt/crt-consumer-classic.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 33
+    },
+    {
+      "id": "libretro-glsl:crt/crt-consumer.glslp",
+      "path": "presets/glsl/crt/crt-consumer.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 48
+    },
+    {
+      "id": "libretro-glsl:crt/crt-easymode-halation.glslp",
+      "path": "presets/glsl/crt/crt-easymode-halation.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 20
+    },
+    {
+      "id": "libretro-crt-easymode",
+      "path": "presets/glsl/crt/crt-easymode.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 17
+    },
+    {
+      "id": "libretro-glsl:crt/crt-gdv-mini.glslp",
+      "path": "presets/glsl/crt/crt-gdv-mini.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 16
+    },
+    {
+      "id": "libretro-glsl:crt/crt-geom-mini.glslp",
+      "path": "presets/glsl/crt/crt-geom-mini.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 7
+    },
+    {
+      "id": "libretro-glsl:crt/crt-geom.glslp",
+      "path": "presets/glsl/crt/crt-geom.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 18
+    },
+    {
+      "id": "libretro-glsl:crt/crt-guest-dr-venom-fast.glslp",
+      "path": "presets/glsl/crt/crt-guest-dr-venom-fast.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 26
+    },
+    {
+      "id": "libretro-glsl:crt/crt-guest-dr-venom.glslp",
+      "path": "presets/glsl/crt/crt-guest-dr-venom.glslp",
+      "status": "loader-ready",
+      "passes": 11,
+      "parameters": 54
+    },
+    {
+      "id": "libretro-glsl:crt/crt-guest-sm.glslp",
+      "path": "presets/glsl/crt/crt-guest-sm.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 19
+    },
+    {
+      "id": "libretro-glsl:crt/crt-hyllian-3d.glslp",
+      "path": "presets/glsl/crt/crt-hyllian-3d.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 14
+    },
+    {
+      "id": "libretro-glsl:crt/crt-hyllian-fast.glslp",
+      "path": "presets/glsl/crt/crt-hyllian-fast.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:crt/crt-hyllian-glow.glslp",
+      "path": "presets/glsl/crt/crt-hyllian-glow.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 17
+    },
+    {
+      "id": "libretro-glsl:crt/crt-hyllian-multipass.glslp",
+      "path": "presets/glsl/crt/crt-hyllian-multipass.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 12
+    },
+    {
+      "id": "libretro-glsl:crt/crt-hyllian.glslp",
+      "path": "presets/glsl/crt/crt-hyllian.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 12
+    },
+    {
+      "id": "libretro-glsl:crt/crt-interlaced-halation.glslp",
+      "path": "presets/glsl/crt/crt-interlaced-halation.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:crt/crt-lottes-fast.glslp",
+      "path": "presets/glsl/crt/crt-lottes-fast.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 8
+    },
+    {
+      "id": "libretro-glsl:crt/crt-lottes-mini.glslp",
+      "path": "presets/glsl/crt/crt-lottes-mini.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 8
+    },
+    {
+      "id": "libretro-glsl:crt/crt-lottes-multipass.glslp",
+      "path": "presets/glsl/crt/crt-lottes-multipass.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 13
+    },
+    {
+      "id": "libretro-glsl:crt/crt-lottes.glslp",
+      "path": "presets/glsl/crt/crt-lottes.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 13
+    },
+    {
+      "id": "libretro-glsl:crt/crt-mattias.glslp",
+      "path": "presets/glsl/crt/crt-mattias.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:crt/crt-nes-mini.glslp",
+      "path": "presets/glsl/crt/crt-nes-mini.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 3
+    },
+    {
+      "id": "libretro-glsl:crt/crt-nobody.glslp",
+      "path": "presets/glsl/crt/crt-nobody.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 5
+    },
+    {
+      "id": "libretro-glsl:crt/crt-pi-vertical.glslp",
+      "path": "presets/glsl/crt/crt-pi-vertical.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 8
+    },
+    {
+      "id": "libretro-glsl:crt/crt-pi.glslp",
+      "path": "presets/glsl/crt/crt-pi.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 8
+    },
+    {
+      "id": "libretro-glsl:crt/crt-potato-BVM.glslp",
+      "path": "presets/glsl/crt/crt-potato-BVM.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:crt/crt-potato-cool.glslp",
+      "path": "presets/glsl/crt/crt-potato-cool.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:crt/crt-potato-warm.glslp",
+      "path": "presets/glsl/crt/crt-potato-warm.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:crt/crt-royale-fake-bloom-intel.glslp",
+      "path": "presets/glsl/crt/crt-royale-fake-bloom-intel.glslp",
+      "status": "loader-ready",
+      "passes": 7,
+      "parameters": 44
+    },
+    {
+      "id": "libretro-glsl:crt/crt-royale-fake-bloom.glslp",
+      "path": "presets/glsl/crt/crt-royale-fake-bloom.glslp",
+      "status": "loader-ready",
+      "passes": 9,
+      "parameters": 44
+    },
+    {
+      "id": "libretro-glsl:crt/crt-royale-ntsc-256px-composite.glslp",
+      "path": "presets/glsl/crt/crt-royale-ntsc-256px-composite.glslp",
+      "status": "loader-ready",
+      "passes": 14,
+      "parameters": 44
+    },
+    {
+      "id": "libretro-glsl:crt/crt-royale-ntsc-256px-svideo.glslp",
+      "path": "presets/glsl/crt/crt-royale-ntsc-256px-svideo.glslp",
+      "status": "loader-ready",
+      "passes": 14,
+      "parameters": 44
+    },
+    {
+      "id": "libretro-glsl:crt/crt-royale-ntsc-320px-composite.glslp",
+      "path": "presets/glsl/crt/crt-royale-ntsc-320px-composite.glslp",
+      "status": "loader-ready",
+      "passes": 14,
+      "parameters": 44
+    },
+    {
+      "id": "libretro-glsl:crt/crt-royale-ntsc-320px-svideo.glslp",
+      "path": "presets/glsl/crt/crt-royale-ntsc-320px-svideo.glslp",
+      "status": "loader-ready",
+      "passes": 14,
+      "parameters": 44
+    },
+    {
+      "id": "libretro-glsl:crt/crt-royale-pal-r57shell.glslp",
+      "path": "presets/glsl/crt/crt-royale-pal-r57shell.glslp",
+      "status": "loader-ready",
+      "passes": 13,
+      "parameters": 62
+    },
+    {
+      "id": "libretro-glsl:crt/crt-royale.glslp",
+      "path": "presets/glsl/crt/crt-royale.glslp",
+      "status": "loader-ready",
+      "passes": 12,
+      "parameters": 44
+    },
+    {
+      "id": "libretro-glsl:crt/crt-sines.glslp",
+      "path": "presets/glsl/crt/crt-sines.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 14
+    },
+    {
+      "id": "libretro-glsl:crt/crt-torridgristle.glslp",
+      "path": "presets/glsl/crt/crt-torridgristle.glslp",
+      "status": "loader-ready",
+      "passes": 7,
+      "parameters": 9
+    },
+    {
+      "id": "libretro-glsl:crt/crt-yo6-KV-M1420B-fast.glslp",
+      "path": "presets/glsl/crt/crt-yo6-KV-M1420B-fast.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:crt/crt-yo6-KV-M1420B-sharp.glslp",
+      "path": "presets/glsl/crt/crt-yo6-KV-M1420B-sharp.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 3
+    },
+    {
+      "id": "libretro-glsl:crt/crt-yo6-KV-M1420B.glslp",
+      "path": "presets/glsl/crt/crt-yo6-KV-M1420B.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 3
+    },
+    {
+      "id": "libretro-glsl:crt/crtglow_gauss.glslp",
+      "path": "presets/glsl/crt/crtglow_gauss.glslp",
+      "status": "loader-ready",
+      "passes": 7,
+      "parameters": 8
+    },
+    {
+      "id": "libretro-glsl:crt/crtglow_gauss_ntsc_3phase.glslp",
+      "path": "presets/glsl/crt/crtglow_gauss_ntsc_3phase.glslp",
+      "status": "loader-ready",
+      "passes": 8,
+      "parameters": 7
+    },
+    {
+      "id": "libretro-glsl:crt/crtglow_lanczos.glslp",
+      "path": "presets/glsl/crt/crtglow_lanczos.glslp",
+      "status": "loader-ready",
+      "passes": 7,
+      "parameters": 7
+    },
+    {
+      "id": "libretro-glsl:crt/crtsim.glslp",
+      "path": "presets/glsl/crt/crtsim.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 18
+    },
+    {
+      "id": "libretro-glsl:crt/fake-CRT-Geom-potato.glslp",
+      "path": "presets/glsl/crt/fake-CRT-Geom-potato.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 5
+    },
+    {
+      "id": "libretro-glsl:crt/fake-CRT-Geom.glslp",
+      "path": "presets/glsl/crt/fake-CRT-Geom.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 20
+    },
+    {
+      "id": "libretro-glsl:crt/fakelottes-geom-mini.glslp",
+      "path": "presets/glsl/crt/fakelottes-geom-mini.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 9
+    },
+    {
+      "id": "libretro-glsl:crt/fakelottes-geom.glslp",
+      "path": "presets/glsl/crt/fakelottes-geom.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 12
+    },
+    {
+      "id": "libretro-glsl:crt/fakelottes.glslp",
+      "path": "presets/glsl/crt/fakelottes.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 10
+    },
+    {
+      "id": "libretro-glsl:crt/gizmo-crt.glslp",
+      "path": "presets/glsl/crt/gizmo-crt.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 9
+    },
+    {
+      "id": "libretro-glsl:crt/gizmo-slotmask-crt.glslp",
+      "path": "presets/glsl/crt/gizmo-slotmask-crt.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 12
+    },
+    {
+      "id": "libretro-glsl:crt/gtuv50.glslp",
+      "path": "presets/glsl/crt/gtuv50.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 8
+    },
+    {
+      "id": "libretro-glsl:crt/mame_hlsl.glslp",
+      "path": "presets/glsl/crt/mame_hlsl.glslp",
+      "status": "loader-ready",
+      "passes": 12,
+      "parameters": 116
+    },
+    {
+      "id": "libretro-glsl:crt/metacrt.glslp",
+      "path": "presets/glsl/crt/metacrt.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 12
+    },
+    {
+      "id": "libretro-glsl:crt/phosphorlut.glslp",
+      "path": "presets/glsl/crt/phosphorlut.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 9
+    },
+    {
+      "id": "libretro-glsl:crt/smuberstep-glow.glslp",
+      "path": "presets/glsl/crt/smuberstep-glow.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 8
+    },
+    {
+      "id": "libretro-glsl:crt/tvout-tweaks-linearized-multipass.glslp",
+      "path": "presets/glsl/crt/tvout-tweaks-linearized-multipass.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 7
+    },
+    {
+      "id": "libretro-glsl:crt/yee64.glslp",
+      "path": "presets/glsl/crt/yee64.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:crt/yeetron.glslp",
+      "path": "presets/glsl/crt/yeetron.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:crt/zfast-composite.glslp",
+      "path": "presets/glsl/crt/zfast-composite.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 12
+    },
+    {
+      "id": "libretro-zfast-crt",
+      "path": "presets/glsl/crt/zfast-crt.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:crt/zfast_crt_geo.glslp",
+      "path": "presets/glsl/crt/zfast_crt_geo.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:crt/zfast_crt_geo_svideo.glslp",
+      "path": "presets/glsl/crt/zfast_crt_geo_svideo.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 4
+    },
+    {
+      "id": "libretro-glsl:crt/zfast_crt_nogeo.glslp",
+      "path": "presets/glsl/crt/zfast_crt_nogeo.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:crt/zfast_crt_nogeo_svideo.glslp",
+      "path": "presets/glsl/crt/zfast_crt_nogeo_svideo.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 4
+    },
+    {
+      "id": "libretro-glsl:cubic/bicubic.glslp",
+      "path": "presets/glsl/cubic/bicubic.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:cubic/catmull-rom-fast.glslp",
+      "path": "presets/glsl/cubic/catmull-rom-fast.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:cubic/catmull-rom.glslp",
+      "path": "presets/glsl/cubic/catmull-rom.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:cubic/cubic-gamma-correct.glslp",
+      "path": "presets/glsl/cubic/cubic-gamma-correct.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:cubic/cubic.glslp",
+      "path": "presets/glsl/cubic/cubic.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:cubic/spline16-fast.glslp",
+      "path": "presets/glsl/cubic/spline16-fast.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:cut/cut1.glslp",
+      "path": "presets/glsl/cut/cut1.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 4
+    },
+    {
+      "id": "libretro-glsl:cut/cut2.glslp",
+      "path": "presets/glsl/cut/cut2.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 5
+    },
+    {
+      "id": "libretro-glsl:cut/cut3.glslp",
+      "path": "presets/glsl/cut/cut3.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 5
+    },
+    {
+      "id": "libretro-glsl:ddt/ddt.glslp",
+      "path": "presets/glsl/ddt/ddt.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:deblur/sedi.glslp",
+      "path": "presets/glsl/deblur/sedi.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:deblur/simoneT-3d-2d-mixed.glslp",
+      "path": "presets/glsl/deblur/simoneT-3d-2d-mixed.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:denoisers/crt-fast-bilateral-super-xbr.glslp",
+      "path": "presets/glsl/denoisers/crt-fast-bilateral-super-xbr.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 19
+    },
+    {
+      "id": "libretro-glsl:denoisers/fast-bilateral-super-2xbr-3d-3p.glslp",
+      "path": "presets/glsl/denoisers/fast-bilateral-super-2xbr-3d-3p.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:denoisers/fast-bilateral-super-xbr-4p.glslp",
+      "path": "presets/glsl/denoisers/fast-bilateral-super-xbr-4p.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 7
+    },
+    {
+      "id": "libretro-glsl:denoisers/fast-bilateral-super-xbr-6p.glslp",
+      "path": "presets/glsl/denoisers/fast-bilateral-super-xbr-6p.glslp",
+      "status": "loader-ready",
+      "passes": 8,
+      "parameters": 7
+    },
+    {
+      "id": "libretro-glsl:denoisers/fast-bilateral-super-xbr-natural-vision.glslp",
+      "path": "presets/glsl/denoisers/fast-bilateral-super-xbr-natural-vision.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 12
+    },
+    {
+      "id": "libretro-glsl:denoisers/fast-bilateral-super-xbr.glslp",
+      "path": "presets/glsl/denoisers/fast-bilateral-super-xbr.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 7
+    },
+    {
+      "id": "libretro-glsl:denoisers/fast-bilateral.glslp",
+      "path": "presets/glsl/denoisers/fast-bilateral.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:denoisers/median_3x3.glslp",
+      "path": "presets/glsl/denoisers/median_3x3.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:denoisers/median_5x5.glslp",
+      "path": "presets/glsl/denoisers/median_5x5.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:denoisers/slow-bilateral.glslp",
+      "path": "presets/glsl/denoisers/slow-bilateral.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:dithering/bayer-matrix-dithering.glslp",
+      "path": "presets/glsl/dithering/bayer-matrix-dithering.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:dithering/bayer_4x4.glslp",
+      "path": "presets/glsl/dithering/bayer_4x4.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 3
+    },
+    {
+      "id": "libretro-glsl:dithering/cbod_v1.glslp",
+      "path": "presets/glsl/dithering/cbod_v1.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:dithering/gdapt.glslp",
+      "path": "presets/glsl/dithering/gdapt.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 5
+    },
+    {
+      "id": "libretro-glsl:dithering/gendither.glslp",
+      "path": "presets/glsl/dithering/gendither.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:dithering/mdapt.glslp",
+      "path": "presets/glsl/dithering/mdapt.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 10
+    },
+    {
+      "id": "libretro-glsl:dithering/sgenpt-mix.glslp",
+      "path": "presets/glsl/dithering/sgenpt-mix.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 5
+    },
+    {
+      "id": "libretro-glsl:dithering/simple_dither.glslp",
+      "path": "presets/glsl/dithering/simple_dither.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:eagle/super-eagle.glslp",
+      "path": "presets/glsl/eagle/super-eagle.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:film/technicolor.glslp",
+      "path": "presets/glsl/film/technicolor.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 11
+    },
+    {
+      "id": "libretro-glsl:fsr/fsr-easu.glslp",
+      "path": "presets/glsl/fsr/fsr-easu.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:fsr/fsr.glslp",
+      "path": "presets/glsl/fsr/fsr.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:gpu/3dfx_4x1.glslp",
+      "path": "presets/glsl/gpu/3dfx_4x1.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:gpu/powervr2.glslp",
+      "path": "presets/glsl/gpu/powervr2.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:handheld/agb001-gba-color-motionblur.glslp",
+      "path": "presets/glsl/handheld/agb001-gba-color-motionblur.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:handheld/agb001.glslp",
+      "path": "presets/glsl/handheld/agb001.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:handheld/ags001-gba-color-motionblur.glslp",
+      "path": "presets/glsl/handheld/ags001-gba-color-motionblur.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:handheld/ags001.glslp",
+      "path": "presets/glsl/handheld/ags001.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 4
+    },
+    {
+      "id": "libretro-glsl:handheld/authentic_gbc.glslp",
+      "path": "presets/glsl/handheld/authentic_gbc.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 5
+    },
+    {
+      "id": "libretro-glsl:handheld/authentic_gbc_fast.glslp",
+      "path": "presets/glsl/handheld/authentic_gbc_fast.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 5
+    },
+    {
+      "id": "libretro-glsl:handheld/authentic_gbc_single_pass.glslp",
+      "path": "presets/glsl/handheld/authentic_gbc_single_pass.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 5
+    },
+    {
+      "id": "libretro-glsl:handheld/bevel.glslp",
+      "path": "presets/glsl/handheld/bevel.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 3
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/dmg-2x.glslp",
+      "path": "presets/glsl/handheld/console-border/dmg-2x.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 20
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/dmg-3x.glslp",
+      "path": "presets/glsl/handheld/console-border/dmg-3x.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 20
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/dmg-4x.glslp",
+      "path": "presets/glsl/handheld/console-border/dmg-4x.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 20
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/dmg-5x.glslp",
+      "path": "presets/glsl/handheld/console-border/dmg-5x.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 20
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/dmg-6x.glslp",
+      "path": "presets/glsl/handheld/console-border/dmg-6x.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 20
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gb-dmg-alt-2x.glslp",
+      "path": "presets/glsl/handheld/console-border/gb-dmg-alt-2x.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 18
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gb-dmg-alt-3x.glslp",
+      "path": "presets/glsl/handheld/console-border/gb-dmg-alt-3x.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 18
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gb-dmg-alt-4x.glslp",
+      "path": "presets/glsl/handheld/console-border/gb-dmg-alt-4x.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 18
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gb-dmg-alt-5x.glslp",
+      "path": "presets/glsl/handheld/console-border/gb-dmg-alt-5x.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 18
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gb-dmg-alt-6x.glslp",
+      "path": "presets/glsl/handheld/console-border/gb-dmg-alt-6x.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 18
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gb-dmg-alt-7x.glslp",
+      "path": "presets/glsl/handheld/console-border/gb-dmg-alt-7x.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 18
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gb-light-alt-2x.glslp",
+      "path": "presets/glsl/handheld/console-border/gb-light-alt-2x.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 18
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gb-light-alt-3x.glslp",
+      "path": "presets/glsl/handheld/console-border/gb-light-alt-3x.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 18
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gb-light-alt-4x.glslp",
+      "path": "presets/glsl/handheld/console-border/gb-light-alt-4x.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 18
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gb-light-alt-5x.glslp",
+      "path": "presets/glsl/handheld/console-border/gb-light-alt-5x.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 18
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gb-light-alt-6x.glslp",
+      "path": "presets/glsl/handheld/console-border/gb-light-alt-6x.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 18
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gb-light-alt-7x.glslp",
+      "path": "presets/glsl/handheld/console-border/gb-light-alt-7x.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 18
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gb-pocket-2x.glslp",
+      "path": "presets/glsl/handheld/console-border/gb-pocket-2x.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 20
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gb-pocket-3x.glslp",
+      "path": "presets/glsl/handheld/console-border/gb-pocket-3x.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 20
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gb-pocket-4x.glslp",
+      "path": "presets/glsl/handheld/console-border/gb-pocket-4x.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 20
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gb-pocket-5x.glslp",
+      "path": "presets/glsl/handheld/console-border/gb-pocket-5x.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 20
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gb-pocket-6x.glslp",
+      "path": "presets/glsl/handheld/console-border/gb-pocket-6x.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 20
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gb-pocket-alt-2x.glslp",
+      "path": "presets/glsl/handheld/console-border/gb-pocket-alt-2x.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 18
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gb-pocket-alt-3x.glslp",
+      "path": "presets/glsl/handheld/console-border/gb-pocket-alt-3x.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 18
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gb-pocket-alt-4x.glslp",
+      "path": "presets/glsl/handheld/console-border/gb-pocket-alt-4x.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 18
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gb-pocket-alt-5x.glslp",
+      "path": "presets/glsl/handheld/console-border/gb-pocket-alt-5x.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 18
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gb-pocket-alt-6x.glslp",
+      "path": "presets/glsl/handheld/console-border/gb-pocket-alt-6x.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 18
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gb-pocket-alt-7x.glslp",
+      "path": "presets/glsl/handheld/console-border/gb-pocket-alt-7x.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 18
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gba-2x.glslp",
+      "path": "presets/glsl/handheld/console-border/gba-2x.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gba-3x.glslp",
+      "path": "presets/glsl/handheld/console-border/gba-3x.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gba-4x.glslp",
+      "path": "presets/glsl/handheld/console-border/gba-4x.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gba-5x.glslp",
+      "path": "presets/glsl/handheld/console-border/gba-5x.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gba-6x.glslp",
+      "path": "presets/glsl/handheld/console-border/gba-6x.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gba-lcd-grid-v2-2x.glslp",
+      "path": "presets/glsl/handheld/console-border/gba-lcd-grid-v2-2x.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 20
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gba-lcd-grid-v2-3x.glslp",
+      "path": "presets/glsl/handheld/console-border/gba-lcd-grid-v2-3x.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 20
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gba-lcd-grid-v2-4x.glslp",
+      "path": "presets/glsl/handheld/console-border/gba-lcd-grid-v2-4x.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 20
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gba-lcd-grid-v2-5x.glslp",
+      "path": "presets/glsl/handheld/console-border/gba-lcd-grid-v2-5x.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 20
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gba-lcd-grid-v2-6x.glslp",
+      "path": "presets/glsl/handheld/console-border/gba-lcd-grid-v2-6x.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 20
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gba-retro-v2-2x.glslp",
+      "path": "presets/glsl/handheld/console-border/gba-retro-v2-2x.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gba-retro-v2-3x.glslp",
+      "path": "presets/glsl/handheld/console-border/gba-retro-v2-3x.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gba-retro-v2-4x.glslp",
+      "path": "presets/glsl/handheld/console-border/gba-retro-v2-4x.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gba-retro-v2-5x.glslp",
+      "path": "presets/glsl/handheld/console-border/gba-retro-v2-5x.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gba-retro-v2-6x.glslp",
+      "path": "presets/glsl/handheld/console-border/gba-retro-v2-6x.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gbc-2x.glslp",
+      "path": "presets/glsl/handheld/console-border/gbc-2x.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 5
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gbc-3x.glslp",
+      "path": "presets/glsl/handheld/console-border/gbc-3x.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 5
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gbc-4x.glslp",
+      "path": "presets/glsl/handheld/console-border/gbc-4x.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 5
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gbc-5x.glslp",
+      "path": "presets/glsl/handheld/console-border/gbc-5x.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 5
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gbc-6x.glslp",
+      "path": "presets/glsl/handheld/console-border/gbc-6x.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 5
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gbc-lcd-grid-v2-2x.glslp",
+      "path": "presets/glsl/handheld/console-border/gbc-lcd-grid-v2-2x.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 20
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gbc-lcd-grid-v2-3x.glslp",
+      "path": "presets/glsl/handheld/console-border/gbc-lcd-grid-v2-3x.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 20
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gbc-lcd-grid-v2-4x.glslp",
+      "path": "presets/glsl/handheld/console-border/gbc-lcd-grid-v2-4x.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 20
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gbc-lcd-grid-v2-5x.glslp",
+      "path": "presets/glsl/handheld/console-border/gbc-lcd-grid-v2-5x.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 20
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gbc-lcd-grid-v2-6x.glslp",
+      "path": "presets/glsl/handheld/console-border/gbc-lcd-grid-v2-6x.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 20
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gbc-lcd-grid-v2-7x.glslp",
+      "path": "presets/glsl/handheld/console-border/gbc-lcd-grid-v2-7x.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 20
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gbc-retro-v2-2x.glslp",
+      "path": "presets/glsl/handheld/console-border/gbc-retro-v2-2x.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gbc-retro-v2-3x.glslp",
+      "path": "presets/glsl/handheld/console-border/gbc-retro-v2-3x.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gbc-retro-v2-4x.glslp",
+      "path": "presets/glsl/handheld/console-border/gbc-retro-v2-4x.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gbc-retro-v2-5x.glslp",
+      "path": "presets/glsl/handheld/console-border/gbc-retro-v2-5x.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gbc-retro-v2-6x.glslp",
+      "path": "presets/glsl/handheld/console-border/gbc-retro-v2-6x.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gbc-retro-v2-7x.glslp",
+      "path": "presets/glsl/handheld/console-border/gbc-retro-v2-7x.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gg-2x.glslp",
+      "path": "presets/glsl/handheld/console-border/gg-2x.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 5
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gg-3x.glslp",
+      "path": "presets/glsl/handheld/console-border/gg-3x.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 5
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gg-4x.glslp",
+      "path": "presets/glsl/handheld/console-border/gg-4x.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 5
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gg-5x.glslp",
+      "path": "presets/glsl/handheld/console-border/gg-5x.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 5
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/gg-6x.glslp",
+      "path": "presets/glsl/handheld/console-border/gg-6x.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 5
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/ngpc-2x.glslp",
+      "path": "presets/glsl/handheld/console-border/ngpc-2x.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 10
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/ngpc-3x.glslp",
+      "path": "presets/glsl/handheld/console-border/ngpc-3x.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 10
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/ngpc-4x.glslp",
+      "path": "presets/glsl/handheld/console-border/ngpc-4x.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 10
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/ngpc-5x.glslp",
+      "path": "presets/glsl/handheld/console-border/ngpc-5x.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 10
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/ngpc-6x.glslp",
+      "path": "presets/glsl/handheld/console-border/ngpc-6x.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 10
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/psp-2x.glslp",
+      "path": "presets/glsl/handheld/console-border/psp-2x.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 3
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/psp-3x.glslp",
+      "path": "presets/glsl/handheld/console-border/psp-3x.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 5
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/psp-4x.glslp",
+      "path": "presets/glsl/handheld/console-border/psp-4x.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 5
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/psp-5x.glslp",
+      "path": "presets/glsl/handheld/console-border/psp-5x.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 5
+    },
+    {
+      "id": "libretro-glsl:handheld/console-border/psp-6x.glslp",
+      "path": "presets/glsl/handheld/console-border/psp-6x.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 5
+    },
+    {
+      "id": "libretro-glsl:handheld/dot.glslp",
+      "path": "presets/glsl/handheld/dot.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 4
+    },
+    {
+      "id": "libretro-glsl:handheld/ds-hybrid-sabr.glslp",
+      "path": "presets/glsl/handheld/ds-hybrid-sabr.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 3
+    },
+    {
+      "id": "libretro-glsl:handheld/ds-hybrid-scalefx.glslp",
+      "path": "presets/glsl/handheld/ds-hybrid-scalefx.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:handheld/gameboy-light.glslp",
+      "path": "presets/glsl/handheld/gameboy-light.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 16
+    },
+    {
+      "id": "libretro-glsl:handheld/gameboy-pocket.glslp",
+      "path": "presets/glsl/handheld/gameboy-pocket.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 16
+    },
+    {
+      "id": "libretro-glsl:handheld/gameboy.glslp",
+      "path": "presets/glsl/handheld/gameboy.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 16
+    },
+    {
+      "id": "libretro-glsl:handheld/gb-dot-matrix-DMG.glslp",
+      "path": "presets/glsl/handheld/gb-dot-matrix-DMG.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 18
+    },
+    {
+      "id": "libretro-glsl:handheld/gb-dot-matrix-inverted.glslp",
+      "path": "presets/glsl/handheld/gb-dot-matrix-inverted.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 18
+    },
+    {
+      "id": "libretro-glsl:handheld/gb-dot-matrix-light.glslp",
+      "path": "presets/glsl/handheld/gb-dot-matrix-light.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 18
+    },
+    {
+      "id": "libretro-glsl:handheld/gb-dot-matrix-pocket.glslp",
+      "path": "presets/glsl/handheld/gb-dot-matrix-pocket.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 18
+    },
+    {
+      "id": "libretro-glsl:handheld/gb-dot-matrix-white.glslp",
+      "path": "presets/glsl/handheld/gb-dot-matrix-white.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 18
+    },
+    {
+      "id": "libretro-glsl:handheld/gb-palette-dmg.glslp",
+      "path": "presets/glsl/handheld/gb-palette-dmg.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:handheld/gb-palette-light.glslp",
+      "path": "presets/glsl/handheld/gb-palette-light.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:handheld/gb-palette-pocket.glslp",
+      "path": "presets/glsl/handheld/gb-palette-pocket.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:handheld/gba-color.glslp",
+      "path": "presets/glsl/handheld/gba-color.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:handheld/gba-dot-matrix-white-720p.glslp",
+      "path": "presets/glsl/handheld/gba-dot-matrix-white-720p.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 18
+    },
+    {
+      "id": "libretro-glsl:handheld/gba-dot-matrix-white.glslp",
+      "path": "presets/glsl/handheld/gba-dot-matrix-white.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 18
+    },
+    {
+      "id": "libretro-glsl:handheld/gbc-color.glslp",
+      "path": "presets/glsl/handheld/gbc-color.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:handheld/gbc-dot-matrix-white.glslp",
+      "path": "presets/glsl/handheld/gbc-dot-matrix-white.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 18
+    },
+    {
+      "id": "libretro-glsl:handheld/gbc-gambatte-color.glslp",
+      "path": "presets/glsl/handheld/gbc-gambatte-color.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:handheld/lcd-grid-v2-gba-color-motionblur.glslp",
+      "path": "presets/glsl/handheld/lcd-grid-v2-gba-color-motionblur.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 17
+    },
+    {
+      "id": "libretro-glsl:handheld/lcd-grid-v2-gba-color.glslp",
+      "path": "presets/glsl/handheld/lcd-grid-v2-gba-color.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 16
+    },
+    {
+      "id": "libretro-glsl:handheld/lcd-grid-v2-gbc-color-motionblur.glslp",
+      "path": "presets/glsl/handheld/lcd-grid-v2-gbc-color-motionblur.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 17
+    },
+    {
+      "id": "libretro-glsl:handheld/lcd-grid-v2-gbc-color.glslp",
+      "path": "presets/glsl/handheld/lcd-grid-v2-gbc-color.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 16
+    },
+    {
+      "id": "libretro-glsl:handheld/lcd-grid-v2-motionblur.glslp",
+      "path": "presets/glsl/handheld/lcd-grid-v2-motionblur.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 16
+    },
+    {
+      "id": "libretro-glsl:handheld/lcd-grid-v2-nds-color-motionblur.glslp",
+      "path": "presets/glsl/handheld/lcd-grid-v2-nds-color-motionblur.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 16
+    },
+    {
+      "id": "libretro-glsl:handheld/lcd-grid-v2-nds-color.glslp",
+      "path": "presets/glsl/handheld/lcd-grid-v2-nds-color.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 15
+    },
+    {
+      "id": "libretro-glsl:handheld/lcd-grid-v2-palm-color-motionblur.glslp",
+      "path": "presets/glsl/handheld/lcd-grid-v2-palm-color-motionblur.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 16
+    },
+    {
+      "id": "libretro-glsl:handheld/lcd-grid-v2-palm-color.glslp",
+      "path": "presets/glsl/handheld/lcd-grid-v2-palm-color.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 15
+    },
+    {
+      "id": "libretro-glsl:handheld/lcd-grid-v2-psp-color-motionblur.glslp",
+      "path": "presets/glsl/handheld/lcd-grid-v2-psp-color-motionblur.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 16
+    },
+    {
+      "id": "libretro-glsl:handheld/lcd-grid-v2-psp-color.glslp",
+      "path": "presets/glsl/handheld/lcd-grid-v2-psp-color.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 15
+    },
+    {
+      "id": "libretro-glsl:handheld/lcd-grid-v2-vba-color-motionblur.glslp",
+      "path": "presets/glsl/handheld/lcd-grid-v2-vba-color-motionblur.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 17
+    },
+    {
+      "id": "libretro-glsl:handheld/lcd-grid-v2-vba-color.glslp",
+      "path": "presets/glsl/handheld/lcd-grid-v2-vba-color.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 16
+    },
+    {
+      "id": "libretro-glsl:handheld/lcd-grid-v2.glslp",
+      "path": "presets/glsl/handheld/lcd-grid-v2.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 15
+    },
+    {
+      "id": "libretro-glsl:handheld/lcd-grid.glslp",
+      "path": "presets/glsl/handheld/lcd-grid.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:handheld/lcd-shader-gba-color.glslp",
+      "path": "presets/glsl/handheld/lcd-shader-gba-color.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:handheld/lcd-shader-gbc-color.glslp",
+      "path": "presets/glsl/handheld/lcd-shader-gbc-color.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:handheld/lcd-shader-nds-color.glslp",
+      "path": "presets/glsl/handheld/lcd-shader-nds-color.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:handheld/lcd-shader-palm-color.glslp",
+      "path": "presets/glsl/handheld/lcd-shader-palm-color.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:handheld/lcd-shader-psp-color.glslp",
+      "path": "presets/glsl/handheld/lcd-shader-psp-color.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:handheld/lcd-shader-vba-color.glslp",
+      "path": "presets/glsl/handheld/lcd-shader-vba-color.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:handheld/lcd-shader.glslp",
+      "path": "presets/glsl/handheld/lcd-shader.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:handheld/lcd1x.glslp",
+      "path": "presets/glsl/handheld/lcd1x.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:handheld/lcd1x_nds.glslp",
+      "path": "presets/glsl/handheld/lcd1x_nds.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:handheld/lcd1x_psp.glslp",
+      "path": "presets/glsl/handheld/lcd1x_psp.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:handheld/lcd3x.glslp",
+      "path": "presets/glsl/handheld/lcd3x.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:handheld/nds-color.glslp",
+      "path": "presets/glsl/handheld/nds-color.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:handheld/nds.glslp",
+      "path": "presets/glsl/handheld/nds.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 43
+    },
+    {
+      "id": "libretro-glsl:handheld/palm-color.glslp",
+      "path": "presets/glsl/handheld/palm-color.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:handheld/pixel_transparency.glslp",
+      "path": "presets/glsl/handheld/pixel_transparency.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 20
+    },
+    {
+      "id": "libretro-glsl:handheld/psp-color.glslp",
+      "path": "presets/glsl/handheld/psp-color.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:handheld/retro-v2.glslp",
+      "path": "presets/glsl/handheld/retro-v2.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:handheld/sameboy-dmg-response-time.glslp",
+      "path": "presets/glsl/handheld/sameboy-dmg-response-time.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:handheld/sameboy-gbl-response-time.glslp",
+      "path": "presets/glsl/handheld/sameboy-gbl-response-time.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:handheld/sameboy-gbp-response-time.glslp",
+      "path": "presets/glsl/handheld/sameboy-gbp-response-time.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:handheld/sameboy-lcd-gbc-color-motionblur.glslp",
+      "path": "presets/glsl/handheld/sameboy-lcd-gbc-color-motionblur.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 5
+    },
+    {
+      "id": "libretro-glsl:handheld/sameboy-lcd.glslp",
+      "path": "presets/glsl/handheld/sameboy-lcd.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 3
+    },
+    {
+      "id": "libretro-glsl:handheld/simpletex_lcd+gba-color-4k.glslp",
+      "path": "presets/glsl/handheld/simpletex_lcd+gba-color-4k.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:handheld/simpletex_lcd+gba-color.glslp",
+      "path": "presets/glsl/handheld/simpletex_lcd+gba-color.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:handheld/simpletex_lcd+gbc-color-4k.glslp",
+      "path": "presets/glsl/handheld/simpletex_lcd+gbc-color-4k.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:handheld/simpletex_lcd+gbc-color.glslp",
+      "path": "presets/glsl/handheld/simpletex_lcd+gbc-color.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:handheld/simpletex_lcd-4k.glslp",
+      "path": "presets/glsl/handheld/simpletex_lcd-4k.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:handheld/simpletex_lcd.glslp",
+      "path": "presets/glsl/handheld/simpletex_lcd.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:handheld/simpletex_lcd_720p+gba-color.glslp",
+      "path": "presets/glsl/handheld/simpletex_lcd_720p+gba-color.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:handheld/simpletex_lcd_720p+gbc-color.glslp",
+      "path": "presets/glsl/handheld/simpletex_lcd_720p+gbc-color.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:handheld/simpletex_lcd_720p.glslp",
+      "path": "presets/glsl/handheld/simpletex_lcd_720p.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:handheld/vba-color.glslp",
+      "path": "presets/glsl/handheld/vba-color.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:handheld/zfast-lcd.glslp",
+      "path": "presets/glsl/handheld/zfast-lcd.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:hqx/hq2x-halphon.glslp",
+      "path": "presets/glsl/hqx/hq2x-halphon.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:hqx/hq2x.glslp",
+      "path": "presets/glsl/hqx/hq2x.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 4
+    },
+    {
+      "id": "libretro-glsl:hqx/hq3x.glslp",
+      "path": "presets/glsl/hqx/hq3x.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 4
+    },
+    {
+      "id": "libretro-glsl:hqx/hq4x.glslp",
+      "path": "presets/glsl/hqx/hq4x.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 4
+    },
+    {
+      "id": "libretro-glsl:hqx/single-pass/hq2x.glslp",
+      "path": "presets/glsl/hqx/single-pass/hq2x.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:hqx/single-pass/hq3x.glslp",
+      "path": "presets/glsl/hqx/single-pass/hq3x.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:hqx/single-pass/hq4x.glslp",
+      "path": "presets/glsl/hqx/single-pass/hq4x.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:interpolation/aann.glslp",
+      "path": "presets/glsl/interpolation/aann.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:interpolation/bandlimit-pixel.glslp",
+      "path": "presets/glsl/interpolation/bandlimit-pixel.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:interpolation/bilinear-adjustable.glslp",
+      "path": "presets/glsl/interpolation/bilinear-adjustable.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:interpolation/controlled_sharpness.glslp",
+      "path": "presets/glsl/interpolation/controlled_sharpness.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:interpolation/half_res.glslp",
+      "path": "presets/glsl/interpolation/half_res.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:interpolation/horizontal-linear.glslp",
+      "path": "presets/glsl/interpolation/horizontal-linear.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:interpolation/pixel_art_AA.glslp",
+      "path": "presets/glsl/interpolation/pixel_art_AA.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:interpolation/pixellate.glslp",
+      "path": "presets/glsl/interpolation/pixellate.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:interpolation/prescale_2x_axis.glslp",
+      "path": "presets/glsl/interpolation/prescale_2x_axis.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:interpolation/quilez.glslp",
+      "path": "presets/glsl/interpolation/quilez.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:interpolation/sharp-bilinear-2x-prescale.glslp",
+      "path": "presets/glsl/interpolation/sharp-bilinear-2x-prescale.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:interpolation/sharp-bilinear-scanlines.glslp",
+      "path": "presets/glsl/interpolation/sharp-bilinear-scanlines.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 3
+    },
+    {
+      "id": "libretro-glsl:interpolation/sharp-bilinear-simple.glslp",
+      "path": "presets/glsl/interpolation/sharp-bilinear-simple.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:interpolation/sharp-bilinear.glslp",
+      "path": "presets/glsl/interpolation/sharp-bilinear.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:interpolation/smootheststep.glslp",
+      "path": "presets/glsl/interpolation/smootheststep.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:interpolation/smuberstep.glslp",
+      "path": "presets/glsl/interpolation/smuberstep.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:interpolation/uniform-nearest.glslp",
+      "path": "presets/glsl/interpolation/uniform-nearest.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:interpolation/vertical-linear.glslp",
+      "path": "presets/glsl/interpolation/vertical-linear.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:interpolation/wide_pixels_AA.glslp",
+      "path": "presets/glsl/interpolation/wide_pixels_AA.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:misc/anti-flicker.glslp",
+      "path": "presets/glsl/misc/anti-flicker.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:misc/bob-and-ghost-deinterlacing.glslp",
+      "path": "presets/glsl/misc/bob-and-ghost-deinterlacing.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:misc/bob-deinterlacing.glslp",
+      "path": "presets/glsl/misc/bob-deinterlacing.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:misc/chromaticity.glslp",
+      "path": "presets/glsl/misc/chromaticity.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 9
+    },
+    {
+      "id": "libretro-glsl:misc/cmyk-halftone-dot.glslp",
+      "path": "presets/glsl/misc/cmyk-halftone-dot.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:misc/cocktail-cab-portrait.glslp",
+      "path": "presets/glsl/misc/cocktail-cab-portrait.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 5
+    },
+    {
+      "id": "libretro-glsl:misc/cocktail-cabinet.glslp",
+      "path": "presets/glsl/misc/cocktail-cabinet.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 5
+    },
+    {
+      "id": "libretro-glsl:misc/color-mangler.glslp",
+      "path": "presets/glsl/misc/color-mangler.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 18
+    },
+    {
+      "id": "libretro-glsl:misc/color_spaces.glslp",
+      "path": "presets/glsl/misc/color_spaces.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 3
+    },
+    {
+      "id": "libretro-glsl:misc/colorimetry.glslp",
+      "path": "presets/glsl/misc/colorimetry.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 3
+    },
+    {
+      "id": "libretro-glsl:misc/convergence.glslp",
+      "path": "presets/glsl/misc/convergence.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 7
+    },
+    {
+      "id": "libretro-glsl:misc/deband.glslp",
+      "path": "presets/glsl/misc/deband.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 4
+    },
+    {
+      "id": "libretro-glsl:misc/deposterize.glslp",
+      "path": "presets/glsl/misc/deposterize.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 4
+    },
+    {
+      "id": "libretro-glsl:misc/edge-detect.glslp",
+      "path": "presets/glsl/misc/edge-detect.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:misc/flicker.glslp",
+      "path": "presets/glsl/misc/flicker.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:misc/flip-horizontal.glslp",
+      "path": "presets/glsl/misc/flip-horizontal.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:misc/glass.glslp",
+      "path": "presets/glsl/misc/glass.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 25
+    },
+    {
+      "id": "libretro-glsl:misc/grade-no-LUT.glslp",
+      "path": "presets/glsl/misc/grade-no-LUT.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 49
+    },
+    {
+      "id": "libretro-glsl:misc/grade.glslp",
+      "path": "presets/glsl/misc/grade.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 53
+    },
+    {
+      "id": "libretro-glsl:misc/image-adjustment.glslp",
+      "path": "presets/glsl/misc/image-adjustment.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 23
+    },
+    {
+      "id": "libretro-glsl:misc/interlacing.glslp",
+      "path": "presets/glsl/misc/interlacing.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 3
+    },
+    {
+      "id": "libretro-glsl:misc/natural-vision.glslp",
+      "path": "presets/glsl/misc/natural-vision.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 5
+    },
+    {
+      "id": "libretro-glsl:misc/ntsc-colors.glslp",
+      "path": "presets/glsl/misc/ntsc-colors.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:misc/simple_color_controls.glslp",
+      "path": "presets/glsl/misc/simple_color_controls.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 21
+    },
+    {
+      "id": "libretro-glsl:misc/white_point.glslp",
+      "path": "presets/glsl/misc/white_point.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 5
+    },
+    {
+      "id": "libretro-glsl:motionblur/braid-rewind.glslp",
+      "path": "presets/glsl/motionblur/braid-rewind.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:motionblur/mix_frames.glslp",
+      "path": "presets/glsl/motionblur/mix_frames.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:motionblur/mix_frames_smart.glslp",
+      "path": "presets/glsl/motionblur/mix_frames_smart.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:motionblur/motionblur-simple.glslp",
+      "path": "presets/glsl/motionblur/motionblur-simple.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:motionblur/response-time.glslp",
+      "path": "presets/glsl/motionblur/response-time.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:nearest.glslp",
+      "path": "presets/glsl/nearest.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:nedi/fast-bilateral-nedi.glslp",
+      "path": "presets/glsl/nedi/fast-bilateral-nedi.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 4
+    },
+    {
+      "id": "libretro-glsl:nedi/nedi.glslp",
+      "path": "presets/glsl/nedi/nedi.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 3
+    },
+    {
+      "id": "libretro-glsl:nes_raw_palette/cgwg-famicom-geom.glslp",
+      "path": "presets/glsl/nes_raw_palette/cgwg-famicom-geom.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 15
+    },
+    {
+      "id": "libretro-glsl:nes_raw_palette/gtu-famicom.glslp",
+      "path": "presets/glsl/nes_raw_palette/gtu-famicom.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 15
+    },
+    {
+      "id": "libretro-glsl:nes_raw_palette/ntsc-nes.glslp",
+      "path": "presets/glsl/nes_raw_palette/ntsc-nes.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 7
+    },
+    {
+      "id": "libretro-glsl:nes_raw_palette/pal-r57shell-raw.glslp",
+      "path": "presets/glsl/nes_raw_palette/pal-r57shell-raw.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 18
+    },
+    {
+      "id": "libretro-glsl:nnedi3/nnedi3-nns16-2x-luma.glslp",
+      "path": "presets/glsl/nnedi3/nnedi3-nns16-2x-luma.glslp",
+      "status": "loader-ready",
+      "passes": 7,
+      "parameters": 3
+    },
+    {
+      "id": "libretro-glsl:nnedi3/nnedi3-nns16-2x-rgb.glslp",
+      "path": "presets/glsl/nnedi3/nnedi3-nns16-2x-rgb.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 3
+    },
+    {
+      "id": "libretro-glsl:nnedi3/nnedi3-nns16-4x-luma.glslp",
+      "path": "presets/glsl/nnedi3/nnedi3-nns16-4x-luma.glslp",
+      "status": "loader-ready",
+      "passes": 10,
+      "parameters": 3
+    },
+    {
+      "id": "libretro-glsl:nnedi3/nnedi3-nns32-2x-rgb-nns32-4x-luma.glslp",
+      "path": "presets/glsl/nnedi3/nnedi3-nns32-2x-rgb-nns32-4x-luma.glslp",
+      "status": "loader-ready",
+      "passes": 10,
+      "parameters": 3
+    },
+    {
+      "id": "libretro-glsl:nnedi3/nnedi3-nns32-4x-rgb.glslp",
+      "path": "presets/glsl/nnedi3/nnedi3-nns32-4x-rgb.glslp",
+      "status": "loader-ready",
+      "passes": 7,
+      "parameters": 3
+    },
+    {
+      "id": "libretro-glsl:nnedi3/nnedi3-nns64-2x-nns32-4x-nns16-8x-rgb.glslp",
+      "path": "presets/glsl/nnedi3/nnedi3-nns64-2x-nns32-4x-nns16-8x-rgb.glslp",
+      "status": "loader-ready",
+      "passes": 10,
+      "parameters": 3
+    },
+    {
+      "id": "libretro-glsl:nnedi3/nnedi3-nns64-2x-nns32-4x-rgb.glslp",
+      "path": "presets/glsl/nnedi3/nnedi3-nns64-2x-nns32-4x-rgb.glslp",
+      "status": "loader-ready",
+      "passes": 7,
+      "parameters": 3
+    },
+    {
+      "id": "libretro-glsl:ntsc/artifact-colors.glslp",
+      "path": "presets/glsl/ntsc/artifact-colors.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 7
+    },
+    {
+      "id": "libretro-glsl:ntsc/blargg.glslp",
+      "path": "presets/glsl/ntsc/blargg.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 14
+    },
+    {
+      "id": "libretro-glsl:ntsc/ntsc-256px-gauss-scanline.glslp",
+      "path": "presets/glsl/ntsc/ntsc-256px-gauss-scanline.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:ntsc/ntsc-256px-svideo-gauss-scanline.glslp",
+      "path": "presets/glsl/ntsc/ntsc-256px-svideo-gauss-scanline.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:ntsc/ntsc-256px-svideo.glslp",
+      "path": "presets/glsl/ntsc/ntsc-256px-svideo.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:ntsc/ntsc-256px.glslp",
+      "path": "presets/glsl/ntsc/ntsc-256px.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:ntsc/ntsc-320px-gauss-scanline.glslp",
+      "path": "presets/glsl/ntsc/ntsc-320px-gauss-scanline.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:ntsc/ntsc-320px-svideo-gauss-scanline.glslp",
+      "path": "presets/glsl/ntsc/ntsc-320px-svideo-gauss-scanline.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:ntsc/ntsc-320px-svideo.glslp",
+      "path": "presets/glsl/ntsc/ntsc-320px-svideo.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:ntsc/ntsc-320px.glslp",
+      "path": "presets/glsl/ntsc/ntsc-320px.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:ntsc/ntsc-adaptive.glslp",
+      "path": "presets/glsl/ntsc/ntsc-adaptive.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 9
+    },
+    {
+      "id": "libretro-glsl:ntsc/ntsc-blastem.glslp",
+      "path": "presets/glsl/ntsc/ntsc-blastem.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:ntsc/ntsc-cgwg-tm.glslp",
+      "path": "presets/glsl/ntsc/ntsc-cgwg-tm.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:ntsc/ntsc-mini.glslp",
+      "path": "presets/glsl/ntsc/ntsc-mini.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 11
+    },
+    {
+      "id": "libretro-glsl:ntsc/ntsc-ompuco.glslp",
+      "path": "presets/glsl/ntsc/ntsc-ompuco.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 9
+    },
+    {
+      "id": "libretro-glsl:ntsc/ntsc-simple.glslp",
+      "path": "presets/glsl/ntsc/ntsc-simple.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 8
+    },
+    {
+      "id": "libretro-glsl:ntsc/ntsc-svideo.glslp",
+      "path": "presets/glsl/ntsc/ntsc-svideo.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:ntsc/ntsc-xot.glslp",
+      "path": "presets/glsl/ntsc/ntsc-xot.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:ntsc/ntsc.glslp",
+      "path": "presets/glsl/ntsc/ntsc.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:ntsc/tiny_ntsc.glslp",
+      "path": "presets/glsl/ntsc/tiny_ntsc.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:omniscale/omniscale-legacy.glslp",
+      "path": "presets/glsl/omniscale/omniscale-legacy.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:omniscale/omniscale.glslp",
+      "path": "presets/glsl/omniscale/omniscale.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:pal/Amiga_a520.glslp",
+      "path": "presets/glsl/pal/Amiga_a520.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 41
+    },
+    {
+      "id": "libretro-glsl:pal/pal-r57shell-moire-only.glslp",
+      "path": "presets/glsl/pal/pal-r57shell-moire-only.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:pal/pal-r57shell.glslp",
+      "path": "presets/glsl/pal/pal-r57shell.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 18
+    },
+    {
+      "id": "libretro-glsl:pal/pal.glslp",
+      "path": "presets/glsl/pal/pal.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 3
+    },
+    {
+      "id": "libretro-glsl:pixel-art-scaling/edge1pixel.glslp",
+      "path": "presets/glsl/pixel-art-scaling/edge1pixel.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:pixel-art-scaling/edgeNpixels.glslp",
+      "path": "presets/glsl/pixel-art-scaling/edgeNpixels.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:pixel-art-scaling/pixel_aa.glslp",
+      "path": "presets/glsl/pixel-art-scaling/pixel_aa.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 4
+    },
+    {
+      "id": "libretro-glsl:pixel-art-scaling/pixel_aa_fast.glslp",
+      "path": "presets/glsl/pixel-art-scaling/pixel_aa_fast.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:pixel-art-scaling/pixel_aa_single_pass.glslp",
+      "path": "presets/glsl/pixel-art-scaling/pixel_aa_single_pass.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 4
+    },
+    {
+      "id": "libretro-glsl:pixel-art-scaling/pixel_aa_xform.glslp",
+      "path": "presets/glsl/pixel-art-scaling/pixel_aa_xform.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 20
+    },
+    {
+      "id": "libretro-glsl:presets/C64_res_enchance.glslp",
+      "path": "presets/glsl/presets/C64_res_enchance.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 35
+    },
+    {
+      "id": "libretro-glsl:presets/c64-monitor-fast.glslp",
+      "path": "presets/glsl/presets/c64-monitor-fast.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 15
+    },
+    {
+      "id": "libretro-glsl:presets/c64-monitor.glslp",
+      "path": "presets/glsl/presets/c64-monitor.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 20
+    },
+    {
+      "id": "libretro-glsl:presets/crt-Geom-glow.glslp",
+      "path": "presets/glsl/presets/crt-Geom-glow.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 19
+    },
+    {
+      "id": "libretro-glsl:presets/crt-consumer-light.glslp",
+      "path": "presets/glsl/presets/crt-consumer-light.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 41
+    },
+    {
+      "id": "libretro-glsl:presets/crt-faker/crt-faker-2.glslp",
+      "path": "presets/glsl/presets/crt-faker/crt-faker-2.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 15
+    },
+    {
+      "id": "libretro-glsl:presets/crt-faker/crt-faker-glow-2.glslp",
+      "path": "presets/glsl/presets/crt-faker/crt-faker-glow-2.glslp",
+      "status": "loader-ready",
+      "passes": 12,
+      "parameters": 5
+    },
+    {
+      "id": "libretro-glsl:presets/crt-faker/crt-faker-glow.glslp",
+      "path": "presets/glsl/presets/crt-faker/crt-faker-glow.glslp",
+      "status": "loader-ready",
+      "passes": 13,
+      "parameters": 15
+    },
+    {
+      "id": "libretro-glsl:presets/crt-faker/crt-faker.glslp",
+      "path": "presets/glsl/presets/crt-faker/crt-faker.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 5
+    },
+    {
+      "id": "libretro-glsl:presets/crt-guest-dr-venom-kurozumi.glslp",
+      "path": "presets/glsl/presets/crt-guest-dr-venom-kurozumi.glslp",
+      "status": "loader-ready",
+      "passes": 11,
+      "parameters": 54
+    },
+    {
+      "id": "libretro-glsl:presets/crt-guest-dr-venom-ntsc-composite-stock.glslp",
+      "path": "presets/glsl/presets/crt-guest-dr-venom-ntsc-composite-stock.glslp",
+      "status": "loader-ready",
+      "passes": 13,
+      "parameters": 44
+    },
+    {
+      "id": "libretro-glsl:presets/crt-guest-dr-venom-ntsc-composite.glslp",
+      "path": "presets/glsl/presets/crt-guest-dr-venom-ntsc-composite.glslp",
+      "status": "loader-ready",
+      "passes": 12,
+      "parameters": 52
+    },
+    {
+      "id": "libretro-glsl:presets/crt-guest-dr-venom-stock.glslp",
+      "path": "presets/glsl/presets/crt-guest-dr-venom-stock.glslp",
+      "status": "loader-ready",
+      "passes": 12,
+      "parameters": 46
+    },
+    {
+      "id": "libretro-glsl:presets/crt-hyllian-curvature-ntsc.glslp",
+      "path": "presets/glsl/presets/crt-hyllian-curvature-ntsc.glslp",
+      "status": "loader-ready",
+      "passes": 7,
+      "parameters": 19
+    },
+    {
+      "id": "libretro-glsl:presets/crt-hyllian-smartblur-sgenpt.glslp",
+      "path": "presets/glsl/presets/crt-hyllian-smartblur-sgenpt.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 21
+    },
+    {
+      "id": "libretro-glsl:presets/crt-royale-kurozumi.glslp",
+      "path": "presets/glsl/presets/crt-royale-kurozumi.glslp",
+      "status": "loader-ready",
+      "passes": 13,
+      "parameters": 45
+    },
+    {
+      "id": "libretro-glsl:presets/crt-royale-xm29plus.glslp",
+      "path": "presets/glsl/presets/crt-royale-xm29plus.glslp",
+      "status": "loader-ready",
+      "passes": 13,
+      "parameters": 45
+    },
+    {
+      "id": "libretro-glsl:presets/crtsim-grungy.glslp",
+      "path": "presets/glsl/presets/crtsim-grungy.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 41
+    },
+    {
+      "id": "libretro-glsl:presets/fakelottes-ntsc-composite.glslp",
+      "path": "presets/glsl/presets/fakelottes-ntsc-composite.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 19
+    },
+    {
+      "id": "libretro-glsl:presets/fakelottes-ntsc-svideo.glslp",
+      "path": "presets/glsl/presets/fakelottes-ntsc-svideo.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 19
+    },
+    {
+      "id": "libretro-glsl:presets/gizmo-crt/gizmo-crt-curvator.glslp",
+      "path": "presets/glsl/presets/gizmo-crt/gizmo-crt-curvator.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 9
+    },
+    {
+      "id": "libretro-glsl:presets/gizmo-crt/gizmo-crt-megadrive-curvator.glslp",
+      "path": "presets/glsl/presets/gizmo-crt/gizmo-crt-megadrive-curvator.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 9
+    },
+    {
+      "id": "libretro-glsl:presets/gizmo-crt/gizmo-crt-megadrive.glslp",
+      "path": "presets/glsl/presets/gizmo-crt/gizmo-crt-megadrive.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 9
+    },
+    {
+      "id": "libretro-glsl:presets/gizmo-crt/gizmo-crt-n64-curvator.glslp",
+      "path": "presets/glsl/presets/gizmo-crt/gizmo-crt-n64-curvator.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 9
+    },
+    {
+      "id": "libretro-glsl:presets/gizmo-crt/gizmo-crt-n64.glslp",
+      "path": "presets/glsl/presets/gizmo-crt/gizmo-crt-n64.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 9
+    },
+    {
+      "id": "libretro-glsl:presets/gizmo-crt/gizmo-crt-psx-curvator.glslp",
+      "path": "presets/glsl/presets/gizmo-crt/gizmo-crt-psx-curvator.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 9
+    },
+    {
+      "id": "libretro-glsl:presets/gizmo-crt/gizmo-crt-psx.glslp",
+      "path": "presets/glsl/presets/gizmo-crt/gizmo-crt-psx.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 9
+    },
+    {
+      "id": "libretro-glsl:presets/gizmo-crt/gizmo-crt-snes-4k.glslp",
+      "path": "presets/glsl/presets/gizmo-crt/gizmo-crt-snes-4k.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 9
+    },
+    {
+      "id": "libretro-glsl:presets/gizmo-crt/gizmo-crt-snes-curvator-4k.glslp",
+      "path": "presets/glsl/presets/gizmo-crt/gizmo-crt-snes-curvator-4k.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 9
+    },
+    {
+      "id": "libretro-glsl:presets/gizmo-crt/gizmo-crt-snes-dark-curvator.glslp",
+      "path": "presets/glsl/presets/gizmo-crt/gizmo-crt-snes-dark-curvator.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 9
+    },
+    {
+      "id": "libretro-glsl:presets/gizmo-crt/gizmo-crt-snes-dark.glslp",
+      "path": "presets/glsl/presets/gizmo-crt/gizmo-crt-snes-dark.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 9
+    },
+    {
+      "id": "libretro-glsl:presets/nes-color-decoder+colorimetry+pixellate.glslp",
+      "path": "presets/glsl/presets/nes-color-decoder+colorimetry+pixellate.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 11
+    },
+    {
+      "id": "libretro-glsl:presets/nes-color-decoder+pixellate.glslp",
+      "path": "presets/glsl/presets/nes-color-decoder+pixellate.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 8
+    },
+    {
+      "id": "libretro-glsl:presets/pixel_transparency/pixel_transparency-authentic_gbc_fast.glslp",
+      "path": "presets/glsl/presets/pixel_transparency/pixel_transparency-authentic_gbc_fast.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 25
+    },
+    {
+      "id": "libretro-glsl:presets/pixel_transparency/pixel_transparency-lcd-grid-v2.glslp",
+      "path": "presets/glsl/presets/pixel_transparency/pixel_transparency-lcd-grid-v2.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 35
+    },
+    {
+      "id": "libretro-glsl:presets/pixel_transparency/pixel_transparency-lcd1x.glslp",
+      "path": "presets/glsl/presets/pixel_transparency/pixel_transparency-lcd1x.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 22
+    },
+    {
+      "id": "libretro-glsl:presets/pixel_transparency/pixel_transparency-lcd3x.glslp",
+      "path": "presets/glsl/presets/pixel_transparency/pixel_transparency-lcd3x.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 22
+    },
+    {
+      "id": "libretro-glsl:presets/pixel_transparency/pixel_transparency-simpletex_lcd.glslp",
+      "path": "presets/glsl/presets/pixel_transparency/pixel_transparency-simpletex_lcd.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 26
+    },
+    {
+      "id": "libretro-glsl:presets/pixel_transparency/pixel_transparency-zfast_lcd.glslp",
+      "path": "presets/glsl/presets/pixel_transparency/pixel_transparency-zfast_lcd.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 22
+    },
+    {
+      "id": "libretro-glsl:presets/retro-v2+gba-color.glslp",
+      "path": "presets/glsl/presets/retro-v2+gba-color.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:presets/retro-v2+gbc-color.glslp",
+      "path": "presets/glsl/presets/retro-v2+gbc-color.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:presets/retro-v2+image-adjustment.glslp",
+      "path": "presets/glsl/presets/retro-v2+image-adjustment.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 24
+    },
+    {
+      "id": "libretro-glsl:presets/retro-v2+nds-color.glslp",
+      "path": "presets/glsl/presets/retro-v2+nds-color.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:presets/retro-v2+psp-color.glslp",
+      "path": "presets/glsl/presets/retro-v2+psp-color.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:presets/retro-v2+vba-color.glslp",
+      "path": "presets/glsl/presets/retro-v2+vba-color.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:presets/scalefx+rAA+aa-fast.glslp",
+      "path": "presets/glsl/presets/scalefx+rAA+aa-fast.glslp",
+      "status": "loader-ready",
+      "passes": 10,
+      "parameters": 13
+    },
+    {
+      "id": "libretro-glsl:presets/scalefx+rAA+aa.glslp",
+      "path": "presets/glsl/presets/scalefx+rAA+aa.glslp",
+      "status": "loader-ready",
+      "passes": 11,
+      "parameters": 18
+    },
+    {
+      "id": "libretro-glsl:presets/scalefx-aa-fast.glslp",
+      "path": "presets/glsl/presets/scalefx-aa-fast.glslp",
+      "status": "loader-ready",
+      "passes": 8,
+      "parameters": 7
+    },
+    {
+      "id": "libretro-glsl:presets/scalefx-aa.glslp",
+      "path": "presets/glsl/presets/scalefx-aa.glslp",
+      "status": "loader-ready",
+      "passes": 9,
+      "parameters": 12
+    },
+    {
+      "id": "libretro-glsl:presets/tvout+interlacing/gtu-famicom-240p+interlacing.glslp",
+      "path": "presets/glsl/presets/tvout+interlacing/gtu-famicom-240p+interlacing.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 35
+    },
+    {
+      "id": "libretro-glsl:presets/tvout+interlacing/gtuv50-240p+interlacing.glslp",
+      "path": "presets/glsl/presets/tvout+interlacing/gtuv50-240p+interlacing.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 30
+    },
+    {
+      "id": "libretro-glsl:presets/tvout+interlacing/tvout+cbod+interlacing.glslp",
+      "path": "presets/glsl/presets/tvout+interlacing/tvout+cbod+interlacing.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 32
+    },
+    {
+      "id": "libretro-glsl:presets/tvout+interlacing/tvout+gdapt+interlacing.glslp",
+      "path": "presets/glsl/presets/tvout+interlacing/tvout+gdapt+interlacing.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 37
+    },
+    {
+      "id": "libretro-glsl:presets/tvout+interlacing/tvout+interlacing.glslp",
+      "path": "presets/glsl/presets/tvout+interlacing/tvout+interlacing.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 32
+    },
+    {
+      "id": "libretro-glsl:presets/tvout+interlacing/tvout+mdapt+interlacing.glslp",
+      "path": "presets/glsl/presets/tvout+interlacing/tvout+mdapt+interlacing.glslp",
+      "status": "loader-ready",
+      "passes": 8,
+      "parameters": 42
+    },
+    {
+      "id": "libretro-glsl:presets/tvout+interlacing/tvout+nes-color-decoder+interlacing.glslp",
+      "path": "presets/glsl/presets/tvout+interlacing/tvout+nes-color-decoder+interlacing.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 39
+    },
+    {
+      "id": "libretro-glsl:presets/tvout+interlacing/tvout+ntsc-256px-composite+interlacing.glslp",
+      "path": "presets/glsl/presets/tvout+interlacing/tvout+ntsc-256px-composite+interlacing.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 32
+    },
+    {
+      "id": "libretro-glsl:presets/tvout+interlacing/tvout+ntsc-256px-svideo+interlacing.glslp",
+      "path": "presets/glsl/presets/tvout+interlacing/tvout+ntsc-256px-svideo+interlacing.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 32
+    },
+    {
+      "id": "libretro-glsl:presets/tvout+interlacing/tvout+ntsc-2phase-composite+interlacing.glslp",
+      "path": "presets/glsl/presets/tvout+interlacing/tvout+ntsc-2phase-composite+interlacing.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 32
+    },
+    {
+      "id": "libretro-glsl:presets/tvout+interlacing/tvout+ntsc-2phase-svideo+interlacing.glslp",
+      "path": "presets/glsl/presets/tvout+interlacing/tvout+ntsc-2phase-svideo+interlacing.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 32
+    },
+    {
+      "id": "libretro-glsl:presets/tvout+interlacing/tvout+ntsc-320px-composite+interlacing.glslp",
+      "path": "presets/glsl/presets/tvout+interlacing/tvout+ntsc-320px-composite+interlacing.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 32
+    },
+    {
+      "id": "libretro-glsl:presets/tvout+interlacing/tvout+ntsc-320px-svideo+interlacing.glslp",
+      "path": "presets/glsl/presets/tvout+interlacing/tvout+ntsc-320px-svideo+interlacing.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 32
+    },
+    {
+      "id": "libretro-glsl:presets/tvout+interlacing/tvout+ntsc-3phase-composite+interlacing.glslp",
+      "path": "presets/glsl/presets/tvout+interlacing/tvout+ntsc-3phase-composite+interlacing.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 32
+    },
+    {
+      "id": "libretro-glsl:presets/tvout+interlacing/tvout+ntsc-3phase-svideo+interlacing.glslp",
+      "path": "presets/glsl/presets/tvout+interlacing/tvout+ntsc-3phase-svideo+interlacing.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 32
+    },
+    {
+      "id": "libretro-glsl:presets/tvout+interlacing/tvout+ntsc-nes+interlacing.glslp",
+      "path": "presets/glsl/presets/tvout+interlacing/tvout+ntsc-nes+interlacing.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 39
+    },
+    {
+      "id": "libretro-glsl:presets/tvout+interlacing/tvout-jinc-sharpen+interlacing.glslp",
+      "path": "presets/glsl/presets/tvout+interlacing/tvout-jinc-sharpen+interlacing.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 32
+    },
+    {
+      "id": "libretro-glsl:presets/tvout/gtu-famicom-240p.glslp",
+      "path": "presets/glsl/presets/tvout/gtu-famicom-240p.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 32
+    },
+    {
+      "id": "libretro-glsl:presets/tvout/gtuv50-240p.glslp",
+      "path": "presets/glsl/presets/tvout/gtuv50-240p.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 27
+    },
+    {
+      "id": "libretro-glsl:presets/tvout/tvout+cbod.glslp",
+      "path": "presets/glsl/presets/tvout/tvout+cbod.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 29
+    },
+    {
+      "id": "libretro-glsl:presets/tvout/tvout+gdapt.glslp",
+      "path": "presets/glsl/presets/tvout/tvout+gdapt.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 34
+    },
+    {
+      "id": "libretro-glsl:presets/tvout/tvout+mdapt.glslp",
+      "path": "presets/glsl/presets/tvout/tvout+mdapt.glslp",
+      "status": "loader-ready",
+      "passes": 7,
+      "parameters": 39
+    },
+    {
+      "id": "libretro-glsl:presets/tvout/tvout+nes-color-decoder.glslp",
+      "path": "presets/glsl/presets/tvout/tvout+nes-color-decoder.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 36
+    },
+    {
+      "id": "libretro-glsl:presets/tvout/tvout+ntsc-256px-composite.glslp",
+      "path": "presets/glsl/presets/tvout/tvout+ntsc-256px-composite.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 29
+    },
+    {
+      "id": "libretro-glsl:presets/tvout/tvout+ntsc-256px-svideo.glslp",
+      "path": "presets/glsl/presets/tvout/tvout+ntsc-256px-svideo.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 29
+    },
+    {
+      "id": "libretro-glsl:presets/tvout/tvout+ntsc-2phase-composite.glslp",
+      "path": "presets/glsl/presets/tvout/tvout+ntsc-2phase-composite.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 29
+    },
+    {
+      "id": "libretro-glsl:presets/tvout/tvout+ntsc-2phase-svideo.glslp",
+      "path": "presets/glsl/presets/tvout/tvout+ntsc-2phase-svideo.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 29
+    },
+    {
+      "id": "libretro-glsl:presets/tvout/tvout+ntsc-320px-composite.glslp",
+      "path": "presets/glsl/presets/tvout/tvout+ntsc-320px-composite.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 29
+    },
+    {
+      "id": "libretro-glsl:presets/tvout/tvout+ntsc-320px-svideo.glslp",
+      "path": "presets/glsl/presets/tvout/tvout+ntsc-320px-svideo.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 29
+    },
+    {
+      "id": "libretro-glsl:presets/tvout/tvout+ntsc-3phase-composite.glslp",
+      "path": "presets/glsl/presets/tvout/tvout+ntsc-3phase-composite.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 29
+    },
+    {
+      "id": "libretro-glsl:presets/tvout/tvout+ntsc-3phase-svideo.glslp",
+      "path": "presets/glsl/presets/tvout/tvout+ntsc-3phase-svideo.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 29
+    },
+    {
+      "id": "libretro-glsl:presets/tvout/tvout+ntsc-nes.glslp",
+      "path": "presets/glsl/presets/tvout/tvout+ntsc-nes.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 36
+    },
+    {
+      "id": "libretro-glsl:presets/tvout/tvout-jinc-sharpen.glslp",
+      "path": "presets/glsl/presets/tvout/tvout-jinc-sharpen.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 29
+    },
+    {
+      "id": "libretro-glsl:presets/tvout/tvout-pixelsharp.glslp",
+      "path": "presets/glsl/presets/tvout/tvout-pixelsharp.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 29
+    },
+    {
+      "id": "libretro-glsl:presets/tvout/tvout.glslp",
+      "path": "presets/glsl/presets/tvout/tvout.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 29
+    },
+    {
+      "id": "libretro-glsl:presets/vector-glow.glslp",
+      "path": "presets/glsl/presets/vector-glow.glslp",
+      "status": "loader-ready",
+      "passes": 9,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:presets/xsoft+scalefx-hybrid+level2aa.glslp",
+      "path": "presets/glsl/presets/xsoft+scalefx-hybrid+level2aa.glslp",
+      "status": "loader-ready",
+      "passes": 8,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:presets/xsoft+scalefx-level2aa+sharpsmoother.glslp",
+      "path": "presets/glsl/presets/xsoft+scalefx-level2aa+sharpsmoother.glslp",
+      "status": "loader-ready",
+      "passes": 10,
+      "parameters": 10
+    },
+    {
+      "id": "libretro-glsl:presets/xsoft+scalefx-level2aa.glslp",
+      "path": "presets/glsl/presets/xsoft+scalefx-level2aa.glslp",
+      "status": "loader-ready",
+      "passes": 8,
+      "parameters": 5
+    },
+    {
+      "id": "libretro-glsl:procedural/dakrunch-manta-ray/dakrunch-manta-ray.glslp",
+      "path": "presets/glsl/procedural/dakrunch-manta-ray/dakrunch-manta-ray.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:procedural/iq-canyon/iq-canyon.glslp",
+      "path": "presets/glsl/procedural/iq-canyon/iq-canyon.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:procedural/iq-repelling/iq-repelling.glslp",
+      "path": "presets/glsl/procedural/iq-repelling/iq-repelling.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:procedural/iq-warping-texture/iq-warping-texture.glslp",
+      "path": "presets/glsl/procedural/iq-warping-texture/iq-warping-texture.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:procedural/kali-space-race-hd/kali-space-race.glslp",
+      "path": "presets/glsl/procedural/kali-space-race-hd/kali-space-race.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:procedural/kali-space-race/kali-space-race.glslp",
+      "path": "presets/glsl/procedural/kali-space-race/kali-space-race.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:procedural/nimitz-cloud-ten/nimitz-cloud-ten.glslp",
+      "path": "presets/glsl/procedural/nimitz-cloud-ten/nimitz-cloud-ten.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:procedural/pmalin-waterfalls-hd/pmalin-waterfalls-hd.glslp",
+      "path": "presets/glsl/procedural/pmalin-waterfalls-hd/pmalin-waterfalls-hd.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:procedural/pmalin-waterfalls/pmalin-waterfalls.glslp",
+      "path": "presets/glsl/procedural/pmalin-waterfalls/pmalin-waterfalls.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:procedural/shane-abstract-corridor/shane-abstract-corridor.glslp",
+      "path": "presets/glsl/procedural/shane-abstract-corridor/shane-abstract-corridor.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:procedural/sudonhim-cloudy-voxel-world-2/sudonhim-cloudy-voxel-world.glslp",
+      "path": "presets/glsl/procedural/sudonhim-cloudy-voxel-world-2/sudonhim-cloudy-voxel-world.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:procedural/sudonhim-cloudy-voxel-world/sudonhim-cloudy-voxel-world.glslp",
+      "path": "presets/glsl/procedural/sudonhim-cloudy-voxel-world/sudonhim-cloudy-voxel-world.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:reshade/blendoverlay.glslp",
+      "path": "presets/glsl/reshade/blendoverlay.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 3
+    },
+    {
+      "id": "libretro-glsl:reshade/bloom.glslp",
+      "path": "presets/glsl/reshade/bloom.glslp",
+      "status": "loader-ready",
+      "passes": 9,
+      "parameters": 47
+    },
+    {
+      "id": "libretro-glsl:reshade/bsnes-gamma-ramp.glslp",
+      "path": "presets/glsl/reshade/bsnes-gamma-ramp.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:reshade/gba.glslp",
+      "path": "presets/glsl/reshade/gba.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:reshade/halftone-print.glslp",
+      "path": "presets/glsl/reshade/halftone-print.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:reshade/lut.glslp",
+      "path": "presets/glsl/reshade/lut.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:reshade/nds.glslp",
+      "path": "presets/glsl/reshade/nds.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:reshade/spfft.glslp",
+      "path": "presets/glsl/reshade/spfft.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:reshade/vba.glslp",
+      "path": "presets/glsl/reshade/vba.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:sabr/sabr-hybrid-deposterize.glslp",
+      "path": "presets/glsl/sabr/sabr-hybrid-deposterize.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:sabr/sabr.glslp",
+      "path": "presets/glsl/sabr/sabr.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:scalefx/scalefx+rAA.glslp",
+      "path": "presets/glsl/scalefx/scalefx+rAA.glslp",
+      "status": "loader-ready",
+      "passes": 8,
+      "parameters": 9
+    },
+    {
+      "id": "libretro-glsl:scalefx/scalefx-hybrid.glslp",
+      "path": "presets/glsl/scalefx/scalefx-hybrid.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 4
+    },
+    {
+      "id": "libretro-glsl:scalefx/scalefx.glslp",
+      "path": "presets/glsl/scalefx/scalefx.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 3
+    },
+    {
+      "id": "libretro-glsl:scalehq/2xScaleHQ.glslp",
+      "path": "presets/glsl/scalehq/2xScaleHQ.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:scalehq/4xScaleHQ.glslp",
+      "path": "presets/glsl/scalehq/4xScaleHQ.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:scalenx/epx.glslp",
+      "path": "presets/glsl/scalenx/epx.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:scalenx/mmpx.glslp",
+      "path": "presets/glsl/scalenx/mmpx.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:scalenx/scale2x.glslp",
+      "path": "presets/glsl/scalenx/scale2x.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:scalenx/scale2xSFX.glslp",
+      "path": "presets/glsl/scalenx/scale2xSFX.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 3
+    },
+    {
+      "id": "libretro-glsl:scalenx/scale2xplus.glslp",
+      "path": "presets/glsl/scalenx/scale2xplus.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:scalenx/scale3x.glslp",
+      "path": "presets/glsl/scalenx/scale3x.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:scanlines/broadcast.glslp",
+      "path": "presets/glsl/scanlines/broadcast.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 4
+    },
+    {
+      "id": "libretro-glsl:scanlines/gdv-mini-scanlines.glslp",
+      "path": "presets/glsl/scanlines/gdv-mini-scanlines.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:scanlines/ossc.glslp",
+      "path": "presets/glsl/scanlines/ossc.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 12
+    },
+    {
+      "id": "libretro-glsl:scanlines/res-independent-scanlines.glslp",
+      "path": "presets/glsl/scanlines/res-independent-scanlines.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:scanlines/scanline-fract.glslp",
+      "path": "presets/glsl/scanlines/scanline-fract.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 3
+    },
+    {
+      "id": "libretro-glsl:scanlines/scanline.glslp",
+      "path": "presets/glsl/scanlines/scanline.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 3
+    },
+    {
+      "id": "libretro-scanlines-sine",
+      "path": "presets/glsl/scanlines/scanlines-sine-abs.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 4
+    },
+    {
+      "id": "libretro-glsl:sharpen/adaptive-sharpen-multipass.glslp",
+      "path": "presets/glsl/sharpen/adaptive-sharpen-multipass.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:sharpen/adaptive-sharpen.glslp",
+      "path": "presets/glsl/sharpen/adaptive-sharpen.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:sharpen/super-xbr-super-res.glslp",
+      "path": "presets/glsl/sharpen/super-xbr-super-res.glslp",
+      "status": "loader-ready",
+      "passes": 9,
+      "parameters": 13
+    },
+    {
+      "id": "libretro-glsl:stereoscopic-3d/anaglyph-to-side-by-side.glslp",
+      "path": "presets/glsl/stereoscopic-3d/anaglyph-to-side-by-side.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 10
+    },
+    {
+      "id": "libretro-glsl:stereoscopic-3d/sbs-flat-mobile-16x9.glslp",
+      "path": "presets/glsl/stereoscopic-3d/sbs-flat-mobile-16x9.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 9
+    },
+    {
+      "id": "libretro-glsl:stereoscopic-3d/sbs-warp-mobile-16x9.glslp",
+      "path": "presets/glsl/stereoscopic-3d/sbs-warp-mobile-16x9.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 9
+    },
+    {
+      "id": "libretro-glsl:stereoscopic-3d/shutter-to-side-by-side.glslp",
+      "path": "presets/glsl/stereoscopic-3d/shutter-to-side-by-side.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 7
+    },
+    {
+      "id": "libretro-glsl:stereoscopic-3d/side-by-side.glslp",
+      "path": "presets/glsl/stereoscopic-3d/side-by-side.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 9
+    },
+    {
+      "id": "libretro-glsl:vhs/mudlord-pal-vhs.glslp",
+      "path": "presets/glsl/vhs/mudlord-pal-vhs.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 7
+    },
+    {
+      "id": "libretro-glsl:vhs/ntsc-vcr.glslp",
+      "path": "presets/glsl/vhs/ntsc-vcr.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 25
+    },
+    {
+      "id": "libretro-glsl:vhs/vhs.glslp",
+      "path": "presets/glsl/vhs/vhs.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:windowed/jinc2-params.glslp",
+      "path": "presets/glsl/windowed/jinc2-params.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 3
+    },
+    {
+      "id": "libretro-glsl:windowed/jinc2-sharp.glslp",
+      "path": "presets/glsl/windowed/jinc2-sharp.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:windowed/jinc2-sharper.glslp",
+      "path": "presets/glsl/windowed/jinc2-sharper.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:windowed/jinc2.glslp",
+      "path": "presets/glsl/windowed/jinc2.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:windowed/kaizer.glslp",
+      "path": "presets/glsl/windowed/kaizer.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 5
+    },
+    {
+      "id": "libretro-glsl:windowed/lanczos2-fast.glslp",
+      "path": "presets/glsl/windowed/lanczos2-fast.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:windowed/lanczos2-sharp.glslp",
+      "path": "presets/glsl/windowed/lanczos2-sharp.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:windowed/lanczos2.glslp",
+      "path": "presets/glsl/windowed/lanczos2.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:windowed/lanczos3-fast.glslp",
+      "path": "presets/glsl/windowed/lanczos3-fast.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 1
+    },
+    {
+      "id": "libretro-glsl:windowed/lanczos3.glslp",
+      "path": "presets/glsl/windowed/lanczos3.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:windowed/lanczos4.glslp",
+      "path": "presets/glsl/windowed/lanczos4.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:xbr/2xBR-lv1-multipass.glslp",
+      "path": "presets/glsl/xbr/2xBR-lv1-multipass.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:xbr/super-2xbr-3d-2p.glslp",
+      "path": "presets/glsl/xbr/super-2xbr-3d-2p.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:xbr/super-2xbr-3d-3p-smoother.glslp",
+      "path": "presets/glsl/xbr/super-2xbr-3d-3p-smoother.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:xbr/super-4xbr-3d-4p.glslp",
+      "path": "presets/glsl/xbr/super-4xbr-3d-4p.glslp",
+      "status": "loader-ready",
+      "passes": 5,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:xbr/super-4xbr-3d-6p-smoother.glslp",
+      "path": "presets/glsl/xbr/super-4xbr-3d-6p-smoother.glslp",
+      "status": "loader-ready",
+      "passes": 7,
+      "parameters": 3
+    },
+    {
+      "id": "libretro-glsl:xbr/super-8xbr-3d-6p.glslp",
+      "path": "presets/glsl/xbr/super-8xbr-3d-6p.glslp",
+      "status": "loader-ready",
+      "passes": 7,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:xbr/super-xbr-2p.glslp",
+      "path": "presets/glsl/xbr/super-xbr-2p.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 9
+    },
+    {
+      "id": "libretro-glsl:xbr/super-xbr-3p-smoother.glslp",
+      "path": "presets/glsl/xbr/super-xbr-3p-smoother.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 9
+    },
+    {
+      "id": "libretro-glsl:xbr/super-xbr-6p-adaptive.glslp",
+      "path": "presets/glsl/xbr/super-xbr-6p-adaptive.glslp",
+      "status": "loader-ready",
+      "passes": 7,
+      "parameters": 9
+    },
+    {
+      "id": "libretro-glsl:xbr/super-xbr-6p-small-details.glslp",
+      "path": "presets/glsl/xbr/super-xbr-6p-small-details.glslp",
+      "status": "loader-ready",
+      "passes": 7,
+      "parameters": 9
+    },
+    {
+      "id": "libretro-glsl:xbr/super-xbr-6p.glslp",
+      "path": "presets/glsl/xbr/super-xbr-6p.glslp",
+      "status": "loader-ready",
+      "passes": 7,
+      "parameters": 9
+    },
+    {
+      "id": "libretro-glsl:xbr/super-xbr-deposterize.glslp",
+      "path": "presets/glsl/xbr/super-xbr-deposterize.glslp",
+      "status": "loader-ready",
+      "passes": 6,
+      "parameters": 13
+    },
+    {
+      "id": "libretro-glsl:xbr/xbr-hybrid.glslp",
+      "path": "presets/glsl/xbr/xbr-hybrid.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:xbr/xbr-lv2-3d.glslp",
+      "path": "presets/glsl/xbr/xbr-lv2-3d.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:xbr/xbr-lv2-noblend.glslp",
+      "path": "presets/glsl/xbr/xbr-lv2-noblend.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 2
+    },
+    {
+      "id": "libretro-glsl:xbr/xbr-lv2.glslp",
+      "path": "presets/glsl/xbr/xbr-lv2.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 5
+    },
+    {
+      "id": "libretro-glsl:xbr/xbr-lv3-multipass.glslp",
+      "path": "presets/glsl/xbr/xbr-lv3-multipass.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:xbr/xbr-lv3.glslp",
+      "path": "presets/glsl/xbr/xbr-lv3.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 5
+    },
+    {
+      "id": "libretro-glsl:xbr/xbr-mlv4-multipass.glslp",
+      "path": "presets/glsl/xbr/xbr-mlv4-multipass.glslp",
+      "status": "loader-ready",
+      "passes": 4,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:xbrz/4xbrz-linear.glslp",
+      "path": "presets/glsl/xbrz/4xbrz-linear.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:xbrz/5xbrz-linear.glslp",
+      "path": "presets/glsl/xbrz/5xbrz-linear.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:xbrz/6xbrz-linear.glslp",
+      "path": "presets/glsl/xbrz/6xbrz-linear.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:xbrz/xbrz-freescale-multipass.glslp",
+      "path": "presets/glsl/xbrz/xbrz-freescale-multipass.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:xbrz/xbrz-freescale.glslp",
+      "path": "presets/glsl/xbrz/xbrz-freescale.glslp",
+      "status": "loader-ready",
+      "passes": 1,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:xsal/2xsal-level2-crt.glslp",
+      "path": "presets/glsl/xsal/2xsal-level2-crt.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 5
+    },
+    {
+      "id": "libretro-glsl:xsal/2xsal.glslp",
+      "path": "presets/glsl/xsal/2xsal.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:xsal/4xsal-level2-crt.glslp",
+      "path": "presets/glsl/xsal/4xsal-level2-crt.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 5
+    },
+    {
+      "id": "libretro-glsl:xsal/4xsal-level2-hq.glslp",
+      "path": "presets/glsl/xsal/4xsal-level2-hq.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:xsal/4xsal-level2.glslp",
+      "path": "presets/glsl/xsal/4xsal-level2.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 0
+    },
+    {
+      "id": "libretro-glsl:xsal/xbr-lv3-2xsal-lv2-aa-soft.glslp",
+      "path": "presets/glsl/xsal/xbr-lv3-2xsal-lv2-aa-soft.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:xsal/xbr-lv3-2xsal-lv2-aa.glslp",
+      "path": "presets/glsl/xsal/xbr-lv3-2xsal-lv2-aa.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:xsal/xbr-lv3-aa-fast.glslp",
+      "path": "presets/glsl/xsal/xbr-lv3-aa-fast.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:xsal/xbr-lv3-aa-soft-fast.glslp",
+      "path": "presets/glsl/xsal/xbr-lv3-aa-soft-fast.glslp",
+      "status": "loader-ready",
+      "passes": 2,
+      "parameters": 6
+    },
+    {
+      "id": "libretro-glsl:xsoft/4xsoft.glslp",
+      "path": "presets/glsl/xsoft/4xsoft.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 3
+    },
+    {
+      "id": "libretro-glsl:xsoft/4xsoftSdB.glslp",
+      "path": "presets/glsl/xsoft/4xsoftSdB.glslp",
+      "status": "loader-ready",
+      "passes": 3,
+      "parameters": 3
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+#!/usr/bin/env node
+
+import { spawn } from "node:child_process";
+import { createHash } from "node:crypto";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const projectRoot = path.resolve(fileURLToPath(new URL("../", import.meta.url)));
+const chromeBinary = process.env.CHROME || "google-chrome";
+const readJson = async (relativePath) => JSON.parse(await readFile(path.join(projectRoot, relativePath), "utf8"));
+const [manifest, glslInventory, slangInventory, cgInventory] = await Promise.all([
+  readJson("manifest.json"),
+  readJson("presets/glsl-upstream.json"),
+  readJson("presets/slang-upstream.json"),
+  readJson("presets/cg-upstream.json"),
+]);
+const expectedCounts = {
+  builtin: 6,
+  glslp: glslInventory.totals.presets,
+  slangp: slangInventory.totals.runnablePresets,
+  cgp: cgInventory.totals.presets,
+};
+const expectedTotal = Object.values(expectedCounts).reduce((sum, count) => sum + count, 0);
+const extensionId = [...createHash("sha256").update(projectRoot).digest().subarray(0, 16)]
+  .flatMap((byte) => [byte >> 4, byte & 15])
+  .map((nibble) => String.fromCharCode(97 + nibble))
+  .join("");
+const pageUrl = `chrome-extension://${extensionId}/popup/popup.html`;
+const profilePath = await mkdtemp(path.join(tmpdir(), "retrotube-popup-audit-"));
+const browser = spawn(chromeBinary, [
+  "--headless=new",
+  "--no-sandbox",
+  `--user-data-dir=${profilePath}`,
+  `--disable-extensions-except=${projectRoot}`,
+  `--load-extension=${projectRoot}`,
+  "--remote-debugging-port=0",
+  pageUrl,
+], { stdio: ["ignore", "ignore", "pipe"] });
+const browserExit = new Promise((resolve) => browser.once("exit", resolve));
+
+let browserLog = "";
+const debuggerUrl = await new Promise((resolve, reject) => {
+  const timer = setTimeout(() => reject(new Error(`Browser did not expose DevTools.\n${browserLog}`)), 15000);
+  browser.stderr.on("data", (chunk) => {
+    browserLog += chunk.toString();
+    const match = browserLog.match(/DevTools listening on (ws:\/\/[^\s]+)/);
+    if (match) {
+      clearTimeout(timer);
+      resolve(match[1]);
+    }
+  });
+  browser.once("exit", (code) => {
+    clearTimeout(timer);
+    reject(new Error(`Browser exited with ${code}.\n${browserLog}`));
+  });
+});
+
+let socket;
+try {
+  const debuggerPort = new URL(debuggerUrl).port;
+  let target;
+  for (let attempt = 0; attempt < 100 && !target; attempt += 1) {
+    const targets = await (await fetch(`http://127.0.0.1:${debuggerPort}/json/list`)).json();
+    target = targets.find((candidate) => candidate.type === "page" && candidate.url === pageUrl);
+    if (!target) await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  if (!target) throw new Error(`Extension popup did not open.\n${browserLog}`);
+
+  socket = new WebSocket(target.webSocketDebuggerUrl);
+  await new Promise((resolve, reject) => {
+    socket.addEventListener("open", resolve, { once: true });
+    socket.addEventListener("error", reject, { once: true });
+  });
+  let requestId = 0;
+  const pending = new Map();
+  socket.addEventListener("message", (event) => {
+    const message = JSON.parse(event.data);
+    const waiter = pending.get(message.id);
+    if (!waiter) return;
+    pending.delete(message.id);
+    if (message.error) waiter.reject(new Error(message.error.message));
+    else waiter.resolve(message.result);
+  });
+  function call(method, params = {}) {
+    requestId += 1;
+    socket.send(JSON.stringify({ id: requestId, method, params }));
+    return new Promise((resolve, reject) => pending.set(requestId, { resolve, reject }));
+  }
+
+  let report;
+  for (let attempt = 0; attempt < 100; attempt += 1) {
+    const evaluation = await call("Runtime.evaluate", {
+      expression: `(() => {
+        const preset = document.querySelector("#preset");
+        if (!preset || preset.options.length !== ${expectedTotal}) return null;
+        const options = [...preset.options].map((option) => option.value);
+        const retroArch = RetroTubePresetCatalog.RETROARCH_PRESETS;
+        const badge = document.querySelector("#format-badge");
+        const badges = {};
+        for (const [format, id] of Object.entries({
+          slangp: "libretro-slang:crt/crt-royale.slangp",
+          cgp: "libretro-cg:crt/crt-royale.cgp",
+          glslp: "libretro-glsl:crt/crt-geom.glslp",
+        })) {
+          preset.value = id;
+          preset.dispatchEvent(new Event("change"));
+          badges[format] = badge.textContent;
+        }
+        return {
+          version: document.querySelector("#version").textContent,
+          totalOptions: options.length,
+          builtin: options.filter((id) => !id.startsWith("libretro-")).length,
+          glslp: retroArch.filter(({ format }) => format === "glslp").length,
+          slangp: retroArch.filter(({ format }) => format === "slangp").length,
+          cgp: retroArch.filter(({ format }) => format === "cgp").length,
+          badges,
+        };
+      })()`,
+      returnByValue: true,
+    });
+    report = evaluation.result.value;
+    if (report) break;
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+
+  const expected = {
+    version: `v${manifest.version}`,
+    totalOptions: expectedTotal,
+    ...expectedCounts,
+    badges: { slangp: "Slang", cgp: "Cg", glslp: "GLSLP" },
+  };
+  if (JSON.stringify(report) !== JSON.stringify(expected)) {
+    throw new Error(`Popup audit mismatch: ${JSON.stringify({ expected, actual: report }, null, 2)}`);
+  }
+  process.stdout.write(`${JSON.stringify({ extensionId, ...report }, null, 2)}\n`);
+  await Promise.race([
+    call("Browser.close").catch(() => undefined),
+    new Promise((resolve) => setTimeout(resolve, 3000)),
+  ]);
+} finally {
+  socket?.close();
+  browser.kill("SIGTERM");
+  await Promise.race([browserExit, new Promise((resolve) => setTimeout(resolve, 5000))]);
+  if (browser.exitCode === null) {
+    browser.kill("SIGKILL");
+    await browserExit;
+  }
+  await rm(profilePath, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+}

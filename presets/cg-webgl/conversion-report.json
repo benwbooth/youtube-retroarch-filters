@@ -1,0 +1,1897 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-23T06:22:26.305Z",
+  "source": "https://github.com/libretro/common-shaders",
+  "commit": "9c0d839a19651dffc9898da7673574a20fb39415",
+  "summary": {
+    "presets": 602,
+    "presetErrors": 0,
+    "referencedShaders": 470,
+    "converted": 470,
+    "failed": 0
+  },
+  "presetErrors": [],
+  "errorGroups": [],
+  "results": [
+    {
+      "path": "anti-aliasing/shaders/aa-shader-4.o-level2/aa-shader-4.o-level2-pass1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "anti-aliasing/shaders/aa-shader-4.o-level2/aa-shader-4.o-level2-pass2.cg",
+      "status": "converted"
+    },
+    {
+      "path": "anti-aliasing/shaders/aa-shader-4.o.cg",
+      "status": "converted"
+    },
+    {
+      "path": "anti-aliasing/shaders/advanced-aa.cg",
+      "status": "converted"
+    },
+    {
+      "path": "anti-aliasing/shaders/fx-aa.cg",
+      "status": "converted"
+    },
+    {
+      "path": "anti-aliasing/shaders/fxaa-edge-detect.cg",
+      "status": "converted"
+    },
+    {
+      "path": "anti-aliasing/shaders/reverse-aa-noring.cg",
+      "status": "converted"
+    },
+    {
+      "path": "anti-aliasing/shaders/reverse-aa-post3x/reverse-aa-post3x-pass0.cg",
+      "status": "converted"
+    },
+    {
+      "path": "anti-aliasing/shaders/reverse-aa-post3x/reverse-aa-post3x-pass1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "anti-aliasing/shaders/reverse-aa.cg",
+      "status": "converted"
+    },
+    {
+      "path": "bicubic/shaders/bicubic-fast.cg",
+      "status": "converted"
+    },
+    {
+      "path": "bicubic/shaders/bicubic-normal.cg",
+      "status": "converted"
+    },
+    {
+      "path": "bicubic/shaders/bicubic-sharp.cg",
+      "status": "converted"
+    },
+    {
+      "path": "bicubic/shaders/bicubic-sharper.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/bilateral.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur10x10shared-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur10x10shared-last-pass-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur10x10shared-last-pass.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur10x10shared.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur11fast-horizontal-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur11fast-horizontal-last-pass-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur11fast-horizontal-last-pass.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur11fast-horizontal.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur11fast-vertical-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur11fast-vertical.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur11resize-horizontal-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur11resize-horizontal-last-pass-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur11resize-horizontal-last-pass.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur11resize-horizontal.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur11resize-vertical-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur11resize-vertical.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur12x12shared-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur12x12shared-last-pass-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur12x12shared-last-pass.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur12x12shared.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur3fast-horizontal-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur3fast-horizontal-last-pass-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur3fast-horizontal-last-pass.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur3fast-horizontal.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur3fast-vertical-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur3fast-vertical.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur3resize-horizontal-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur3resize-horizontal-last-pass-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur3resize-horizontal-last-pass.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur3resize-horizontal.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur3resize-vertical-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur3resize-vertical.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur3x3-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur3x3-last-pass-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur3x3-last-pass.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur3x3.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur3x3resize-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur3x3resize-last-pass-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur3x3resize-last-pass.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur3x3resize.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur5fast-horizontal-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur5fast-horizontal-last-pass-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur5fast-horizontal-last-pass.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur5fast-horizontal.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur5fast-vertical-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur5fast-vertical.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur5resize-horizontal-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur5resize-horizontal-last-pass-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur5resize-horizontal-last-pass.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur5resize-horizontal.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur5resize-vertical-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur5resize-vertical.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur5x5-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur5x5-last-pass-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur5x5-last-pass.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur5x5.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur6x6shared-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur6x6shared-last-pass-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur6x6shared-last-pass.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur6x6shared.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur7fast-horizontal-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur7fast-horizontal-last-pass-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur7fast-horizontal-last-pass.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur7fast-horizontal.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur7fast-vertical-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur7fast-vertical.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur7resize-horizontal-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur7resize-horizontal-last-pass-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur7resize-horizontal-last-pass.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur7resize-horizontal.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur7resize-vertical-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur7resize-vertical.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur7x7-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur7x7-last-pass-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur7x7-last-pass.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur7x7.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur8x8shared-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur8x8shared-last-pass-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur8x8shared-last-pass.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur8x8shared.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur9fast-horizontal-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur9fast-horizontal-last-pass-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur9fast-horizontal-last-pass.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur9fast-horizontal.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur9fast-vertical-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur9fast-vertical.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur9resize-horizontal-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur9resize-horizontal-last-pass-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur9resize-horizontal-last-pass.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur9resize-horizontal.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur9resize-vertical-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur9resize-vertical.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur9x9-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur9x9-last-pass-gamma-encode-every-fbo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur9x9-last-pass.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/blur9x9.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/sharpsmoother.cg",
+      "status": "converted"
+    },
+    {
+      "path": "blurs/smart-blur.cg",
+      "status": "converted"
+    },
+    {
+      "path": "borders/resources/bigblur.cg",
+      "status": "converted"
+    },
+    {
+      "path": "borders/resources/color-grid.cg",
+      "status": "converted"
+    },
+    {
+      "path": "borders/resources/imgborder-gameboy-player.cg",
+      "status": "converted"
+    },
+    {
+      "path": "borders/resources/imgborder-sgb.cg",
+      "status": "converted"
+    },
+    {
+      "path": "borders/resources/imgborder-sgba.cg",
+      "status": "converted"
+    },
+    {
+      "path": "borders/resources/imgborder.cg",
+      "status": "converted"
+    },
+    {
+      "path": "borders/resources/mudlord.cg",
+      "status": "converted"
+    },
+    {
+      "path": "borders/resources/shiny-iterations.cg",
+      "status": "converted"
+    },
+    {
+      "path": "borders/resources/snow.cg",
+      "status": "converted"
+    },
+    {
+      "path": "borders/resources/voronoi.cg",
+      "status": "converted"
+    },
+    {
+      "path": "borders/resources/water.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/4xbr-hybrid-crt-b.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/4xbr-hybrid-crt.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/GTU-famicom/DAC.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/GTU-famicom/DAC_LUT.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/GTU-famicom/combFilter.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/GTU-famicom/combFilter_lite.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/GTU-famicom/lowPass.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/GTU-famicom/lowPass_lite.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/GTU-famicom/scaleX.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/GTU-famicom/scaleX_lite.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/GTU-famicom/scaleY.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/GTU-famicom/scaleY_lite.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/GritsScanlines/GritsScanlines.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-aperture.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-caligari.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-cgwg-fast.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-easymode-halation/blur_horiz.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-easymode-halation/blur_vert.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-easymode-halation/crt-easymode-halation.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-easymode-halation/linearize.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-easymode-halation/threshold.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-easymode.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-geom.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-hyllian-3d.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-hyllian-fast.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-hyllian-glow/crt-hyllian.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-hyllian-glow/resolve2.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-hyllian-multipass/crt-hyllian-pass0.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-hyllian-multipass/crt-hyllian-pass1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-hyllian.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-interlaced-halation/crt-interlaced-halation-pass0.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-interlaced-halation/crt-interlaced-halation-pass1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-interlaced-halation/crt-interlaced-halation-pass2.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-lottes-fast.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-lottes-multipass/crt-lottes-multipass.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-lottes-multipass/horz3minus1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-lottes-multipass/horz3plus1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-lottes-multipass/horz5.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-lottes-multipass/horz5minus2.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-lottes-multipass/horz5plus2.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-lottes-multipass/horz7.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-lottes-multipass/horz7minus1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-lottes-multipass/horz7plus1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-lottes-multipass/linearize.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-lottes.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-nes-mini.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-reverse-aa.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-royale/src/crt-royale-bloom-approx-fake-bloom-intel.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-royale/src/crt-royale-bloom-approx-fake-bloom.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-royale/src/crt-royale-bloom-approx-intel.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-royale/src/crt-royale-bloom-approx.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-royale/src/crt-royale-bloom-horizontal-reconstitute.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-royale/src/crt-royale-bloom-vertical.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-royale/src/crt-royale-brightpass.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-royale/src/crt-royale-first-pass-linearize-crt-gamma-bob-fields.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-royale/src/crt-royale-geometry-aa-last-pass-intel.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-royale/src/crt-royale-geometry-aa-last-pass.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-royale/src/crt-royale-mask-resize-horizontal.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-royale/src/crt-royale-mask-resize-vertical.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-royale/src/crt-royale-scanlines-horizontal-apply-mask-fake-bloom-intel.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-royale/src/crt-royale-scanlines-horizontal-apply-mask-fake-bloom.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-royale/src/crt-royale-scanlines-horizontal-apply-mask-intel.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-royale/src/crt-royale-scanlines-horizontal-apply-mask.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/crt-royale/src/crt-royale-scanlines-vertical-interlacing.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/dotmask.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/glow/blur_horiz.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/glow/blur_vert.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/glow/gauss_horiz.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/glow/gauss_vert.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/glow/lanczos_horiz.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/glow/linearize.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/glow/resolve.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/glow/threshold.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/gtu-v050/pass1-fallback.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/gtu-v050/pass1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/gtu-v050/pass2-fallback.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/gtu-v050/pass2.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/gtu-v050/pass3-fallback.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/gtu-v050/pass3.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/phosphor-trails.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/phosphor.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/phosphorlut-v3/gauss-horiz.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/phosphorlut-v3/gauss-vert.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/phosphorlut-v3/phosphorlut-pass0.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/phosphorlut-v3/phosphorlut-pass1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/snes-hires-blend.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/tv-highcontrast-hd-1152x672.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/tv-highcontrast-hd.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/tvout-tweaks.cg",
+      "status": "converted"
+    },
+    {
+      "path": "crt/shaders/zfast_crt.cg",
+      "status": "converted"
+    },
+    {
+      "path": "ddt/shaders/ddt-extended.cg",
+      "status": "converted"
+    },
+    {
+      "path": "ddt/shaders/ddt-sharp.cg",
+      "status": "converted"
+    },
+    {
+      "path": "ddt/shaders/ddt-waterpaint.cg",
+      "status": "converted"
+    },
+    {
+      "path": "ddt/shaders/ddt.cg",
+      "status": "converted"
+    },
+    {
+      "path": "denoisers/shaders/fast-bilateral-3d.cg",
+      "status": "converted"
+    },
+    {
+      "path": "denoisers/shaders/fast-bilateral.cg",
+      "status": "converted"
+    },
+    {
+      "path": "dithering/shaders/cbod-v1/cbod-v1-pass1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "dithering/shaders/cbod-v1/cbod-v1-pass2.cg",
+      "status": "converted"
+    },
+    {
+      "path": "dithering/shaders/gdapt/passes/gdapt-pass0.cg",
+      "status": "converted"
+    },
+    {
+      "path": "dithering/shaders/gdapt/passes/gdapt-pass1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "dithering/shaders/gendither.cg",
+      "status": "converted"
+    },
+    {
+      "path": "dithering/shaders/mdapt/passes/mdapt-pass0.cg",
+      "status": "converted"
+    },
+    {
+      "path": "dithering/shaders/mdapt/passes/mdapt-pass1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "dithering/shaders/mdapt/passes/mdapt-pass2.cg",
+      "status": "converted"
+    },
+    {
+      "path": "dithering/shaders/mdapt/passes/mdapt-pass3.cg",
+      "status": "converted"
+    },
+    {
+      "path": "dithering/shaders/mdapt/passes/mdapt-pass4.cg",
+      "status": "converted"
+    },
+    {
+      "path": "eagle/shaders/super-eagle.cg",
+      "status": "converted"
+    },
+    {
+      "path": "gpu/shaders/3dfx_pass_0.cg",
+      "status": "converted"
+    },
+    {
+      "path": "gpu/shaders/3dfx_pass_1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "gpu/shaders/3dfx_pass_2.cg",
+      "status": "converted"
+    },
+    {
+      "path": "gpu/shaders/old/3dfx_pass_0.cg",
+      "status": "converted"
+    },
+    {
+      "path": "gpu/shaders/old/3dfx_pass_1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "gpu/shaders/old/3dfx_pass_2.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/console-border/shader-files/gb-pass-0.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/console-border/shader-files/gb-pass-1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/console-border/shader-files/gb-pass-2.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/console-border/shader-files/gb-pass-3.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/console-border/shader-files/gb-pass-4.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/console-border/shader-files/gb-pass-5.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/shaders/bevel.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/shaders/color/gba-color.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/shaders/color/gbc-color.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/shaders/color/gbc-gambatte-color.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/shaders/color/nds-color.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/shaders/color/palm-color.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/shaders/color/psp-color.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/shaders/color/vba-color.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/shaders/dot.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/shaders/ds-hybrid-view.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/shaders/gameboy/shader-files/gb-pass-0.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/shaders/gameboy/shader-files/gb-pass-1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/shaders/gameboy/shader-files/gb-pass-2.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/shaders/gameboy/shader-files/gb-pass-3.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/shaders/gameboy/shader-files/gb-pass-4.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/shaders/gb-palette/gb-palette.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/shaders/lcd-shader/backup-2/lcd-pass-0.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/shaders/lcd-shader/backup-2/lcd-pass-1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/shaders/lcd-shader/backup-2/lcd-pass-2.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/shaders/lcd-shader/backup-2/lcd-pass-3.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/shaders/lcd-shader/backup-3/lcd-pass-0.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/shaders/lcd-shader/backup-3/lcd-pass-1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/shaders/lcd-shader/backup-3/lcd-pass-2.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/shaders/lcd-shader/backup-3/lcd-pass-3.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/shaders/lcd-shader/backup/lcd-pass-0.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/shaders/lcd-shader/backup/lcd-pass-1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/shaders/lcd-shader/backup/lcd-pass-2.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/shaders/lcd-shader/backup/lcd-pass-3.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/shaders/lcd-shader/lcd-pass-0.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/shaders/lcd-shader/lcd-pass-1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/shaders/lcd-shader/lcd-pass-2.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/shaders/lcd-shader/lcd-pass-3.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/shaders/lcd3x.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/shaders/lcd_cgwg/lcd-grid-v2-nvidia.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/shaders/lcd_cgwg/lcd-grid-v2.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/shaders/lcd_cgwg/lcd-grid.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/shaders/retro-v2.cg",
+      "status": "converted"
+    },
+    {
+      "path": "handheld/shaders/zfast_lcd.cg",
+      "status": "converted"
+    },
+    {
+      "path": "hqx/shader-files/hq2x.cg",
+      "status": "converted"
+    },
+    {
+      "path": "hqx/shader-files/hq3x.cg",
+      "status": "converted"
+    },
+    {
+      "path": "hqx/shader-files/hq4x.cg",
+      "status": "converted"
+    },
+    {
+      "path": "hqx/shader-files/pass1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "hqx/single-pass/shader-files/hq2x.cg",
+      "status": "converted"
+    },
+    {
+      "path": "hqx/single-pass/shader-files/hq3x.cg",
+      "status": "converted"
+    },
+    {
+      "path": "hqx/single-pass/shader-files/hq4x.cg",
+      "status": "converted"
+    },
+    {
+      "path": "interpolation/shaders/aann.cg",
+      "status": "converted"
+    },
+    {
+      "path": "interpolation/shaders/pixellate.cg",
+      "status": "converted"
+    },
+    {
+      "path": "interpolation/shaders/quilez.cg",
+      "status": "converted"
+    },
+    {
+      "path": "interpolation/shaders/sharp-bilinear.cg",
+      "status": "converted"
+    },
+    {
+      "path": "interpolation/shaders/smootheststep.cg",
+      "status": "converted"
+    },
+    {
+      "path": "interpolation/shaders/smoothstep.cg",
+      "status": "converted"
+    },
+    {
+      "path": "misc/bob-and-ghost-deinterlace.cg",
+      "status": "converted"
+    },
+    {
+      "path": "misc/cmyk-halftone-dot.cg",
+      "status": "converted"
+    },
+    {
+      "path": "misc/color-mangler.cg",
+      "status": "converted"
+    },
+    {
+      "path": "misc/colorimetry.cg",
+      "status": "converted"
+    },
+    {
+      "path": "misc/deposterize-pass0.cg",
+      "status": "converted"
+    },
+    {
+      "path": "misc/deposterize-pass1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "misc/image-adjustment.cg",
+      "status": "converted"
+    },
+    {
+      "path": "misc/interlacing.cg",
+      "status": "converted"
+    },
+    {
+      "path": "misc/natural-vision.cg",
+      "status": "converted"
+    },
+    {
+      "path": "misc/nes-color-decoder.cg",
+      "status": "converted"
+    },
+    {
+      "path": "motionblur/shaders/braid-rewind.cg",
+      "status": "converted"
+    },
+    {
+      "path": "motionblur/shaders/feedback.cg",
+      "status": "converted"
+    },
+    {
+      "path": "motionblur/shaders/motionblur-blue.cg",
+      "status": "converted"
+    },
+    {
+      "path": "motionblur/shaders/motionblur-color.cg",
+      "status": "converted"
+    },
+    {
+      "path": "motionblur/shaders/motionblur-simple.cg",
+      "status": "converted"
+    },
+    {
+      "path": "motionblur/shaders/response-time.cg",
+      "status": "converted"
+    },
+    {
+      "path": "mudlord/shaders/bloom.cg",
+      "status": "converted"
+    },
+    {
+      "path": "mudlord/shaders/blur.cg",
+      "status": "converted"
+    },
+    {
+      "path": "mudlord/shaders/emboss.cg",
+      "status": "converted"
+    },
+    {
+      "path": "mudlord/shaders/mud-mudlord.cg",
+      "status": "converted"
+    },
+    {
+      "path": "mudlord/shaders/noise-mudlord.cg",
+      "status": "converted"
+    },
+    {
+      "path": "mudlord/shaders/oldtv.cg",
+      "status": "converted"
+    },
+    {
+      "path": "mudlord/shaders/sharpen.cg",
+      "status": "converted"
+    },
+    {
+      "path": "mudlord/shaders/toon.cg",
+      "status": "converted"
+    },
+    {
+      "path": "mudlord/shaders/waterpaint-mudlord.cg",
+      "status": "converted"
+    },
+    {
+      "path": "nedi/shaders/nedi-jinc.cg",
+      "status": "converted"
+    },
+    {
+      "path": "nedi/shaders/nedi-pass0.cg",
+      "status": "converted"
+    },
+    {
+      "path": "nedi/shaders/nedi-pass1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "nedi/shaders/nedi-pass2.cg",
+      "status": "converted"
+    },
+    {
+      "path": "neon/shaders/neon-variation-1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "ntsc/shaders/artifact-colors/artifact-colors0.cg",
+      "status": "converted"
+    },
+    {
+      "path": "ntsc/shaders/artifact-colors/artifact-colors1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "ntsc/shaders/artifact-colors/artifact-colors2.cg",
+      "status": "converted"
+    },
+    {
+      "path": "ntsc/shaders/ntsc-gauss-pass.cg",
+      "status": "converted"
+    },
+    {
+      "path": "ntsc/shaders/ntsc-pass1-composite-2phase.cg",
+      "status": "converted"
+    },
+    {
+      "path": "ntsc/shaders/ntsc-pass1-composite-3phase.cg",
+      "status": "converted"
+    },
+    {
+      "path": "ntsc/shaders/ntsc-pass1-svideo-2phase.cg",
+      "status": "converted"
+    },
+    {
+      "path": "ntsc/shaders/ntsc-pass1-svideo-3phase.cg",
+      "status": "converted"
+    },
+    {
+      "path": "ntsc/shaders/ntsc-pass2-2phase-gamma.cg",
+      "status": "converted"
+    },
+    {
+      "path": "ntsc/shaders/ntsc-pass2-2phase.cg",
+      "status": "converted"
+    },
+    {
+      "path": "ntsc/shaders/ntsc-pass2-3phase-gamma.cg",
+      "status": "converted"
+    },
+    {
+      "path": "ntsc/shaders/ntsc-pass2-3phase-linear.cg",
+      "status": "converted"
+    },
+    {
+      "path": "ntsc/shaders/ntsc-pass2-3phase.cg",
+      "status": "converted"
+    },
+    {
+      "path": "ntsc/shaders/ntsc-stock.cg",
+      "status": "converted"
+    },
+    {
+      "path": "ntsc/shaders/ntsc-vcr/loose-connection.cg",
+      "status": "converted"
+    },
+    {
+      "path": "pal/shaders/pal-r57shell-NES-svideo.cg",
+      "status": "converted"
+    },
+    {
+      "path": "pal/shaders/pal-r57shell-moire-only.cg",
+      "status": "converted"
+    },
+    {
+      "path": "pal/shaders/pal-r57shell.cg",
+      "status": "converted"
+    },
+    {
+      "path": "pal/shaders/pal-singlepass.cg",
+      "status": "converted"
+    },
+    {
+      "path": "python/color.cg",
+      "status": "converted"
+    },
+    {
+      "path": "quad/shaders/biquad.cg",
+      "status": "converted"
+    },
+    {
+      "path": "quad/shaders/quad_interp.cg",
+      "status": "converted"
+    },
+    {
+      "path": "reshade/shaders/LUT/LUT.cg",
+      "status": "converted"
+    },
+    {
+      "path": "reshade/shaders/LUT/multiLUT.cg",
+      "status": "converted"
+    },
+    {
+      "path": "sabr/shaders/sabr-v1.1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "sabr/shaders/sabr-v3.0.cg",
+      "status": "converted"
+    },
+    {
+      "path": "scalefx/shaders/old/scalefx-hybrid-pass0.cg",
+      "status": "converted"
+    },
+    {
+      "path": "scalefx/shaders/old/scalefx-hybrid-pass2.cg",
+      "status": "converted"
+    },
+    {
+      "path": "scalefx/shaders/old/scalefx-hybrid-pass3.cg",
+      "status": "converted"
+    },
+    {
+      "path": "scalefx/shaders/old/scalefx-pass0.cg",
+      "status": "converted"
+    },
+    {
+      "path": "scalefx/shaders/old/scalefx-pass1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "scalefx/shaders/old/scalefx-pass2.cg",
+      "status": "converted"
+    },
+    {
+      "path": "scalefx/shaders/old/scalefx-pass3.cg",
+      "status": "converted"
+    },
+    {
+      "path": "scalefx/shaders/scalefx-pass0.cg",
+      "status": "converted"
+    },
+    {
+      "path": "scalefx/shaders/scalefx-pass1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "scalefx/shaders/scalefx-pass2.cg",
+      "status": "converted"
+    },
+    {
+      "path": "scalefx/shaders/scalefx-pass3.cg",
+      "status": "converted"
+    },
+    {
+      "path": "scalefx/shaders/scalefx-pass4-hybrid.cg",
+      "status": "converted"
+    },
+    {
+      "path": "scalefx/shaders/scalefx-pass4.cg",
+      "status": "converted"
+    },
+    {
+      "path": "scalehq/shaders/2xScaleHQ.cg",
+      "status": "converted"
+    },
+    {
+      "path": "scalehq/shaders/4xScaleHQ.cg",
+      "status": "converted"
+    },
+    {
+      "path": "scalenx/shaders/scale2x.cg",
+      "status": "converted"
+    },
+    {
+      "path": "scalenx/shaders/scale2xSFX.cg",
+      "status": "converted"
+    },
+    {
+      "path": "scalenx/shaders/scale2xplus.cg",
+      "status": "converted"
+    },
+    {
+      "path": "scalenx/shaders/scale3x.cg",
+      "status": "converted"
+    },
+    {
+      "path": "scalenx/shaders/scale3xSFX.cg",
+      "status": "converted"
+    },
+    {
+      "path": "sharpen/shaders/adaptive-sharpen-pass1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "sharpen/shaders/adaptive-sharpen-pass2.cg",
+      "status": "converted"
+    },
+    {
+      "path": "sharpen/shaders/adaptive-sharpen.cg",
+      "status": "converted"
+    },
+    {
+      "path": "sharpen/shaders/diff.cg",
+      "status": "converted"
+    },
+    {
+      "path": "sharpen/shaders/super-res-ex.cg",
+      "status": "converted"
+    },
+    {
+      "path": "srgb-helpers/first-pass-linearize.cg",
+      "status": "converted"
+    },
+    {
+      "path": "srgb-helpers/last-pass-gamma-correct.cg",
+      "status": "converted"
+    },
+    {
+      "path": "stock.cg",
+      "status": "converted"
+    },
+    {
+      "path": "warp/shaders/dilation-horizontal-fast.cg",
+      "status": "converted"
+    },
+    {
+      "path": "warp/shaders/dilation.cg",
+      "status": "converted"
+    },
+    {
+      "path": "waterpaint/shaders/water.cg",
+      "status": "converted"
+    },
+    {
+      "path": "waterpaint/shaders/waterpaint-hc.cg",
+      "status": "converted"
+    },
+    {
+      "path": "waterpaint/shaders/waterpaint.cg",
+      "status": "converted"
+    },
+    {
+      "path": "windowed/shaders/jinc2-sharp.cg",
+      "status": "converted"
+    },
+    {
+      "path": "windowed/shaders/jinc2-sharper-3d.cg",
+      "status": "converted"
+    },
+    {
+      "path": "windowed/shaders/jinc2-sharper.cg",
+      "status": "converted"
+    },
+    {
+      "path": "windowed/shaders/jinc2.cg",
+      "status": "converted"
+    },
+    {
+      "path": "windowed/shaders/lanczos12.cg",
+      "status": "converted"
+    },
+    {
+      "path": "windowed/shaders/lanczos16.cg",
+      "status": "converted"
+    },
+    {
+      "path": "windowed/shaders/lanczos2-sharp-3d.cg",
+      "status": "converted"
+    },
+    {
+      "path": "windowed/shaders/lanczos2-sharp.cg",
+      "status": "converted"
+    },
+    {
+      "path": "windowed/shaders/lanczos4.cg",
+      "status": "converted"
+    },
+    {
+      "path": "windowed/shaders/lanczos6.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/5xbr-retro.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/legacy/2xbr-v3.7c.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/legacy/2xbr-v3.8c.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/legacy/4xbr-v3.8c.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/legacy/4xbr-v4.0.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/legacy/5xbr-v4.0-noblend.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/super-xbr/custom-jinc2-sharper.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/super-xbr/super-2xbr-3d-pass0.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/super-xbr/super-2xbr-3d-pass1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/super-xbr/super-2xbr-3d-pass2.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/super-xbr/super-4xbr-3d-pass0.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/super-xbr/super-4xbr-3d-pass1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/super-xbr/super-4xbr-3d-pass1f.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/super-xbr/super-4xbr-3d-pass2.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/super-xbr/super-4xbr-3d-pass3.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/super-xbr/super-4xbr-3d-pass3f.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/super-xbr/super-8xbr-3d-pass0.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/super-xbr/super-8xbr-3d-pass1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/super-xbr/super-8xbr-3d-pass2.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/super-xbr/super-8xbr-3d-pass3.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/super-xbr/super-8xbr-3d-pass4.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/super-xbr/super-8xbr-3d-pass5.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/super-xbr/super-xbr-adaptive-pass0.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/super-xbr/super-xbr-adaptive-pass1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/super-xbr/super-xbr-adaptive-pass2.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/super-xbr/super-xbr-fast-pass0.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/super-xbr/super-xbr-fast-pass1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/super-xbr/super-xbr-fast-pass2.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/super-xbr/super-xbr-pass0.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/super-xbr/super-xbr-pass1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/super-xbr/super-xbr-pass2.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/super-xbr/super-xbr-small-details-pass0.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/super-xbr/super-xbr-small-details-pass1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/super-xbr/super-xbr-small-details-pass2.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/xbr-hybrid/2xbr-hybrid-sharp.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/xbr-hybrid/2xbr-hybrid-v4.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/xbr-hybrid/2xbr-hybrid-v4b.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/xbr-hybrid/2xbr-hybrid-v5-gamma.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/xbr-hybrid/2xbr-hybrid.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/xbr-lv1-noblend.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/xbr-lv2-3d.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/xbr-lv2-fast.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/xbr-lv2-multipass/xbr-lv2-a-pass0.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/xbr-lv2-multipass/xbr-lv2-accuracy-pass0.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/xbr-lv2-multipass/xbr-lv2-accuracy-pass1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/xbr-lv2-multipass/xbr-lv2-b-pass0.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/xbr-lv2-multipass/xbr-lv2-c-pass0.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/xbr-lv2-multipass/xbr-lv2-d-pass0.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/xbr-lv2-multipass/xbr-lv2-noblend-pass1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/xbr-lv2-multipass/xbr-lv2-pass1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/xbr-lv2-noblend.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/xbr-lv2-small-details.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/xbr-lv2.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/xbr-lv3-multipass/xbr-lv3-pass0.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/xbr-lv3-multipass/xbr-lv3-pass1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/xbr-lv3-noblend.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/xbr-lv3.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/xbr-mlv4-multipass/xbr-mlv4-pass1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/xbr-mlv4-multipass/xbr-mlv4-pass2.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/xbr-mlv4-multipass/xbr-mlv4-pass3.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbr/shaders/xbr-mlv4-multipass/xbr-mlv4-pass4.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbrz/shaders/2xbrz.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbrz/shaders/3xbrz.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbrz/shaders/4xbrz.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbrz/shaders/5xbrz.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbrz/shaders/6xbrz.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbrz/shaders/xbrz-freescale-multipass/xbrz-freescale-pass0.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbrz/shaders/xbrz-freescale-multipass/xbrz-freescale-pass1.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xbrz/shaders/xbrz-freescale.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xsai/shaders/super-2xsai.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xsal/shaders/2xsal-level2-hq.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xsal/shaders/2xsal-level2-pass2.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xsal/shaders/2xsal-level2-xbr.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xsal/shaders/2xsal-level2.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xsal/shaders/2xsal.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xsoft/shaders/4xsoft.cg",
+      "status": "converted"
+    },
+    {
+      "path": "xsoft/shaders/4xsoftSdB.cg",
+      "status": "converted"
+    }
+  ]
+}
