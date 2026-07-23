@@ -8,7 +8,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const projectRoot = path.resolve(fileURLToPath(new URL("../", import.meta.url)));
-const chromeBinary = process.env.CHROME || "google-chrome";
+const chromeBinary = process.env.CHROME || "brave";
 const readJson = async (relativePath) => JSON.parse(await readFile(path.join(projectRoot, relativePath), "utf8"));
 const [manifest, glslInventory, slangInventory, cgInventory] = await Promise.all([
   readJson("manifest.json"),
@@ -191,9 +191,31 @@ try {
       })()`,
       returnByValue: true,
     });
+    if (evaluation.exceptionDetails) {
+      throw new Error(
+        `Popup browser evaluation failed: ${evaluation.exceptionDetails.exception?.description
+          || evaluation.exceptionDetails.text}`,
+      );
+    }
     report = evaluation.result.value;
     if (report) break;
     await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+
+  if (!report) {
+    const diagnostic = await call("Runtime.evaluate", {
+      expression: `({
+        readyState: document.readyState,
+        optionCount: document.querySelector("#preset")?.options.length,
+        catalogCount: globalThis.RetroTubePresetCatalog?.RETROARCH_PRESETS.length,
+        popupScriptLoaded: typeof updateToolbarState === "function",
+        page: location.href,
+      })`,
+      returnByValue: true,
+    });
+    throw new Error(
+      `Popup did not finish loading: ${JSON.stringify(diagnostic.result.value)}\n${browserLog}`,
+    );
   }
 
   const expected = {
@@ -235,7 +257,56 @@ try {
   if (JSON.stringify(coreReport) !== JSON.stringify(expected)) {
     throw new Error(`Popup audit mismatch: ${JSON.stringify({ expected, actual: report }, null, 2)}`);
   }
-  process.stdout.write(`${JSON.stringify({ extensionId, ...report }, null, 2)}\n`);
+
+  const actionEvaluation = await call("Runtime.evaluate", {
+    expression: `(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 250));
+      clearTimeout(saveTimer);
+      await updateToolbarState(false);
+      const popupInactiveTitle = await chrome.action.getTitle({});
+      await updateToolbarState(true);
+      const popupActiveTitle = await chrome.action.getTitle({});
+      const workerInactive = await chrome.runtime.sendMessage({
+        type: "RETROTUBE_SET_ACTION_STATE",
+        enabled: false,
+      });
+      const workerInactiveTitle = await chrome.action.getTitle({});
+      const workerActive = await chrome.runtime.sendMessage({
+        type: "RETROTUBE_SET_ACTION_STATE",
+        enabled: true,
+      });
+      const workerActiveTitle = await chrome.action.getTitle({});
+      return {
+        popupInactiveTitle,
+        popupActiveTitle,
+        workerInactive,
+        workerInactiveTitle,
+        workerActive,
+        workerActiveTitle,
+      };
+    })()`,
+    awaitPromise: true,
+    returnByValue: true,
+  });
+  if (actionEvaluation.exceptionDetails) {
+    throw new Error(
+      `Toolbar action audit failed: ${actionEvaluation.exceptionDetails.exception?.description
+        || actionEvaluation.exceptionDetails.text}`,
+    );
+  }
+  const action = actionEvaluation.result.value;
+  if (
+    action?.popupInactiveTitle !== "RetroTube Shaders — inactive"
+    || action.popupActiveTitle !== "RetroTube Shaders"
+    || action?.workerInactive?.ok !== true
+    || action.workerInactiveTitle !== "RetroTube Shaders — inactive"
+    || action?.workerActive?.ok !== true
+    || action.workerActiveTitle !== "RetroTube Shaders"
+  ) {
+    throw new Error(`Toolbar action audit mismatch: ${JSON.stringify(action, null, 2)}`);
+  }
+
+  process.stdout.write(`${JSON.stringify({ extensionId, ...report, action }, null, 2)}\n`);
   await Promise.race([
     call("Browser.close").catch(() => undefined),
     new Promise((resolve) => setTimeout(resolve, 3000)),

@@ -1,6 +1,6 @@
 {
   "name": "retrotube-shaders",
-  "version": "0.3.7",
+  "version": "0.3.8",
   "private": true,
   "license": "GPL-3.0-or-later",
   "description": "A Chrome extension that applies real RetroArch GLSL, Slang, and Cg shaders to YouTube videos.",

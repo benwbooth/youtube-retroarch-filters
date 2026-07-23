@@ -29,6 +29,9 @@ test("manifest is a narrowly scoped Manifest V3 extension", () => {
 test("every file referenced by the manifest exists", async () => {
   const referencedFiles = [
     manifest.action.default_popup,
+    manifest.background.service_worker,
+    ...Object.values(manifest.icons),
+    ...Object.values(manifest.action.default_icon),
     ...manifest.content_scripts.flatMap((entry) => [...entry.css, ...entry.js]),
   ];
 
@@ -37,8 +40,60 @@ test("every file referenced by the manifest exists", async () => {
   }
 });
 
+test("toolbar icon becomes gray when RetroTube is inactive", async () => {
+  const script = await text(manifest.background.service_worker);
+  const iconCalls = [];
+  const titleCalls = [];
+  const changedListeners = [];
+  const messageListeners = [];
+  const runtimeListeners = [];
+  const context = vm.createContext({
+    chrome: {
+      action: {
+        setIcon: async ({ path }) => iconCalls.push(JSON.parse(JSON.stringify(path))),
+        setTitle: async ({ title }) => titleCalls.push(title),
+      },
+      runtime: {
+        onInstalled: { addListener: (listener) => runtimeListeners.push(listener) },
+        onStartup: { addListener: (listener) => runtimeListeners.push(listener) },
+        onMessage: { addListener: (listener) => messageListeners.push(listener) },
+      },
+      storage: {
+        onChanged: { addListener: (listener) => changedListeners.push(listener) },
+        sync: { get: async () => ({ settings: { enabled: true } }) },
+      },
+    },
+  });
+
+  vm.runInContext(script, context);
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(runtimeListeners.length, 2);
+  assert.equal(changedListeners.length, 1);
+  assert.equal(messageListeners.length, 1);
+  assert.equal(iconCalls.at(-1)["16"], "../assets/icons/icon-16.png");
+  assert.equal(titleCalls.at(-1), "RetroTube Shaders");
+
+  const response = await new Promise((resolve) => {
+    assert.equal(messageListeners[0]({
+      type: "RETROTUBE_SET_ACTION_STATE",
+      enabled: false,
+    }, {}, resolve), true);
+  });
+  assert.equal(response.ok, true);
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(iconCalls.at(-1)["16"], "../assets/icons/icon-disabled-16.png");
+  assert.equal(iconCalls.at(-1)["128"], "../assets/icons/icon-disabled-128.png");
+  assert.equal(titleCalls.at(-1), "RetroTube Shaders — inactive");
+
+  changedListeners[0]({ settings: { newValue: { enabled: true } } }, "sync");
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(iconCalls.at(-1)["16"], "../assets/icons/icon-16.png");
+  assert.equal(titleCalls.at(-1), "RetroTube Shaders");
+});
+
 test("extension JavaScript parses", () => {
   for (const file of [
+    "background/background.js",
     "content/shaders.js",
     "content/retroarch.js",
     "content/content.js",
@@ -114,6 +169,8 @@ test("popup uses one searchable preset combobox and recovers stale YouTube tabs"
   assert.match(styles, /\.preset-group\s*\{/);
   assert.match(script, /chrome\.tabs\.reload\(tab\.id\)/);
   assert.match(script, /Refreshing the YouTube shader runtime/);
+  assert.match(script, /chrome\.action\.setIcon/);
+  assert.match(script, /updateToolbarState\(controls\.enabled\.checked\)/);
 });
 
 test("RetroArch performance, timing, aspect-ratio, and player-stat controls are wired end to end", async () => {

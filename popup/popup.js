@@ -13,6 +13,18 @@ const DEFAULT_SETTINGS = Object.freeze({
   apertureWarp: 0,
   shaderParameters: {},
 });
+const ACTIVE_TOOLBAR_ICONS = Object.freeze({
+  16: "../assets/icons/icon-16.png",
+  32: "../assets/icons/icon-32.png",
+  48: "../assets/icons/icon-48.png",
+  128: "../assets/icons/icon-128.png",
+});
+const INACTIVE_TOOLBAR_ICONS = Object.freeze({
+  16: "../assets/icons/icon-disabled-16.png",
+  32: "../assets/icons/icon-disabled-32.png",
+  48: "../assets/icons/icon-disabled-48.png",
+  128: "../assets/icons/icon-disabled-128.png",
+});
 
 const controls = {
   enabled: document.querySelector("#enabled"),
@@ -528,6 +540,17 @@ function scheduleSave() {
   saveTimer = setTimeout(() => applySettings(readControls()), 60);
 }
 
+async function updateToolbarState(enabled) {
+  await Promise.all([
+    chrome.action.setIcon({
+      path: enabled ? ACTIVE_TOOLBAR_ICONS : INACTIVE_TOOLBAR_ICONS,
+    }),
+    chrome.action.setTitle({
+      title: enabled ? "RetroTube Shaders" : "RetroTube Shaders — inactive",
+    }),
+  ]);
+}
+
 async function load() {
   populatePresetState();
   renderPresetOptions();
@@ -567,7 +590,12 @@ async function load() {
   }
 }
 
-controls.enabled.addEventListener("change", scheduleSave);
+controls.enabled.addEventListener("change", () => {
+  void updateToolbarState(controls.enabled.checked).catch((error) => {
+    console.error("RetroTube could not update its toolbar icon", error);
+  });
+  scheduleSave();
+});
 controls.presetSearch.addEventListener("focus", () => {
   controls.presetSearch.select();
   renderPresetOptions("", controls.preset.value);
