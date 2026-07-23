@@ -332,6 +332,43 @@ test("GLSLP parser handles pass settings, quoted values, and parameters", async 
   assert.equal(parameters[2].label, "Algorithm 1.2.3");
 });
 
+test("Slang presets preserve legacy floating-point framebuffer requests", async () => {
+  const context = vm.createContext({});
+  vm.runInContext(await text("content/retroarch.js"), context);
+  const runtime = context.RetroTubeRetroArch;
+  const preset = runtime.parsePreset(
+    await text("presets/slang/presets/crt-royale-fast/crt-royale-fast-ntsc-rf-slotmask-nes.slangp"),
+  );
+  const ntscPass = await text("presets/slang/crt/shaders/guest/advanced/ntsc/ntsc-pass1.slang");
+
+  assert.equal(preset.values.float_framebuffer1, "true");
+  assert.equal(runtime.parseSlangFormat(ntscPass), null);
+  assert.equal(
+    runtime.resolveTargetFormat({
+      targetFormat: runtime.parseSlangFormat(ntscPass),
+      floatFramebuffer: preset.values.float_framebuffer1 === "true",
+      srgbFramebuffer: false,
+    }),
+    "rgba16f",
+  );
+  assert.equal(
+    runtime.resolveTargetFormat({
+      targetFormat: "rgba8",
+      floatFramebuffer: true,
+      srgbFramebuffer: false,
+    }),
+    "rgba8",
+  );
+  assert.equal(
+    runtime.parseSlangFormat("#pragma format R8G8B8A8_UNORM"),
+    "rgba8",
+  );
+  assert.equal(
+    runtime.parseSlangFormat("#pragma format R16G16B16A16_SFLOAT"),
+    "rgba16f",
+  );
+});
+
 test("RetroArch preprocessor produces separate WebGL shader stages", async () => {
   const context = vm.createContext({});
   vm.runInContext(await text("content/retroarch.js"), context);

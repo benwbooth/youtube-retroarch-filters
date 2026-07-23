@@ -320,8 +320,7 @@
     }
 
     ensureTarget(index, width, height, pass) {
-      const format = pass.targetFormat
-        || (pass.floatFramebuffer ? "rgba32f" : (pass.srgbFramebuffer ? "srgb" : "rgba8"));
+      const format = RETROARCH.resolveTargetFormat(pass);
       const current = this.targets[index];
       if (current?.width === width && current?.height === height && current?.format === format) {
         return current;

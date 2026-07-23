@@ -828,8 +828,14 @@
   }
 
   function parseSlangFormat(source) {
-    const format = source.match(/^\s*#pragma\s+format\s+([A-Za-z0-9_]+)/m)?.[1]
-      || "R8G8B8A8_UNORM";
+    const format = source.match(/^\s*#pragma\s+format\s+([A-Za-z0-9_]+)/m)?.[1];
+    if (!format) {
+      // A preset's legacy float_framebufferN/srgb_framebufferN setting still
+      // controls Slang passes that do not declare their own target format.
+      // Returning rgba8 here would hide that setting and clamp signed
+      // intermediate values such as the I/Q channels in NTSC shaders.
+      return null;
+    }
     const formats = {
       R8G8B8A8_UNORM: "rgba8",
       R8G8B8A8_SRGB: "srgb",
@@ -844,6 +850,19 @@
       throw new Error(`Unsupported Slang framebuffer format: ${format}`);
     }
     return formats[format];
+  }
+
+  function resolveTargetFormat(pass) {
+    if (pass.targetFormat) {
+      return pass.targetFormat;
+    }
+    // RGBA16F preserves signed/high-range intermediates while remaining
+    // filterable across Chromium's WebGL2/ANGLE backends. RGBA32F can report
+    // framebuffer completeness yet sample as black on affected drivers.
+    if (pass.floatFramebuffer) {
+      return "rgba16f";
+    }
+    return pass.srgbFramebuffer ? "srgb" : "rgba8";
   }
 
   function convertedSlangStageUrls(shaderUrl) {
@@ -1028,6 +1047,8 @@
     loadPreset,
     parseParameters,
     parsePreset,
+    parseSlangFormat,
     preprocessShader,
+    resolveTargetFormat,
   });
 })();
