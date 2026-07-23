@@ -1,6 +1,6 @@
 # RetroArch shader compatibility
 
-RetroTube 0.3.6 runs official RetroArch `.glslp`, `.slangp`, and `.cgp` presets through WebGL. Original preset and shader files remain in the bundled source snapshots; compatibility transformations happen in the loader or the reproducible offline conversion tools.
+RetroTube 0.3.7 runs official RetroArch `.glslp`, `.slangp`, and `.cgp` presets through WebGL. Original preset and shader files remain in the bundled source snapshots; compatibility transformations happen in the loader or the reproducible offline conversion tools.
 
 ## Supported runtime features
 

@@ -8,6 +8,7 @@ const DEFAULT_SETTINGS = Object.freeze({
   outputHeight: 720,
   showFps: false,
   showPerformance: false,
+  audioTimingMs: 0,
   aspectRatio: "source",
   apertureWarp: 0,
   shaderParameters: {},
@@ -30,6 +31,8 @@ const controls = {
   outputHeight: document.querySelector("#output-height"),
   showFps: document.querySelector("#show-fps"),
   showPerformance: document.querySelector("#show-performance"),
+  audioTiming: document.querySelector("#audio-timing"),
+  audioTimingValue: document.querySelector("#audio-timing-value"),
   aspectRatio: document.querySelector("#aspect-ratio"),
   apertureWarp: document.querySelector("#aperture-warp"),
   apertureWarpValue: document.querySelector("#aperture-warp-value"),
@@ -46,6 +49,9 @@ let saveTimer;
 let applyRevision = 0;
 let visiblePresetChoices = [];
 let activePresetIndex = -1;
+let recentPresetIds = [];
+let favoritePresetIds = [];
+let currentPresetQuery = "";
 
 controls.version.textContent = `v${chrome.runtime.getManifest().version}`;
 
@@ -78,6 +84,7 @@ const PRESET_CHOICES = [
   ...retroArchChoices,
 ];
 const MAX_COMBO_RESULTS = 100;
+const MAX_FAVORITE_PRESETS = 64;
 
 function normalizeSearch(value) {
   return value
@@ -90,14 +97,36 @@ function normalizeSearch(value) {
 function matchingPresets(query) {
   const normalizedQuery = normalizeSearch(query);
   const tokens = normalizedQuery.split(/\s+/).filter(Boolean);
-  if (!tokens.length) return PRESET_CHOICES;
+  const favoriteChoices = favoritePresetIds
+    .map((id) => PRESET_CHOICES.find((preset) => preset.id === id))
+    .filter(Boolean);
+  const recentChoices = recentPresetIds
+    .map((id) => PRESET_CHOICES.find((preset) => preset.id === id))
+    .filter(Boolean);
+  if (!tokens.length) {
+    const favoriteIds = new Set(favoriteChoices.map((preset) => preset.id));
+    const recentIds = new Set(recentChoices.map((preset) => preset.id));
+    return [
+      ...favoriteChoices.map((preset) => ({ ...preset, favorite: true })),
+      ...recentChoices
+        .filter((preset) => !favoriteIds.has(preset.id))
+        .map((preset) => ({ ...preset, recentlyUsed: true })),
+      ...PRESET_CHOICES.filter(
+        (preset) => !favoriteIds.has(preset.id) && !recentIds.has(preset.id),
+      ),
+    ];
+  }
   const labelQuery = tokens
     .filter((token) => !["slang", "slangp", "glsl", "glslp", "cg", "cgp"].includes(token))
     .join(" ");
   return PRESET_CHOICES.filter((preset) => {
     const haystack = normalizeSearch(preset.searchText);
     return tokens.every((token) => haystack.includes(token));
-  }).sort((left, right) => {
+  }).map((preset) => ({
+    ...preset,
+    favorite: favoritePresetIds.includes(preset.id),
+    recentlyUsed: recentPresetIds.includes(preset.id),
+  })).sort((left, right) => {
     const score = (preset) => {
       const label = normalizeSearch(preset.label);
       const format = normalizeSearch(preset.formatLabel || "");
@@ -106,7 +135,13 @@ function matchingPresets(query) {
       if (label.startsWith(labelQuery)) return 2;
       return 3;
     };
-    return score(left) - score(right)
+    return (favoritePresetIds.includes(right.id) ? 1 : 0)
+        - (favoritePresetIds.includes(left.id) ? 1 : 0)
+      || (
+        (recentPresetIds.indexOf(left.id) < 0 ? Number.MAX_SAFE_INTEGER : recentPresetIds.indexOf(left.id))
+        - (recentPresetIds.indexOf(right.id) < 0 ? Number.MAX_SAFE_INTEGER : recentPresetIds.indexOf(right.id))
+      )
+      || score(left) - score(right)
       || (FORMAT_PRIORITY[left.format] ?? 99) - (FORMAT_PRIORITY[right.format] ?? 99)
       || left.label.localeCompare(right.label);
   });
@@ -145,6 +180,7 @@ function setActivePreset(index) {
 }
 
 function renderPresetOptions(query = "", selectedId = controls.preset.value || DEFAULT_SETTINGS.preset) {
+  currentPresetQuery = query;
   const matches = matchingPresets(query);
   const selected = PRESET_CHOICES.find((preset) => preset.id === selectedId);
   visiblePresetChoices = matches.slice(0, MAX_COMBO_RESULTS);
@@ -158,21 +194,45 @@ function renderPresetOptions(query = "", selectedId = controls.preset.value || D
 
   controls.presetOptions.replaceChildren();
   for (const [index, preset] of visiblePresetChoices.entries()) {
-    const option = document.createElement("button");
-    option.type = "button";
+    const option = document.createElement("div");
     option.id = `preset-option-${index}`;
     option.className = "preset-option";
     option.setAttribute("role", "option");
     option.setAttribute("aria-selected", String(preset.id === selectedId));
     option.dataset.preset = preset.id;
 
+    const choice = document.createElement("button");
+    choice.type = "button";
+    choice.className = "preset-option-main";
+    choice.title = preset.optionLabel;
+    choice.setAttribute("aria-label", preset.optionLabel);
     const label = document.createElement("span");
     label.textContent = preset.optionLabel;
+    label.title = preset.optionLabel;
     const detail = document.createElement("small");
-    detail.textContent = preset.group;
-    option.append(label, detail);
-    option.addEventListener("mousedown", (event) => event.preventDefault());
-    option.addEventListener("click", () => selectPreset(preset.id));
+    detail.textContent = preset.favorite
+      ? `Favorite · ${preset.group}`
+      : (preset.recentlyUsed ? `Recently used · ${preset.group}` : preset.group);
+    detail.title = `${preset.group} · ${preset.path || preset.id}`;
+    choice.append(label, detail);
+    choice.addEventListener("mousedown", (event) => event.preventDefault());
+    choice.addEventListener("click", () => selectPreset(preset.id));
+
+    const star = document.createElement("button");
+    star.type = "button";
+    star.className = "preset-star";
+    star.textContent = favoritePresetIds.includes(preset.id) ? "★" : "☆";
+    star.setAttribute("aria-pressed", String(favoritePresetIds.includes(preset.id)));
+    star.setAttribute(
+      "aria-label",
+      `${favoritePresetIds.includes(preset.id) ? "Remove" : "Add"} ${preset.optionLabel} ${favoritePresetIds.includes(preset.id) ? "from" : "to"} favorites`,
+    );
+    star.title = favoritePresetIds.includes(preset.id)
+      ? "Remove from favorites"
+      : "Add to favorites";
+    star.addEventListener("mousedown", (event) => event.preventDefault());
+    star.addEventListener("click", () => toggleFavorite(preset.id));
+    option.append(choice, star);
     controls.presetOptions.append(option);
   }
   if (!matches.length) {
@@ -208,11 +268,31 @@ function closePresetCombo(restoreSelection = false) {
 function selectPreset(presetId) {
   const selected = PRESET_CHOICES.find((preset) => preset.id === presetId);
   if (!selected) return;
+  recentPresetIds = [
+    selected.id,
+    ...recentPresetIds.filter((id) => id !== selected.id),
+  ];
+  chrome.storage.local.set({ recentPresets: recentPresetIds });
   controls.preset.value = selected.id;
   controls.presetSearch.value = selected.optionLabel;
   renderPresetOptions("", selected.id);
   closePresetCombo();
   controls.preset.dispatchEvent(new Event("change"));
+}
+
+function toggleFavorite(presetId) {
+  const wasOpen = !controls.presetOptions.hidden;
+  if (favoritePresetIds.includes(presetId)) {
+    favoritePresetIds = favoritePresetIds.filter((id) => id !== presetId);
+  } else {
+    favoritePresetIds = [
+      presetId,
+      ...favoritePresetIds.filter((id) => id !== presetId),
+    ].slice(0, MAX_FAVORITE_PRESETS);
+  }
+  chrome.storage.sync.set({ favoritePresets: favoritePresetIds });
+  renderPresetOptions(currentPresetQuery, controls.preset.value);
+  if (wasOpen) openPresetCombo();
 }
 
 function readControls() {
@@ -225,6 +305,7 @@ function readControls() {
     outputHeight: Number(controls.outputHeight.value),
     showFps: controls.showFps.checked,
     showPerformance: controls.showPerformance.checked,
+    audioTimingMs: Number(controls.audioTiming.value),
     aspectRatio: controls.aspectRatio.value,
     apertureWarp: Number(controls.apertureWarp.value),
     shaderParameters: { ...shaderParameterValues },
@@ -244,6 +325,7 @@ function writeControls(settings) {
   controls.outputHeight.value = String(settings.outputHeight);
   controls.showFps.checked = settings.showFps;
   controls.showPerformance.checked = settings.showPerformance;
+  controls.audioTiming.value = String(settings.audioTimingMs);
   controls.aspectRatio.value = settings.aspectRatio;
   controls.apertureWarp.value = String(settings.apertureWarp);
   shaderParameterValues = { ...(settings.shaderParameters || {}) };
@@ -257,6 +339,10 @@ function updateOutputs() {
   controls.apertureWarpValue.value = Number(controls.apertureWarp.value) === 0
     ? "Off"
     : `${controls.apertureWarp.value}%`;
+  const audioTimingMs = Number(controls.audioTiming.value);
+  controls.audioTimingValue.value = audioTimingMs === 0
+    ? "In sync"
+    : `Audio ${Math.abs(audioTimingMs)} ms ${audioTimingMs < 0 ? "earlier" : "later"}`;
 }
 
 function updateMode() {
@@ -389,7 +475,9 @@ function showRendererStatus(response) {
     return;
   }
 
-  if (response.status === "active") {
+  if (response.timing?.error) {
+    setStatus(response.timing.error, "error");
+  } else if (response.status === "active") {
     setStatus(response.engine?.startsWith("retroarch-") ? "RetroArch shader active" : "Shader active", "active");
   } else if (response.status === "disabled") {
     setStatus("Shader bypassed", "idle");
@@ -410,7 +498,22 @@ function scheduleSave() {
 async function load() {
   populatePresetState();
   renderPresetOptions();
-  const stored = await chrome.storage.sync.get({ settings: DEFAULT_SETTINGS });
+  const [stored, storedLocal] = await Promise.all([
+    chrome.storage.sync.get({
+      settings: DEFAULT_SETTINGS,
+      favoritePresets: [],
+    }),
+    chrome.storage.local.get({ recentPresets: [] }),
+  ]);
+  recentPresetIds = Array.isArray(storedLocal.recentPresets)
+    ? storedLocal.recentPresets
+      .filter((id) => PRESET_CHOICES.some((preset) => preset.id === id))
+    : [];
+  favoritePresetIds = Array.isArray(stored.favoritePresets)
+    ? stored.favoritePresets
+      .filter((id) => PRESET_CHOICES.some((preset) => preset.id === id))
+      .slice(0, MAX_FAVORITE_PRESETS)
+    : [];
   const settings = { ...DEFAULT_SETTINGS, ...stored.settings };
   writeControls(settings);
 
@@ -491,6 +594,17 @@ controls.inputHeight.addEventListener("change", scheduleSave);
 controls.outputHeight.addEventListener("change", scheduleSave);
 controls.showFps.addEventListener("change", scheduleSave);
 controls.showPerformance.addEventListener("change", scheduleSave);
+controls.audioTiming.addEventListener("input", () => {
+  updateOutputs();
+  scheduleSave();
+});
+controls.audioTiming.addEventListener("pointerup", () => {
+  if (Math.abs(Number(controls.audioTiming.value)) <= 40) {
+    controls.audioTiming.value = "0";
+    updateOutputs();
+    scheduleSave();
+  }
+});
 controls.aspectRatio.addEventListener("change", scheduleSave);
 controls.apertureWarp.addEventListener("input", () => {
   updateOutputs();

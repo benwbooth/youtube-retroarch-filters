@@ -1,6 +1,6 @@
 # RetroTube Shaders
 
-RetroTube Shaders is a Chrome/Brave extension that applies real-time WebGL effects to YouTube videos. Version 0.3.6 bundles the complete official preset catalogs from Libretro's GLSL, Slang, and Cg shader repositories alongside six native effects. The popup displays the installed extension version next to the RetroTube title.
+RetroTube Shaders is a Chrome/Brave extension that applies real-time WebGL effects to YouTube videos. Version 0.3.7 bundles the complete official preset catalogs from Libretro's GLSL, Slang, and Cg shader repositories alongside six native effects. The popup displays the installed extension version next to the RetroTube title.
 
 Everything used at runtime is packaged locally in this Manifest V3 extension. It has no runtime dependencies, remote scripts, or shader downloads.
 
@@ -13,13 +13,13 @@ Everything used at runtime is packaged locally in this Manifest V3 extension. It
 
 That is 3,757 official RetroArch presets in the menu. All 5,065 tracked Slang repository files are bundled; six additional `.slangp` files are shared parameter fragments rather than standalone presets, so they are intentionally not menu entries.
 
-The popup's preset control is a single searchable combo box that filters incrementally by shader name, format, category, ID, or path. Use the arrow keys and Enter, or click a result, to choose a shader. If an extension update left an already-open YouTube tab without the current renderer, choosing a shader refreshes that tab once and retries automatically.
+The popup's preset control is a single searchable combo box that filters incrementally by shader name, format, category, ID, or path. Every previously used shader is kept in newest-first order and matching recent shaders remain ahead of unused results while filtering. The star beside any result adds it to a persistent Favorites section above the recent history. Use the arrow keys and Enter, or click a result, to choose a shader. If an extension update left an already-open YouTube tab without the current renderer, choosing a shader refreshes that tab once and retries automatically.
 
 The snapshots and their exact upstream commits are recorded in `presets/*-upstream.json`. CRT Royale is available in the Slang, GLSL, and Cg groups, together with Mega Bezel, handheld, NTSC/PAL, scaling, interpolation, VHS, border, and procedural collections. Each search result includes its shader format so similarly named variants are unambiguous.
 
 The extension reads the original preset files, resolves inheritance and includes, builds their pass graphs, and exposes `#pragma parameter` controls. Slang is compiled offline through glslang and SPIRV-Cross. Cg is compiled offline with NVIDIA's original `cgc` compiler. Their generated WebGL stages are shipped with the source snapshots; no compilation occurs in the browser.
 
-A virtual 224p, 240p, or 480p source can be selected so shaders receive dimensions resembling an emulator frame instead of an already-upscaled YouTube stream. Multi-pass RetroArch presets render at 720p by default to limit GPU load; the popup also offers 1080p and native-display output. Display-aspect correction supports the source ratio, 4:3, 16:9, 8:7, and 1:1 without cropping. An optional aperture-warp control barrel-curves the final picture without changing the selected preset. Optional upper-right statistics report FPS plus RetroTube's measured CPU and GPU render load. Settings sync through Chrome, and the unfiltered video is restored immediately when the extension is disabled.
+A virtual 224p, 240p, or 480p source can be selected so shaders receive dimensions resembling an emulator frame instead of an already-upscaled YouTube stream. Multi-pass RetroArch presets render at 720p by default to limit GPU load; the popup also offers 1080p and native-display output. Display-aspect correction supports the source ratio, 4:3, 16:9, 8:7, and 1:1 without cropping. Audio timing can be shifted up to two seconds earlier or later in 10 ms steps: earlier settings buffer filtered video for Bluetooth compensation, while later settings delay audio through Web Audio. An optional aperture-warp control barrel-curves the final picture without changing the selected preset. Optional upper-right statistics report FPS plus RetroTube's measured CPU and GPU render load. Settings sync through Chrome, and the unfiltered video is restored immediately when the extension is disabled.
 
 ## Install it locally
 
@@ -67,6 +67,7 @@ Important files:
 - `presets/{glsl,slang,cg}/` contain the attributed official source snapshots.
 - `presets/{slang-webgl,cg-webgl}/` contain reproducibly generated WebGL stages.
 - `tools/` contains the snapshot, conversion, and whole-catalog audit tools.
+- `assets/icons/` contains the transparent CRT/play extension icon master and browser sizes.
 - `popup/` contains the extension menu and its dynamic version badge.
 
 After changing a runtime file, click the reload button for RetroTube Shaders on the browser's extensions page, then reload the YouTube tab.
@@ -82,5 +83,7 @@ RetroArch normally receives an emulator's original framebuffer. YouTube supplies
 Complex presets can be expensive: the Cg CRT Royale NTSC 256px Composite preset runs fourteen passes, while Mega Bezel presets can be heavier still. Start with the 720p output setting or choose a preset whose name includes `fast` if playback drops frames or the GPU fans become noticeable. Native output renders up to the display's pixel density and is intentionally the most demanding option.
 
 The CPU/GPU overlay measures RetroTube's own rendering workload, not whole-system utilization. CPU load is the fraction of one browser main thread spent rendering; GPU load is estimated from WebGL timer queries and displays `—` when the browser or graphics driver does not expose them.
+
+Large “audio earlier” offsets require a rolling video buffer. RetroTube caps that buffer at 128 MiB and automatically reduces its internal source resolution when necessary; the selected shader still renders at the configured output quality.
 
 RetroTube Shaders is not affiliated with RetroArch, Libretro, YouTube, or NVIDIA.

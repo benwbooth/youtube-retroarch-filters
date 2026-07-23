@@ -23,6 +23,10 @@ const inputHeight = Number(option("--input-height", "240"));
 const outputHeight = Number(option("--output-height", "720"));
 const aspectRatio = option("--aspect-ratio", "4:3");
 const apertureWarp = Number(option("--aperture-warp", "0"));
+const audioTimingMs = Number(option("--audio-timing-ms", "0"));
+const expectedTimingMode = audioTimingMs < 0
+  ? "video-delay"
+  : (audioTimingMs > 0 ? "audio-delay" : "bypass");
 const extensionId = [...createHash("sha256").update(projectRoot).digest().subarray(0, 16)]
   .flatMap((byte) => [byte >> 4, byte & 15])
   .map((nibble) => String.fromCharCode(97 + nibble))
@@ -212,6 +216,10 @@ try {
       context.fillRect(0, 0, canvas.width, canvas.height);
       context.fillStyle = "#fff";
       context.fillRect((frame * 3) % 280, 80, 40, 40);
+      context.fillStyle = "#00ffff";
+      context.fillRect(12, 8, 72, 20);
+      context.fillStyle = "#ffff00";
+      context.fillRect(12, 152, 72, 20);
       frame += 1;
     };
     draw();
@@ -230,6 +238,7 @@ try {
       videoHeight: video.videoHeight,
     };
   })()`);
+  await youtube.call("Page.bringToFront");
 
   let response = await popup.evaluate(`(async () => {
     const settings = {
@@ -241,6 +250,7 @@ try {
       outputHeight: ${outputHeight},
       showFps: true,
       showPerformance: true,
+      audioTimingMs: ${audioTimingMs},
       aspectRatio: ${JSON.stringify(aspectRatio)},
       apertureWarp: ${apertureWarp},
       shaderParameters: {},
@@ -250,6 +260,7 @@ try {
     let lastResponse = null;
     let lastError = "";
     let matchingTabs = [];
+    let applied = false;
     while (Date.now() < deadline) {
       const tabs = await chrome.tabs.query({});
       const currentTab = await chrome.tabs.getCurrent();
@@ -263,11 +274,18 @@ try {
       if (tab?.id) {
         try {
           const status = await chrome.tabs.sendMessage(tab.id, {
-            type: "RETROTUBE_APPLY",
-            settings,
+            type: applied ? "RETROTUBE_STATUS" : "RETROTUBE_APPLY",
+            ...(applied ? {} : { settings }),
           });
+          applied = true;
           lastResponse = status;
-          if (status?.status === "active" || status?.status === "error") {
+          if (
+            status?.status === "error"
+            || (
+              status?.status === "active"
+              && (settings.audioTimingMs >= 0 || status.timing?.primed)
+            )
+          ) {
             return status;
           }
         } catch (error) {
@@ -285,14 +303,16 @@ try {
     };
   })()`);
 
-  await youtube.evaluate(`(async () => {
-    const video = [...document.querySelectorAll("video")]
-      .sort((left, right) => right.clientWidth * right.clientHeight - left.clientWidth * left.clientHeight)[0];
-    for (let frame = 0; frame < 4; frame += 1) {
-      video?.dispatchEvent(new Event("seeked"));
-      await new Promise((resolve) => setTimeout(resolve, 150));
-    }
-  })()`);
+  if (audioTimingMs >= 0) {
+    await youtube.evaluate(`(async () => {
+      const video = [...document.querySelectorAll("video")]
+        .sort((left, right) => right.clientWidth * right.clientHeight - left.clientWidth * left.clientHeight)[0];
+      for (let frame = 0; frame < 4; frame += 1) {
+        video?.dispatchEvent(new Event("seeked"));
+        await new Promise((resolve) => setTimeout(resolve, 150));
+      }
+    })()`);
+  }
   await new Promise((resolve) => setTimeout(resolve, 1200));
   response = await popup.evaluate(`(async () => {
     const tabs = await chrome.tabs.query({});
@@ -391,6 +411,7 @@ try {
       message: response.message || "",
       engine: response.engine || "",
       settings: response.settings || null,
+      timing: response.timing || null,
       parameterCount: response.parameters?.length || 0,
     },
     dom,
@@ -408,7 +429,11 @@ try {
     || dom.canvas?.display === "none"
     || (outputHeight > 0 && dom.canvas?.height > outputHeight)
     || dom.fps?.hidden
-    || !/^\d+(?:\.\d)? FPS\nCPU \d+% · GPU (?:\d+%|—)$/.test(dom.fps?.text || "")
+    || response.timing?.milliseconds !== audioTimingMs
+    || response.timing?.mode !== expectedTimingMode
+    || (audioTimingMs < 0 && !response.timing?.primed)
+    || response.timing?.error
+    || !/^\d+(?:\.\d)? FPS\nCPU \d+%\nGPU (?:\d+%|—)$/.test(dom.fps?.text || "")
   ) {
     process.exitCode = 2;
   }

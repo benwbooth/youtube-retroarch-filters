@@ -260,12 +260,11 @@ output {
 .preset-option {
   display: grid;
   width: 100%;
+  grid-template-columns: minmax(0, 1fr) 32px;
   gap: 2px;
-  padding: 8px;
+  padding: 0;
   border-radius: 5px;
   color: #e7e5de;
-  text-align: left;
-  text-decoration: none;
 }
 
 .preset-option:hover,
@@ -276,6 +275,35 @@ output {
 
 .preset-option[aria-selected="true"] {
   color: #ff9b7c;
+}
+
+.preset-option-main {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+  padding: 8px;
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+}
+
+.preset-option-main > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.preset-star {
+  width: 32px;
+  padding: 0;
+  color: #777c85;
+  font-size: 17px;
+  text-decoration: none;
+}
+
+.preset-star[aria-pressed="true"],
+.preset-star:hover {
+  color: #ffc45c;
 }
 
 .preset-option small {

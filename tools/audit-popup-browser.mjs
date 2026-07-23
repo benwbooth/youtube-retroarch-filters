@@ -131,6 +131,26 @@ try {
           && preset.hidden
         );
         search.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+        const firstKeyboardSelection = preset.value;
+        const chosenPreset = "libretro-slang:crt/crt-royale.slangp";
+        search.value = "crt royale cg";
+        search.dispatchEvent(new Event("input"));
+        search.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+        search.value = "crt royale";
+        search.dispatchEvent(new Event("input"));
+        const matchingMruOrder = [
+          ...document.querySelectorAll("#preset-options .preset-option"),
+        ].slice(0, 2).map((option) => option.dataset.preset);
+        document
+          .querySelector(\`.preset-option[data-preset="\${chosenPreset}"] .preset-star\`)
+          ?.click();
+        const firstRememberedPreset = document.querySelector(".preset-option")?.dataset.preset;
+        const chosenStar = document.querySelector(
+          \`.preset-option[data-preset="\${chosenPreset}"] .preset-star\`,
+        );
+        const audioTiming = document.querySelector("#audio-timing");
+        audioTiming.value = "-510";
+        audioTiming.dispatchEvent(new Event("input"));
         return {
           version: document.querySelector("#version").textContent,
           totalOptions: options.length,
@@ -144,7 +164,16 @@ try {
             refinedMatches,
             exactPresetVisible: filteredOptions.includes("libretro-slang:crt/crt-royale.slangp"),
             combined,
+            firstKeyboardSelection,
             keyboardSelection: preset.value,
+            matchingMruOrder,
+            favoriteFirst: firstRememberedPreset,
+            favoritePressed: chosenStar?.getAttribute("aria-pressed"),
+          },
+          audioTiming: {
+            minimum: audioTiming.min,
+            maximum: audioTiming.max,
+            output: document.querySelector("#audio-timing-value").textContent,
           },
         };
       })()`,
@@ -161,15 +190,29 @@ try {
     ...expectedCounts,
     badges: { slangp: "Slang", cgp: "Cg", glslp: "GLSLP" },
   };
-  const { search, ...coreReport } = report || {};
+  const { search, audioTiming, ...coreReport } = report || {};
   if (
     !search?.exactPresetVisible
     || !search.combined
-    || search.keyboardSelection !== "libretro-slang:crt/crt-royale.slangp"
+    || search.firstKeyboardSelection !== "libretro-slang:crt/crt-royale.slangp"
+    || search.keyboardSelection !== "libretro-cg:crt/crt-royale.cgp"
+    || JSON.stringify(search.matchingMruOrder) !== JSON.stringify([
+      "libretro-cg:crt/crt-royale.cgp",
+      "libretro-slang:crt/crt-royale.slangp",
+    ])
+    || search.favoriteFirst !== "libretro-slang:crt/crt-royale.slangp"
+    || search.favoritePressed !== "true"
     || !(search.refinedMatches > 0)
     || !(search.refinedMatches < search.initialMatches)
   ) {
     throw new Error(`Popup search audit mismatch: ${JSON.stringify(search, null, 2)}`);
+  }
+  if (
+    audioTiming?.minimum !== "-2000"
+    || audioTiming.maximum !== "2000"
+    || audioTiming.output !== "Audio 510 ms earlier"
+  ) {
+    throw new Error(`Popup audio timing audit mismatch: ${JSON.stringify(audioTiming, null, 2)}`);
   }
   if (JSON.stringify(coreReport) !== JSON.stringify(expected)) {
     throw new Error(`Popup audit mismatch: ${JSON.stringify({ expected, actual: report }, null, 2)}`);

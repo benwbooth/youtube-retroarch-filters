@@ -70,6 +70,19 @@
           <input id="show-performance" type="checkbox">
         </label>
 
+        <label class="field" for="audio-timing">
+          <span>Audio timing <output id="audio-timing-value">In sync</output></span>
+          <input
+            id="audio-timing"
+            type="range"
+            min="-2000"
+            max="2000"
+            step="10"
+            value="0"
+          >
+        </label>
+        <p class="hint">Choose “earlier” when Bluetooth sound trails the picture. RetroTube buffers the filtered video; “later” delays the audio instead. The slider snaps to zero.</p>
+
         <label class="field" for="aspect-ratio">
           <span>Display aspect ratio</span>
           <select id="aspect-ratio">

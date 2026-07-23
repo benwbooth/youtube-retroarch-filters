@@ -25,6 +25,9 @@
     0, 0, 0, 1,
   ]);
   const PROGRAM_CACHE_LIMIT = 128;
+  const MAX_AUDIO_TIMING_MS = 2000;
+  const VIDEO_DELAY_MEMORY_BYTES = 128 * 1024 * 1024;
+  const VIDEO_DELAY_ASSUMED_FPS = 60;
   const programCaches = new WeakMap();
   const DEFAULT_SETTINGS = Object.freeze({
     enabled: true,
@@ -35,6 +38,7 @@
     outputHeight: 720,
     showFps: false,
     showPerformance: false,
+    audioTimingMs: 0,
     aspectRatio: "source",
     apertureWarp: 0,
     shaderParameters: {},
@@ -52,6 +56,7 @@
     const pixelSize = Number(input.pixelSize);
     const inputHeight = Number(input.inputHeight);
     const outputHeight = Number(input.outputHeight);
+    const audioTimingMs = Number(input.audioTimingMs);
     const apertureWarp = Number(input.apertureWarp);
     const shaderParameters = Object.create(null);
 
@@ -79,6 +84,9 @@
       showPerformance: typeof input.showPerformance === "boolean"
         ? input.showPerformance
         : DEFAULT_SETTINGS.showPerformance,
+      audioTimingMs: Number.isFinite(audioTimingMs)
+        ? clamp(Math.round(audioTimingMs / 10) * 10, -MAX_AUDIO_TIMING_MS, MAX_AUDIO_TIMING_MS)
+        : DEFAULT_SETTINGS.audioTimingMs,
       aspectRatio: Object.hasOwn(ASPECT_RATIOS, input.aspectRatio)
         ? input.aspectRatio
         : DEFAULT_SETTINGS.aspectRatio,
@@ -632,6 +640,15 @@
         gl.uniform1i(uniform.location, textureUnit);
       }
       this.setSize(pass, `${name}Size`, resource);
+      // RetroArch's legacy GLSL convention gives numbered texture samplers a
+      // matching logical input size. The textures are not padded in this
+      // renderer, so InputSize and TextureSize describe the same allocation.
+      // CRT Royale relies on PassPrevNInputSize; leaving it at WebGL's
+      // zero-initialized default collapses its sampling coordinates.
+      if (name.endsWith("Texture")) {
+        const owner = name.slice(0, -"Texture".length);
+        this.setSize(pass, `${owner}InputSize`, resource);
+      }
       return textureUnit + 1;
     }
 
@@ -993,6 +1010,12 @@
       this.cpuSampleMilliseconds = 0;
       this.gpuTimer = null;
       this.gpuFrameMilliseconds = null;
+      this.audioGraph = null;
+      this.audioTimingError = "";
+      this.videoDelayFrames = [];
+      this.videoDelayCanvas = null;
+      this.videoDelayContext = null;
+      this.videoDelayPrimed = false;
       this.running = false;
       this.status = "waiting";
       this.errorMessage = "";
@@ -1060,10 +1083,22 @@
       this.resizeObserver = new ResizeObserver(() => this.resize());
       this.resizeObserver.observe(video);
       this.bindVideoEvent("loadeddata", () => {
-        this.render(performance.now());
+        if (this.videoDelayMilliseconds() === 0) {
+          this.render(performance.now());
+        } else {
+          this.resetVideoDelay();
+          this.render(performance.now());
+        }
         this.startLoop();
       });
-      this.bindVideoEvent("seeked", () => this.render(performance.now()));
+      this.bindVideoEvent("seeked", () => {
+        if (this.videoDelayMilliseconds() === 0) {
+          this.render(performance.now());
+        } else {
+          this.resetVideoDelay();
+          this.render(performance.now());
+        }
+      });
       this.bindVideoEvent("resize", () => this.resize());
       this.bindVideoEvent("play", () => this.startLoop());
       this.bindVideoEvent("emptied", () => {
@@ -1172,6 +1207,145 @@
       });
     }
 
+    setAudioDelay(seconds) {
+      const graph = this.audioGraph;
+      if (!graph) return;
+      const time = graph.context.currentTime;
+      graph.delay.delayTime.cancelScheduledValues(time);
+      graph.delay.delayTime.setValueAtTime(clamp(seconds, 0, 2), time);
+    }
+
+    configureAudioTiming() {
+      const delaySeconds = this.settings.enabled
+        ? Math.max(0, this.settings.audioTimingMs) / 1000
+        : 0;
+      if (delaySeconds === 0) {
+        this.setAudioDelay(0);
+        return;
+      }
+      if (!this.video) return;
+
+      if (!this.audioGraph) {
+        try {
+          const AudioContextClass = globalThis.AudioContext || globalThis.webkitAudioContext;
+          if (!AudioContextClass) {
+            throw new Error("Web Audio is unavailable");
+          }
+          const context = new AudioContextClass({ latencyHint: "interactive" });
+          const source = context.createMediaElementSource(this.video);
+          const delay = context.createDelay(2);
+          source.connect(delay);
+          delay.connect(context.destination);
+          this.audioGraph = { context, source, delay };
+        } catch (error) {
+          this.audioTimingError = `Audio delay unavailable: ${error.message}`;
+          return;
+        }
+      }
+
+      this.setAudioDelay(delaySeconds);
+      if (this.audioGraph.context.state === "suspended") {
+        this.audioGraph.context.resume().catch((error) => {
+          this.audioTimingError = `Audio delay unavailable: ${error.message}`;
+        });
+      }
+    }
+
+    videoDelayMilliseconds() {
+      return Math.max(0, -this.settings.audioTimingMs);
+    }
+
+    clearVideoDelay() {
+      for (const frame of this.videoDelayFrames) {
+        frame.element.close();
+      }
+      this.videoDelayFrames = [];
+      this.videoDelayCanvas = null;
+      this.videoDelayContext = null;
+      this.videoDelayPrimed = false;
+    }
+
+    resetVideoDelay() {
+      this.clearVideoDelay();
+    }
+
+    delayedSourceSize() {
+      const nativeWidth = this.video.videoWidth;
+      const nativeHeight = this.video.videoHeight;
+      const retroEntry = CATALOG.getRetroArch(this.settings.preset);
+      let height = retroEntry && this.settings.inputHeight > 0
+        ? this.settings.inputHeight
+        : nativeHeight;
+      let width = Math.max(1, Math.round(height * nativeWidth / nativeHeight));
+
+      const bufferedFrames = Math.ceil(
+        this.videoDelayMilliseconds() * VIDEO_DELAY_ASSUMED_FPS / 1000,
+      ) + 4;
+      const maxPixels = Math.max(
+        1,
+        Math.floor(VIDEO_DELAY_MEMORY_BYTES / (bufferedFrames * 4)),
+      );
+      if (width * height > maxPixels) {
+        const scale = Math.sqrt(maxPixels / (width * height));
+        width = Math.max(1, Math.floor(width * scale));
+        height = Math.max(1, Math.floor(height * scale));
+      }
+      return { width, height };
+    }
+
+    captureDelayedFrame(now) {
+      const { width, height } = this.delayedSourceSize();
+      if (
+        !this.videoDelayCanvas
+        || this.videoDelayCanvas.width !== width
+        || this.videoDelayCanvas.height !== height
+      ) {
+        this.clearVideoDelay();
+        this.videoDelayCanvas = new OffscreenCanvas(width, height);
+        this.videoDelayContext = this.videoDelayCanvas.getContext("2d", {
+          alpha: false,
+          desynchronized: true,
+        });
+      }
+      if (!this.videoDelayContext) {
+        throw new Error("Could not create the video timing buffer");
+      }
+
+      this.videoDelayContext.setTransform(1, 0, 0, -1, 0, height);
+      this.videoDelayContext.drawImage(this.video, 0, 0, width, height);
+      this.videoDelayContext.resetTransform();
+      const element = this.videoDelayCanvas.transferToImageBitmap();
+      this.videoDelayFrames.push({
+        element,
+        width,
+        height,
+        readyAt: now + this.videoDelayMilliseconds(),
+      });
+
+      const maximumFrames = Math.ceil(
+        this.videoDelayMilliseconds() * VIDEO_DELAY_ASSUMED_FPS / 1000,
+      ) + 12;
+      while (this.videoDelayFrames.length > maximumFrames) {
+        this.videoDelayFrames.shift().element.close();
+      }
+    }
+
+    renderDelayedFrame(now) {
+      let frame = null;
+      while (this.videoDelayFrames[0]?.readyAt <= now) {
+        frame?.element.close();
+        frame = this.videoDelayFrames.shift();
+      }
+      if (!frame) return false;
+      try {
+        this.render(now, frame);
+        this.videoDelayPrimed = true;
+      } finally {
+        frame.element.close();
+      }
+      return true;
+    }
+
     resize() {
       if (!this.video || !this.canvas || !this.gl) {
         return;
@@ -1204,19 +1378,31 @@
         this.fpsOverlay.style.top = `${this.video.offsetTop + 10}px`;
       }
 
-      if (this.canvas.width !== width || this.canvas.height !== height) {
+      const canvasResized = this.canvas.width !== width || this.canvas.height !== height;
+      if (canvasResized) {
         this.canvas.width = width;
         this.canvas.height = height;
       }
 
-      this.render(performance.now());
+      if (this.videoDelayMilliseconds() === 0) {
+        this.render(performance.now());
+      }
     }
 
     async apply(settings) {
+      const previousAudioTimingMs = this.settings.audioTimingMs;
       this.settings = normalizeSettings(settings);
       this.errorMessage = "";
+      this.audioTimingError = "";
+      this.configureAudioTiming();
+
+      if (this.settings.audioTimingMs !== previousAudioTimingMs) {
+        this.clearVideoDelay();
+      }
 
       if (!this.settings.enabled) {
+        this.setAudioDelay(0);
+        this.clearVideoDelay();
         this.showOriginal("disabled");
         this.stopLoop();
         return;
@@ -1499,7 +1685,7 @@
       }
     }
 
-    render(now) {
+    render(now, preparedSource = null) {
       if (!this.settings.enabled || !this.video || !this.gl || this.video.readyState < 2) {
         return;
       }
@@ -1517,7 +1703,7 @@
       let gpuQuery = null;
       try {
         gpuQuery = this.beginGpuTimer();
-        const prepared = this.prepareSource();
+        const prepared = preparedSource || this.prepareSource();
         const source = this.uploadSource(prepared);
         const viewport = this.viewport(nativeWidth, nativeHeight);
         const warpEnabled = this.settings.apertureWarp > 0;
@@ -1593,7 +1779,8 @@
         this.cpuSampleMilliseconds = 0;
         this.fpsOverlay.textContent = [
           this.settings.showFps ? "0 FPS" : "",
-          this.settings.showPerformance ? "CPU 0% · GPU —" : "",
+          this.settings.showPerformance ? "CPU 0%" : "",
+          this.settings.showPerformance ? "GPU —" : "",
         ].filter(Boolean).join("\n");
         this.fpsTimer = setInterval(() => {
           const sampleTime = performance.now();
@@ -1608,8 +1795,9 @@
             : clamp(this.gpuFrameMilliseconds * fps / 10, 0, 999);
           this.fpsOverlay.textContent = [
             this.settings.showFps ? `${fps.toFixed(fps < 10 ? 1 : 0)} FPS` : "",
+            this.settings.showPerformance ? `CPU ${cpuLoad.toFixed(0)}%` : "",
             this.settings.showPerformance
-              ? `CPU ${cpuLoad.toFixed(0)}% · GPU ${gpuLoad === null ? "—" : `${gpuLoad.toFixed(0)}%`}`
+              ? `GPU ${gpuLoad === null ? "—" : `${gpuLoad.toFixed(0)}%`}`
               : "",
           ].filter(Boolean).join("\n");
           this.fpsSampleTime = sampleTime;
@@ -1652,9 +1840,26 @@
         const frameKey = decodedFrame > 0
           ? `decoded:${decodedFrame}`
           : `time:${Math.floor(this.video.currentTime * 60)}`;
-        if (frameKey !== this.lastDecodedFrame) {
+        const videoDelayMilliseconds = this.videoDelayMilliseconds();
+        const decodedFrameChanged = frameKey !== this.lastDecodedFrame;
+        if (decodedFrameChanged) {
           this.lastDecodedFrame = frameKey;
-          this.render(now);
+          if (videoDelayMilliseconds > 0) {
+            try {
+              this.captureDelayedFrame(now);
+            } catch (error) {
+              this.fail(error.message);
+              return;
+            }
+          } else {
+            this.render(now);
+          }
+        }
+        if (videoDelayMilliseconds > 0) {
+          const renderedDelayedFrame = this.renderDelayedFrame(now);
+          if (!renderedDelayedFrame && !this.videoDelayPrimed && decodedFrameChanged) {
+            this.render(now);
+          }
         }
         if (this.running) {
           this.frameRequest = requestAnimationFrame(onFrame);
@@ -1692,6 +1897,8 @@
 
     fail(message) {
       this.errorMessage = message;
+      this.setAudioDelay(0);
+      this.clearVideoDelay();
       this.showOriginal("error");
       this.stopLoop();
       console.warn(`[RetroTube] ${message}`);
@@ -1700,6 +1907,13 @@
     detach() {
       this.pipelineLoadToken += 1;
       this.stopLoop();
+      this.clearVideoDelay();
+      if (this.audioGraph) {
+        this.setAudioDelay(0);
+        this.audioGraph.context.close().catch(() => {});
+        this.audioGraph = null;
+      }
+      this.audioTimingError = "";
       if (this.video) {
         this.video.classList.remove("retrotube-source-hidden");
         for (const [name, handler] of this.boundVideoEvents) {
@@ -1743,6 +1957,15 @@
         status: this.settings.enabled ? this.status : "disabled",
         message: this.errorMessage,
         settings: this.settings,
+        timing: {
+          milliseconds: this.settings.audioTimingMs,
+          mode: this.settings.audioTimingMs < 0
+            ? "video-delay"
+            : (this.settings.audioTimingMs > 0 ? "audio-delay" : "bypass"),
+          primed: this.settings.audioTimingMs < 0 ? this.videoDelayPrimed : true,
+          bufferedFrames: this.videoDelayFrames.length,
+          error: this.audioTimingError,
+        },
         parameters,
         engine: CATALOG.isBuiltin(this.settings.preset)
           ? "builtin"

@@ -591,9 +591,22 @@
     if (/\bRetroCgColor\b/.test(cleaned)) {
       cgInterface.push(`${stage === "VERTEX" ? "out" : "in"} vec4 RetroCgColor;`);
     }
-    if (stage === "VERTEX" && /\bVertexCoord\b/.test(cleaned)) cgInterface.push("in vec4 VertexCoord;");
-    if (stage === "VERTEX" && /\bTexCoord\b/.test(cleaned)) cgInterface.push("in vec4 TexCoord;");
-    if (stage === "VERTEX" && /\bCOLOR\b/.test(cleaned)) cgInterface.push("in vec4 COLOR;");
+    const hasVertexInputDeclaration = (name) => new RegExp(
+      `(?:^|\\n)\\s*(?:in|attribute|COMPAT_ATTRIBUTE)\\s+(?:(?:lowp|mediump|highp|COMPAT_PRECISION|PRECISION)\\s+)?[A-Za-z_]\\w*\\s+${name}\\s*;`,
+      "m",
+    ).test(cleaned);
+    if (stage === "VERTEX" && /\bVertexCoord\b/.test(cleaned)
+        && !hasVertexInputDeclaration("VertexCoord")) {
+      cgInterface.push("in vec4 VertexCoord;");
+    }
+    if (stage === "VERTEX" && /\bTexCoord\b/.test(cleaned)
+        && !hasVertexInputDeclaration("TexCoord")) {
+      cgInterface.push("in vec4 TexCoord;");
+    }
+    if (stage === "VERTEX" && /\bCOLOR\b/.test(cleaned)
+        && !hasVertexInputDeclaration("COLOR")) {
+      cgInterface.push("in vec4 COLOR;");
+    }
 
     // Compatibility shaders commonly put a modern fragment output in the
     // __VERSION__ >= 130 branch and only mention gl_FragColor in the inactive

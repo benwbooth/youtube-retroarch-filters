@@ -17,6 +17,8 @@ async function text(path) {
 test("manifest is a narrowly scoped Manifest V3 extension", () => {
   assert.equal(manifest.manifest_version, 3);
   assert.deepEqual(manifest.permissions, ["storage", "activeTab"]);
+  assert.deepEqual(Object.keys(manifest.icons), ["16", "32", "48", "128"]);
+  assert.deepEqual(manifest.action.default_icon, manifest.icons);
   assert.deepEqual(manifest.content_scripts[0].matches, [
     "https://www.youtube.com/*",
     "https://m.youtube.com/*",
@@ -88,6 +90,10 @@ test("popup uses one searchable preset combobox and recovers stale YouTube tabs"
   assert.match(markup, /id="search-count"/);
   assert.match(script, /function matchingPresets\(query\)/);
   assert.match(script, /function selectPreset\(presetId\)/);
+  assert.match(script, /function toggleFavorite\(presetId\)/);
+  assert.match(script, /choice\.title = preset\.optionLabel/);
+  assert.match(script, /recentPresets:\s*\[\]/);
+  assert.match(script, /favoritePresets:\s*\[\]/);
   assert.match(script, /presetSearch\.addEventListener\("input"/);
   assert.match(script, /event\.key === "ArrowDown"/);
   assert.match(script, /aria-activedescendant/);
@@ -96,7 +102,7 @@ test("popup uses one searchable preset combobox and recovers stale YouTube tabs"
   assert.match(script, /Refreshing the YouTube shader runtime/);
 });
 
-test("RetroArch performance, aspect-ratio, and player-stat controls are wired end to end", async () => {
+test("RetroArch performance, timing, aspect-ratio, and player-stat controls are wired end to end", async () => {
   const markup = await text("popup/popup.html");
   const popupScript = await text("popup/popup.js");
   const contentScript = await text("content/content.js");
@@ -106,18 +112,25 @@ test("RetroArch performance, aspect-ratio, and player-stat controls are wired en
   assert.match(markup, /value="720">720p — Performance/);
   assert.match(markup, /id="show-fps"[^>]*type="checkbox"/);
   assert.match(markup, /id="show-performance"[^>]*type="checkbox"/);
+  assert.match(markup, /id="audio-timing"[\s\S]*?min="-2000"[\s\S]*?max="2000"[\s\S]*?step="10"/);
   assert.match(markup, /id="aspect-ratio"/);
   assert.match(markup, /value="4:3">4:3 — Retro TV/);
   assert.match(markup, /id="aperture-warp"[^>]*type="range"/);
   assert.match(popupScript, /outputHeight:\s*Number\(controls\.outputHeight\.value\)/);
   assert.match(popupScript, /showFps:\s*controls\.showFps\.checked/);
   assert.match(popupScript, /showPerformance:\s*controls\.showPerformance\.checked/);
+  assert.match(popupScript, /audioTimingMs:\s*Number\(controls\.audioTiming\.value\)/);
   assert.match(popupScript, /aspectRatio:\s*controls\.aspectRatio\.value/);
   assert.match(popupScript, /apertureWarp:\s*Number\(controls\.apertureWarp\.value\)/);
   assert.match(contentScript, /outputHeight:\s*720/);
   assert.match(contentScript, /this\.settings\.outputHeight\s*\/\s*cssHeight/);
   assert.match(contentScript, /EXT_disjoint_timer_query_webgl2/);
-  assert.match(contentScript, /CPU \$\{cpuLoad\.toFixed\(0\)\}% · GPU/);
+  assert.match(contentScript, /`CPU \$\{cpuLoad\.toFixed\(0\)\}%`/);
+  assert.match(contentScript, /`GPU \$\{gpuLoad === null \? "—"/);
+  assert.match(contentScript, /context\.createMediaElementSource\(this\.video\)/);
+  assert.match(contentScript, /context\.createDelay\(2\)/);
+  assert.match(contentScript, /this\.videoDelayCanvas\.transferToImageBitmap\(\)/);
+  assert.match(contentScript, /VIDEO_DELAY_MEMORY_BYTES/);
   assert.match(contentScript, /ASPECT_RATIOS\[this\.settings\.aspectRatio\]/);
   assert.match(contentScript, /apertureWarp:\s*0/);
   assert.match(contentScript, /presentToTarget:\s*warpEnabled/);
@@ -159,6 +172,10 @@ test("Cg pipelines bind split-stage uniforms and numbered alias samplers", async
   assert.match(contentScript, /pass\.uniformLookup \|\|= new Map\(\);/);
   assert.match(contentScript, /if \(pass\.uniformLookup\.has\(name\)\)/);
   assert.match(contentScript, /pass\.normalizedUniformFields \|\|=/);
+  assert.match(
+    contentScript,
+    /if \(name\.endsWith\("Texture"\)\) \{[\s\S]*?this\.setSize\(pass, `\$\{owner\}InputSize`, resource\);/,
+  );
   assert.doesNotMatch(
     contentScript,
     /setFloat\(pass, name, value\) \{[\s\S]*?could not bind parameter/,
@@ -327,6 +344,22 @@ test("RetroArch preprocessor produces separate WebGL shader stages", async () =>
   assert.match(fragmentWebGL2, /out vec4 RetroTubeFragColor;/);
   assert.match(fragmentWebGL2, /RetroTubeFragColor = texture\(Texture, texCoord\)/);
   assert.doesNotMatch(fragmentWebGL2, /\b(?:gl_FragColor|texture2D|varying)\b/);
+
+  const declaredInputs = context.RetroTubeRetroArch.preprocessShader(`
+    #if defined(VERTEX)
+    #define COMPAT_ATTRIBUTE in
+    COMPAT_ATTRIBUTE vec4 VertexCoord;
+    COMPAT_ATTRIBUTE vec4 COLOR;
+    COMPAT_ATTRIBUTE vec4 TexCoord;
+    void main() {
+      gl_Position = VertexCoord;
+      vec4 inputs = COLOR + TexCoord;
+    }
+    #endif
+  `, "VERTEX", true);
+  assert.equal((declaredInputs.match(/(?:in|COMPAT_ATTRIBUTE) vec4 VertexCoord;/g) || []).length, 1);
+  assert.equal((declaredInputs.match(/(?:in|COMPAT_ATTRIBUTE) vec4 COLOR;/g) || []).length, 1);
+  assert.equal((declaredInputs.match(/(?:in|COMPAT_ATTRIBUTE) vec4 TexCoord;/g) || []).length, 1);
 
   const cgSource = `
     #define float2 vec2
