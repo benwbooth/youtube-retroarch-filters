@@ -16,7 +16,7 @@ async function text(path) {
 
 test("manifest is a narrowly scoped Manifest V3 extension", () => {
   assert.equal(manifest.manifest_version, 3);
-  assert.deepEqual(manifest.permissions, ["storage"]);
+  assert.deepEqual(manifest.permissions, ["storage", "activeTab"]);
   assert.deepEqual(manifest.content_scripts[0].matches, [
     "https://www.youtube.com/*",
     "https://m.youtube.com/*",
@@ -76,6 +76,93 @@ test("popup loads and labels all three RetroArch catalogs", async () => {
   assert.match(script, /glslp:\s*"GLSLP"/);
   assert.match(script, /slangp:\s*"Slang"/);
   assert.match(script, /cgp:\s*"Cg"/);
+});
+
+test("popup uses one searchable preset combobox and recovers stale YouTube tabs", async () => {
+  const markup = await text("popup/popup.html");
+  const script = await text("popup/popup.js");
+
+  assert.match(markup, /id="preset-search"[\s\S]*?type="search"[\s\S]*?role="combobox"/);
+  assert.match(markup, /id="preset-options"[^>]*role="listbox"/);
+  assert.match(markup, /id="preset"[^>]*hidden[^>]*aria-hidden="true"/);
+  assert.match(markup, /id="search-count"/);
+  assert.match(script, /function matchingPresets\(query\)/);
+  assert.match(script, /function selectPreset\(presetId\)/);
+  assert.match(script, /presetSearch\.addEventListener\("input"/);
+  assert.match(script, /event\.key === "ArrowDown"/);
+  assert.match(script, /aria-activedescendant/);
+  assert.match(script, /tokens\.every\(\(token\) => haystack\.includes\(token\)\)/);
+  assert.match(script, /chrome\.tabs\.reload\(tab\.id\)/);
+  assert.match(script, /Refreshing the YouTube shader runtime/);
+});
+
+test("RetroArch performance, aspect-ratio, and player-stat controls are wired end to end", async () => {
+  const markup = await text("popup/popup.html");
+  const popupScript = await text("popup/popup.js");
+  const contentScript = await text("content/content.js");
+  const styles = await text("content/content.css");
+
+  assert.match(markup, /id="output-height"/);
+  assert.match(markup, /value="720">720p — Performance/);
+  assert.match(markup, /id="show-fps"[^>]*type="checkbox"/);
+  assert.match(markup, /id="show-performance"[^>]*type="checkbox"/);
+  assert.match(markup, /id="aspect-ratio"/);
+  assert.match(markup, /value="4:3">4:3 — Retro TV/);
+  assert.match(markup, /id="aperture-warp"[^>]*type="range"/);
+  assert.match(popupScript, /outputHeight:\s*Number\(controls\.outputHeight\.value\)/);
+  assert.match(popupScript, /showFps:\s*controls\.showFps\.checked/);
+  assert.match(popupScript, /showPerformance:\s*controls\.showPerformance\.checked/);
+  assert.match(popupScript, /aspectRatio:\s*controls\.aspectRatio\.value/);
+  assert.match(popupScript, /apertureWarp:\s*Number\(controls\.apertureWarp\.value\)/);
+  assert.match(contentScript, /outputHeight:\s*720/);
+  assert.match(contentScript, /this\.settings\.outputHeight\s*\/\s*cssHeight/);
+  assert.match(contentScript, /EXT_disjoint_timer_query_webgl2/);
+  assert.match(contentScript, /CPU \$\{cpuLoad\.toFixed\(0\)\}% · GPU/);
+  assert.match(contentScript, /ASPECT_RATIOS\[this\.settings\.aspectRatio\]/);
+  assert.match(contentScript, /apertureWarp:\s*0/);
+  assert.match(contentScript, /presentToTarget:\s*warpEnabled/);
+  assert.match(contentScript, /renderPresentation\(frame, viewport\)/);
+  assert.match(contentScript, /this\.settings\.apertureWarp \* 0\.0018/);
+  assert.match(contentScript, /className\s*=\s*"retrotube-fps"/);
+  assert.match(contentScript, /this\.updateFps\(now\)/);
+  assert.match(styles, /\.retrotube-fps\s*\{/);
+  assert.match(styles, /\.retrotube-fps\[hidden\]/);
+});
+
+test("aperture warp uses an optional GPU presentation pass", async () => {
+  const shader = await text("content/shaders.js");
+  const contentScript = await text("content/content.js");
+
+  assert.match(shader, /uniform float u_aperture_warp;/);
+  assert.match(shader, /dot\(centered, centered\) \* u_aperture_warp/);
+  assert.match(shader, /color \* visible/);
+  assert.match(contentScript, /const targetLastPass = captureLastPass \|\| presentToTarget;/);
+  assert.match(contentScript, /return presentToTarget \? outputs\[lastPass\] : null;/);
+});
+
+test("Cg pipelines bind split-stage uniforms and numbered alias samplers", async () => {
+  const contentScript = await text("content/content.js");
+
+  assert.ok(contentScript.includes("findUniforms(pass, name)"));
+  assert.ok(contentScript.includes('const sizeOwner = name.endsWith("Size")'));
+  assert.ok(contentScript.includes('leaf.replace(/\\d+$/, "") === "texture"'));
+  assert.match(
+    contentScript,
+    /const uniforms = this\.findUniforms\(pass, name\);[\s\S]+for \(const uniform of uniforms\) \{[\s\S]+gl\.uniform1i\(uniform\.location, textureUnit\);/,
+  );
+  assert.match(
+    contentScript,
+    /setSize\(pass, name, resource\) \{[\s\S]+for \(const uniform of uniforms\) \{[\s\S]+this\.gl\.uniform4f\(uniform\.location/,
+  );
+  assert.match(contentScript, /checkError\(pass, phase\) \{\s*if \(this\.validated\) \{/);
+  assert.match(contentScript, /this\.captureFeedback\(outputs, viewport\);\s*this\.validated = true;/);
+  assert.match(contentScript, /pass\.uniformLookup \|\|= new Map\(\);/);
+  assert.match(contentScript, /if \(pass\.uniformLookup\.has\(name\)\)/);
+  assert.match(contentScript, /pass\.normalizedUniformFields \|\|=/);
+  assert.doesNotMatch(
+    contentScript,
+    /setFloat\(pass, name, value\) \{[\s\S]*?could not bind parameter/,
+  );
 });
 
 test("shared catalog exposes every built-in and bundled RetroArch preset", async () => {
@@ -169,7 +256,7 @@ test("renderer output is opaque and does not crossfade the source frame", async 
 
   assert.doesNotMatch(shader, /mix\(original,\s*filtered/);
   assert.match(shader, /gl_FragColor\s*=\s*vec4\([^;]+,\s*1\.0\)/);
-  assert.match(styles, /video\.retrotube-source-hidden\s*\{[^}]*visibility:\s*hidden\s*!important/s);
+  assert.match(styles, /video\.retrotube-source-hidden\s*\{[^}]*opacity:\s*0\s*!important/s);
   assert.match(styles, /\.retrotube-canvas\s*\{[^}]*opacity:\s*1\s*!important/s);
 });
 

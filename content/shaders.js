@@ -209,11 +209,40 @@
     .replace(/\bgl_FragColor\b/g, "RetroTubeFragColor")
     .replace(/precision highp float;/, "precision highp float;\nout vec4 RetroTubeFragColor;")}`;
 
+  const PRESENT_FRAGMENT_SOURCE = `
+    precision highp float;
+
+    uniform sampler2D u_frame;
+    uniform vec2 u_output_size;
+    uniform float u_aperture_warp;
+
+    varying vec2 v_uv;
+
+    void main() {
+      vec2 centered = v_uv * 2.0 - 1.0;
+      vec2 warped = centered * (1.0 + dot(centered, centered) * u_aperture_warp);
+      vec2 uv = warped * 0.5 + 0.5;
+      vec2 edge = min(uv, 1.0 - uv);
+      float feather = 1.5 / max(min(u_output_size.x, u_output_size.y), 1.0);
+      float visible = smoothstep(-feather, feather, min(edge.x, edge.y));
+      vec3 color = texture2D(u_frame, clamp(uv, 0.0, 1.0)).rgb;
+      gl_FragColor = vec4(color * visible, 1.0);
+    }
+  `;
+
+  const PRESENT_FRAGMENT_SOURCE_WEBGL2 = `#version 300 es\n${PRESENT_FRAGMENT_SOURCE
+    .replace(/\bvarying\b/g, "in")
+    .replace(/\btexture2D\b/g, "texture")
+    .replace(/\bgl_FragColor\b/g, "RetroTubeFragColor")
+    .replace(/precision highp float;/, "precision highp float;\nout vec4 RetroTubeFragColor;")}`;
+
   globalThis.RetroTubeShaders = Object.freeze({
     PRESET_IDS,
     VERTEX_SOURCE,
     FRAGMENT_SOURCE,
     VERTEX_SOURCE_WEBGL2,
     FRAGMENT_SOURCE_WEBGL2,
+    PRESENT_FRAGMENT_SOURCE,
+    PRESENT_FRAGMENT_SOURCE_WEBGL2,
   });
 })();

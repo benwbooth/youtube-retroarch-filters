@@ -108,6 +108,29 @@ try {
           preset.dispatchEvent(new Event("change"));
           badges[format] = badge.textContent;
         }
+        const search = document.querySelector("#preset-search");
+        search.value = "crt";
+        search.dispatchEvent(new Event("input"));
+        const initialMatches = Number.parseInt(
+          document.querySelector("#search-count").textContent,
+          10,
+        );
+        search.value = "crt royale slang";
+        search.dispatchEvent(new Event("input"));
+        const refinedMatches = Number.parseInt(
+          document.querySelector("#search-count").textContent,
+          10,
+        );
+        const filteredOptions = [
+          ...document.querySelectorAll("#preset-options .preset-option"),
+        ].map((option) => option.dataset.preset);
+        const combined = (
+          search.getAttribute("role") === "combobox"
+          && search.getAttribute("aria-controls") === "preset-options"
+          && document.querySelector("#preset-options").getAttribute("role") === "listbox"
+          && preset.hidden
+        );
+        search.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
         return {
           version: document.querySelector("#version").textContent,
           totalOptions: options.length,
@@ -116,6 +139,13 @@ try {
           slangp: retroArch.filter(({ format }) => format === "slangp").length,
           cgp: retroArch.filter(({ format }) => format === "cgp").length,
           badges,
+          search: {
+            initialMatches,
+            refinedMatches,
+            exactPresetVisible: filteredOptions.includes("libretro-slang:crt/crt-royale.slangp"),
+            combined,
+            keyboardSelection: preset.value,
+          },
         };
       })()`,
       returnByValue: true,
@@ -131,7 +161,17 @@ try {
     ...expectedCounts,
     badges: { slangp: "Slang", cgp: "Cg", glslp: "GLSLP" },
   };
-  if (JSON.stringify(report) !== JSON.stringify(expected)) {
+  const { search, ...coreReport } = report || {};
+  if (
+    !search?.exactPresetVisible
+    || !search.combined
+    || search.keyboardSelection !== "libretro-slang:crt/crt-royale.slangp"
+    || !(search.refinedMatches > 0)
+    || !(search.refinedMatches < search.initialMatches)
+  ) {
+    throw new Error(`Popup search audit mismatch: ${JSON.stringify(search, null, 2)}`);
+  }
+  if (JSON.stringify(coreReport) !== JSON.stringify(expected)) {
     throw new Error(`Popup audit mismatch: ${JSON.stringify({ expected, actual: report }, null, 2)}`);
   }
   process.stdout.write(`${JSON.stringify({ extensionId, ...report }, null, 2)}\n`);

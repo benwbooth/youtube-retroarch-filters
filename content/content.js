@@ -10,6 +10,14 @@
   const CATALOG = globalThis.RetroTubePresetCatalog;
   const RETROARCH = globalThis.RetroTubeRetroArch;
   const INPUT_HEIGHTS = new Set([0, 224, 240, 480]);
+  const OUTPUT_HEIGHTS = new Set([0, 720, 1080]);
+  const ASPECT_RATIOS = Object.freeze({
+    source: 0,
+    "4:3": 4 / 3,
+    "16:9": 16 / 9,
+    "8:7": 8 / 7,
+    "1:1": 1,
+  });
   const IDENTITY_MATRIX = new Float32Array([
     1, 0, 0, 0,
     0, 1, 0, 0,
@@ -24,6 +32,11 @@
     intensity: 70,
     pixelSize: 3,
     inputHeight: 240,
+    outputHeight: 720,
+    showFps: false,
+    showPerformance: false,
+    aspectRatio: "source",
+    apertureWarp: 0,
     shaderParameters: {},
   });
 
@@ -38,6 +51,8 @@
     const intensity = Number(input.intensity);
     const pixelSize = Number(input.pixelSize);
     const inputHeight = Number(input.inputHeight);
+    const outputHeight = Number(input.outputHeight);
+    const apertureWarp = Number(input.apertureWarp);
     const shaderParameters = Object.create(null);
 
     if (input.shaderParameters && typeof input.shaderParameters === "object") {
@@ -59,6 +74,17 @@
         ? clamp(Math.round(pixelSize), 1, 8)
         : DEFAULT_SETTINGS.pixelSize,
       inputHeight: INPUT_HEIGHTS.has(inputHeight) ? inputHeight : DEFAULT_SETTINGS.inputHeight,
+      outputHeight: OUTPUT_HEIGHTS.has(outputHeight) ? outputHeight : DEFAULT_SETTINGS.outputHeight,
+      showFps: typeof input.showFps === "boolean" ? input.showFps : DEFAULT_SETTINGS.showFps,
+      showPerformance: typeof input.showPerformance === "boolean"
+        ? input.showPerformance
+        : DEFAULT_SETTINGS.showPerformance,
+      aspectRatio: Object.hasOwn(ASPECT_RATIOS, input.aspectRatio)
+        ? input.aspectRatio
+        : DEFAULT_SETTINGS.aspectRatio,
+      apertureWarp: Number.isFinite(apertureWarp)
+        ? clamp(apertureWarp, 0, 100)
+        : DEFAULT_SETTINGS.apertureWarp,
       shaderParameters,
     };
   }
@@ -171,6 +197,7 @@
         ? gl.getExtension("EXT_color_buffer_float")
         : gl.getExtension("WEBGL_color_buffer_float");
       this.floatLinearExtension = this.isWebGL2 || gl.getExtension("OES_texture_float_linear");
+      this.validated = false;
       if (["slangp", "cgp"].includes(definition.format) && !this.isWebGL2) {
         throw new Error(`${definition.format === "slangp" ? "Slang" : "Cg"} presets require WebGL 2`);
       }
@@ -432,39 +459,80 @@
         } else {
           this.gl.uniform1f(uniform.location, value);
         }
-        const error = this.gl.getError();
-        if (error !== this.gl.NO_ERROR) {
-          throw new Error(`Pass ${pass.index + 1} could not bind parameter ${name} (uniform type ${uniform.type}, WebGL error ${error})`);
-        }
       }
     }
 
     findUniform(pass, name) {
+      return this.findUniforms(pass, name)[0] || null;
+    }
+
+    findUniforms(pass, name) {
+      pass.uniformLookup ||= new Map();
+      if (pass.uniformLookup.has(name)) {
+        return pass.uniformLookup.get(name);
+      }
+      const cache = (uniforms) => {
+        const resolved = [...new Set(uniforms)];
+        pass.uniformLookup.set(name, resolved);
+        return resolved;
+      };
       const exact = pass.uniforms.get(name)
         || pass.uniforms.get(`params.${name}`)
         || pass.uniforms.get(`global.${name}`);
-      if (exact) return exact;
+      if (exact) return cache([exact]);
       const normalizeUniformName = (value) => value
         .replace(/^RETROTUBE_FIELD_\d+_/i, "")
         .replace(/^_+/, "")
         .replace(/[^A-Za-z0-9]/g, "")
         .toLowerCase();
       const expected = normalizeUniformName(name);
-      for (const [uniformName, uniform] of pass.uniforms) {
+      pass.normalizedUniformFields ||= [...pass.uniforms].map(([uniformName, uniform]) => {
         const [instance, leafName] = uniformName.split(/\.(?=[^.]+$)/);
-        const leaf = normalizeUniformName(leafName || instance);
-        if (leaf === "texture" && normalizeUniformName(instance).includes(expected)) {
-          return uniform;
+        return {
+          instance: normalizeUniformName(instance),
+          leaf: normalizeUniformName(leafName || instance),
+          uniform,
+        };
+      });
+      const fields = pass.normalizedUniformFields;
+      const sizeOwner = name.endsWith("Size")
+        ? normalizeUniformName(name.slice(0, -"Size".length))
+        : "";
+      if (sizeOwner && !["input", "output", "source", "texture", "original"].includes(sizeOwner)) {
+        const ownedSizes = fields
+          .filter(({ instance, leaf }) => (
+            instance.includes(sizeOwner)
+            && ["videosize", "texturesize", "outputsize"].includes(leaf.replace(/\d+$/, ""))
+          ))
+          .map(({ uniform }) => uniform);
+        if (ownedSizes.length) return cache(ownedSizes);
+      }
+      const matches = [];
+      for (const { instance, leaf, uniform } of fields) {
+        if (leaf.replace(/\d+$/, "") === "texture" && instance.includes(expected)) {
+          matches.push(uniform);
         }
       }
-      for (const [uniformName, uniform] of pass.uniforms) {
-        const leaf = normalizeUniformName(uniformName.split(".").at(-1));
-        if (leaf === expected || leaf.replace(/\d+$/, "") === expected) return uniform;
+      if (matches.length) return cache(matches);
+      const leafMatches = [];
+      for (const { instance, leaf, uniform } of fields) {
+        if (leaf === expected || leaf.replace(/\d+$/, "") === expected) {
+          leafMatches.push({ instance, uniform });
+        }
       }
-      return null;
+      if (["videosize", "texturesize", "outputsize"].includes(expected)) {
+        const primaryInputs = leafMatches.filter(({ instance }) => /(?:vertex|fragment)in\d*$/.test(instance));
+        if (primaryInputs.length) {
+          return cache(primaryInputs.map(({ uniform }) => uniform));
+        }
+      }
+      return cache(leafMatches.map(({ uniform }) => uniform));
     }
 
     checkError(pass, phase) {
+      if (this.validated) {
+        return;
+      }
       const error = this.gl.getError();
       if (error !== this.gl.NO_ERROR) {
         let details = "";
@@ -496,15 +564,17 @@
     }
 
     setSize(pass, name, resource) {
-      const uniform = this.findUniform(pass, name);
-      if (!uniform) {
+      const uniforms = this.findUniforms(pass, name);
+      if (!uniforms.length) {
         return;
       }
       const { width, height } = resource;
-      if (uniform.type === this.gl.FLOAT_VEC4) {
-        this.gl.uniform4f(uniform.location, width, height, 1 / width, 1 / height);
-      } else {
-        this.gl.uniform2f(uniform.location, width, height);
+      for (const uniform of uniforms) {
+        if (uniform.type === this.gl.FLOAT_VEC4) {
+          this.gl.uniform4f(uniform.location, width, height, 1 / width, 1 / height);
+        } else {
+          this.gl.uniform2f(uniform.location, width, height);
+        }
       }
     }
 
@@ -546,8 +616,8 @@
     }
 
     bindSampler(pass, name, resource, textureUnit, sampling = null) {
-      const uniform = this.findUniform(pass, name);
-      if (!uniform || !resource) {
+      const uniforms = this.findUniforms(pass, name);
+      if (!uniforms.length || !resource) {
         return textureUnit;
       }
       if (textureUnit >= this.maxTextureUnits) {
@@ -558,7 +628,9 @@
       gl.activeTexture(gl.TEXTURE0 + textureUnit);
       gl.bindTexture(gl.TEXTURE_2D, resource.texture);
       this.textureParameters(pass, resource, sampling);
-      gl.uniform1i(uniform.location, textureUnit);
+      for (const uniform of uniforms) {
+        gl.uniform1i(uniform.location, textureUnit);
+      }
       this.setSize(pass, `${name}Size`, resource);
       return textureUnit + 1;
     }
@@ -701,14 +773,21 @@
       }
     }
 
-    render({ source, viewport, frameCount, parameterValues }) {
+    render({
+      source,
+      viewport,
+      frameCount,
+      parameterValues,
+      presentToTarget = false,
+    }) {
       const gl = this.gl;
       const outputs = [];
       const aliases = new Map();
       const lastPass = this.passes.length - 1;
       const captureLastPass = this.definition.feedbackPasses.includes(lastPass);
+      const targetLastPass = captureLastPass || presentToTarget;
       let sizingSource = source;
-      const targetCount = this.passes.length - (captureLastPass ? 0 : 1);
+      const targetCount = this.passes.length - (targetLastPass ? 0 : 1);
       for (let index = 0; index < targetCount; index += 1) {
         const pass = this.passes[index];
         const size = this.targetSize(pass, sizingSource, viewport, index === lastPass);
@@ -720,7 +799,7 @@
         const current = index === 0 ? source : outputs[index - 1];
         const isLast = index === this.passes.length - 1;
         const size = this.targetSize(pass, current, viewport, isLast);
-        const drawToTarget = !isLast || captureLastPass;
+        const drawToTarget = !isLast || targetLastPass;
 
         if (drawToTarget) {
           const target = this.ensureTarget(index, size.width, size.height, pass);
@@ -864,7 +943,7 @@
             aliases.set(pass.alias, outputs[index]);
           }
         }
-        if (isLast && captureLastPass) {
+        if (isLast && captureLastPass && !presentToTarget) {
           gl.bindFramebuffer(gl.READ_FRAMEBUFFER, outputs[index].framebuffer);
           gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, null);
           gl.blitFramebuffer(
@@ -878,6 +957,8 @@
 
       this.captureHistory(source);
       this.captureFeedback(outputs, viewport);
+      this.validated = true;
+      return presentToTarget ? outputs[lastPass] : null;
     }
   }
 
@@ -886,6 +967,7 @@
       this.settings = { ...DEFAULT_SETTINGS };
       this.video = null;
       this.canvas = null;
+      this.fpsOverlay = null;
       this.gl = null;
       this.vertexBuffer = null;
       this.sourceTexture = null;
@@ -893,6 +975,9 @@
       this.sourceContext = this.sourceCanvas.getContext("2d", { alpha: false });
       this.builtinProgram = null;
       this.builtinLocations = null;
+      this.presentationProgram = null;
+      this.presentationLocations = null;
+      this.presentationTarget = null;
       this.retroPipeline = null;
       this.retroDefinition = null;
       this.pipelineLoadToken = 0;
@@ -900,7 +985,14 @@
       this.mutationObserver = null;
       this.frameRequest = null;
       this.frameRequestKind = null;
+      this.lastDecodedFrame = -1;
       this.frameCount = 0;
+      this.fpsTimer = null;
+      this.fpsSampleTime = 0;
+      this.fpsSampleFrameCount = 0;
+      this.cpuSampleMilliseconds = 0;
+      this.gpuTimer = null;
+      this.gpuFrameMilliseconds = null;
       this.running = false;
       this.status = "waiting";
       this.errorMessage = "";
@@ -953,6 +1045,12 @@
       this.canvas.hidden = true;
       this.canvas.setAttribute("aria-hidden", "true");
       video.parentElement?.append(this.canvas);
+      this.fpsOverlay = document.createElement("div");
+      this.fpsOverlay.className = "retrotube-fps";
+      this.fpsOverlay.hidden = true;
+      this.fpsOverlay.setAttribute("aria-hidden", "true");
+      this.fpsOverlay.textContent = "0 FPS";
+      video.parentElement?.append(this.fpsOverlay);
 
       if (!this.canvas.isConnected) {
         this.fail("Could not attach to the YouTube player");
@@ -961,11 +1059,17 @@
 
       this.resizeObserver = new ResizeObserver(() => this.resize());
       this.resizeObserver.observe(video);
-      this.bindVideoEvent("loadeddata", () => this.render(performance.now()));
+      this.bindVideoEvent("loadeddata", () => {
+        this.render(performance.now());
+        this.startLoop();
+      });
       this.bindVideoEvent("seeked", () => this.render(performance.now()));
       this.bindVideoEvent("resize", () => this.resize());
       this.bindVideoEvent("play", () => this.startLoop());
-      this.bindVideoEvent("emptied", () => this.showOriginal("waiting"));
+      this.bindVideoEvent("emptied", () => {
+        this.stopLoop();
+        this.showOriginal("waiting");
+      });
 
       try {
         this.initializeWebGL();
@@ -1010,6 +1114,17 @@
       ]), gl.STATIC_DRAW);
 
       const isWebGL2 = /^WebGL 2\b/.test(gl.getParameter(gl.VERSION));
+      const gpuTimerExtension = gl.getExtension(
+        isWebGL2 ? "EXT_disjoint_timer_query_webgl2" : "EXT_disjoint_timer_query",
+      );
+      this.gpuTimer = gpuTimerExtension
+        ? {
+            extension: gpuTimerExtension,
+            isWebGL2,
+            active: null,
+            pending: null,
+          }
+        : null;
       this.builtinProgram = createProgram(
         gl,
         isWebGL2 ? SHADERS.VERTEX_SOURCE_WEBGL2 : SHADERS.VERTEX_SOURCE,
@@ -1025,6 +1140,20 @@
         pixelSize: gl.getUniformLocation(this.builtinProgram, "u_pixel_size"),
         time: gl.getUniformLocation(this.builtinProgram, "u_time"),
         preset: gl.getUniformLocation(this.builtinProgram, "u_preset"),
+      };
+      this.presentationProgram = createProgram(
+        gl,
+        isWebGL2 ? SHADERS.VERTEX_SOURCE_WEBGL2 : SHADERS.VERTEX_SOURCE,
+        isWebGL2
+          ? SHADERS.PRESENT_FRAGMENT_SOURCE_WEBGL2
+          : SHADERS.PRESENT_FRAGMENT_SOURCE,
+        "Aperture warp",
+      );
+      this.presentationLocations = {
+        position: gl.getAttribLocation(this.presentationProgram, "a_position"),
+        frame: gl.getUniformLocation(this.presentationProgram, "u_frame"),
+        outputSize: gl.getUniformLocation(this.presentationProgram, "u_output_size"),
+        warp: gl.getUniformLocation(this.presentationProgram, "u_aperture_warp"),
       };
 
       this.sourceTexture = gl.createTexture();
@@ -1050,9 +1179,19 @@
 
       const cssWidth = Math.max(1, this.video.offsetWidth);
       const cssHeight = Math.max(1, this.video.offsetHeight);
-      const baseScale = Math.min(window.devicePixelRatio || 1, 2);
-      const sizeLimit = Math.min(1, 3840 / (cssWidth * baseScale), 2160 / (cssHeight * baseScale));
-      const renderScale = baseScale * sizeLimit;
+      const isRetroArch = Boolean(CATALOG.getRetroArch(this.settings.preset));
+      let renderScale;
+      if (isRetroArch && this.settings.outputHeight > 0) {
+        renderScale = Math.min(1, this.settings.outputHeight / cssHeight);
+      } else {
+        const baseScale = Math.min(window.devicePixelRatio || 1, 2);
+        const sizeLimit = Math.min(
+          1,
+          3840 / (cssWidth * baseScale),
+          2160 / (cssHeight * baseScale),
+        );
+        renderScale = baseScale * sizeLimit;
+      }
       const width = Math.max(1, Math.round(cssWidth * renderScale));
       const height = Math.max(1, Math.round(cssHeight * renderScale));
 
@@ -1060,6 +1199,10 @@
       this.canvas.style.top = `${this.video.offsetTop}px`;
       this.canvas.style.width = `${cssWidth}px`;
       this.canvas.style.height = `${cssHeight}px`;
+      if (this.fpsOverlay) {
+        this.fpsOverlay.style.left = `${this.video.offsetLeft + cssWidth - 10}px`;
+        this.fpsOverlay.style.top = `${this.video.offsetTop + 10}px`;
+      }
 
       if (this.canvas.width !== width || this.canvas.height !== height) {
         this.canvas.width = width;
@@ -1115,7 +1258,7 @@
         this.pipelineLoadToken += 1;
       }
 
-      this.render(performance.now());
+      this.resize();
       if (this.status !== "error") {
         this.startLoop();
       }
@@ -1154,9 +1297,14 @@
     viewport(sourceWidth, sourceHeight) {
       const canvasWidth = this.canvas.width;
       const canvasHeight = this.canvas.height;
-      const fitScale = Math.min(canvasWidth / sourceWidth, canvasHeight / sourceHeight);
-      const width = Math.max(1, Math.round(sourceWidth * fitScale));
-      const height = Math.max(1, Math.round(sourceHeight * fitScale));
+      const aspectRatio = ASPECT_RATIOS[this.settings.aspectRatio]
+        || sourceWidth / sourceHeight;
+      let width = canvasWidth;
+      let height = Math.max(1, Math.round(width / aspectRatio));
+      if (height > canvasHeight) {
+        height = canvasHeight;
+        width = Math.max(1, Math.round(height * aspectRatio));
+      }
       return {
         left: Math.floor((canvasWidth - width) / 2),
         bottom: Math.floor((canvasHeight - height) / 2),
@@ -1165,24 +1313,74 @@
       };
     }
 
-    bindBuiltinGeometry() {
+    bindFullscreenGeometry(position) {
       const gl = this.gl;
       const maxAttributes = gl.getParameter(gl.MAX_VERTEX_ATTRIBS);
       for (let index = 0; index < maxAttributes; index += 1) {
         gl.disableVertexAttribArray(index);
       }
       gl.bindBuffer(gl.ARRAY_BUFFER, this.vertexBuffer);
-      gl.enableVertexAttribArray(this.builtinLocations.position);
-      gl.vertexAttribPointer(this.builtinLocations.position, 2, gl.FLOAT, false, 32, 0);
+      gl.enableVertexAttribArray(position);
+      gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 32, 0);
     }
 
-    renderBuiltin(source, viewport, now) {
+    ensurePresentationTarget(width, height) {
+      const current = this.presentationTarget;
+      if (current?.width === width && current?.height === height) {
+        return current;
+      }
       const gl = this.gl;
-      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      if (current) {
+        gl.deleteFramebuffer(current.framebuffer);
+        gl.deleteTexture(current.texture);
+      }
+      const texture = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texImage2D(
+        gl.TEXTURE_2D,
+        0,
+        gl.RGBA,
+        width,
+        height,
+        0,
+        gl.RGBA,
+        gl.UNSIGNED_BYTE,
+        null,
+      );
+      const framebuffer = gl.createFramebuffer();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
+      gl.framebufferTexture2D(
+        gl.FRAMEBUFFER,
+        gl.COLOR_ATTACHMENT0,
+        gl.TEXTURE_2D,
+        texture,
+        0,
+      );
+      if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) {
+        gl.deleteFramebuffer(framebuffer);
+        gl.deleteTexture(texture);
+        throw new Error("Could not create aperture-warp render target");
+      }
+      this.presentationTarget = {
+        framebuffer,
+        texture,
+        width,
+        height,
+      };
+      return this.presentationTarget;
+    }
+
+    renderBuiltin(source, viewport, now, framebuffer = null) {
+      const gl = this.gl;
+      gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.viewport(viewport.left, viewport.bottom, viewport.width, viewport.height);
       gl.useProgram(this.builtinProgram);
-      this.bindBuiltinGeometry();
+      this.bindFullscreenGeometry(this.builtinLocations.position);
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, source.texture);
       gl.uniform1i(this.builtinLocations.video, 0);
@@ -1193,6 +1391,112 @@
       gl.uniform1f(this.builtinLocations.time, now / 1000);
       gl.uniform1i(this.builtinLocations.preset, SHADERS.PRESET_IDS[this.settings.preset]);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
+    }
+
+    renderPresentation(frame, viewport) {
+      const gl = this.gl;
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.viewport(0, 0, this.canvas.width, this.canvas.height);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.viewport(viewport.left, viewport.bottom, viewport.width, viewport.height);
+      gl.useProgram(this.presentationProgram);
+      this.bindFullscreenGeometry(this.presentationLocations.position);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, frame.texture);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.uniform1i(this.presentationLocations.frame, 0);
+      gl.uniform2f(
+        this.presentationLocations.outputSize,
+        viewport.width,
+        viewport.height,
+      );
+      gl.uniform1f(
+        this.presentationLocations.warp,
+        this.settings.apertureWarp * 0.0018,
+      );
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+    }
+
+    pollGpuTimer() {
+      const timer = this.gpuTimer;
+      if (!timer?.pending) {
+        return;
+      }
+      try {
+        const available = timer.isWebGL2
+          ? this.gl.getQueryParameter(timer.pending, this.gl.QUERY_RESULT_AVAILABLE)
+          : timer.extension.getQueryObjectEXT(
+              timer.pending,
+              timer.extension.QUERY_RESULT_AVAILABLE_EXT,
+            );
+        if (!available) {
+          return;
+        }
+        const disjoint = this.gl.getParameter(timer.extension.GPU_DISJOINT_EXT);
+        const nanoseconds = timer.isWebGL2
+          ? this.gl.getQueryParameter(timer.pending, this.gl.QUERY_RESULT)
+          : timer.extension.getQueryObjectEXT(
+              timer.pending,
+              timer.extension.QUERY_RESULT_EXT,
+            );
+        if (!disjoint && Number.isFinite(nanoseconds)) {
+          this.gpuFrameMilliseconds = nanoseconds / 1_000_000;
+        }
+        if (timer.isWebGL2) {
+          this.gl.deleteQuery(timer.pending);
+        } else {
+          timer.extension.deleteQueryEXT(timer.pending);
+        }
+        timer.pending = null;
+      } catch {
+        this.gpuTimer = null;
+        this.gpuFrameMilliseconds = null;
+      }
+    }
+
+    beginGpuTimer() {
+      this.pollGpuTimer();
+      const timer = this.gpuTimer;
+      if (!this.settings.showPerformance || !timer || timer.pending || timer.active) {
+        return null;
+      }
+      try {
+        const query = timer.isWebGL2
+          ? this.gl.createQuery()
+          : timer.extension.createQueryEXT();
+        if (timer.isWebGL2) {
+          this.gl.beginQuery(timer.extension.TIME_ELAPSED_EXT, query);
+        } else {
+          timer.extension.beginQueryEXT(timer.extension.TIME_ELAPSED_EXT, query);
+        }
+        timer.active = query;
+        return query;
+      } catch {
+        this.gpuTimer = null;
+        return null;
+      }
+    }
+
+    endGpuTimer(query) {
+      const timer = this.gpuTimer;
+      if (!query || !timer || timer.active !== query) {
+        return;
+      }
+      try {
+        if (timer.isWebGL2) {
+          this.gl.endQuery(timer.extension.TIME_ELAPSED_EXT);
+        } else {
+          timer.extension.endQueryEXT(timer.extension.TIME_ELAPSED_EXT);
+        }
+        timer.active = null;
+        timer.pending = query;
+      } catch {
+        this.gpuTimer = null;
+        this.gpuFrameMilliseconds = null;
+      }
     }
 
     render(now) {
@@ -1209,38 +1513,124 @@
         return;
       }
 
+      const cpuStarted = this.settings.showPerformance ? performance.now() : 0;
+      let gpuQuery = null;
       try {
+        gpuQuery = this.beginGpuTimer();
         const prepared = this.prepareSource();
         const source = this.uploadSource(prepared);
         const viewport = this.viewport(nativeWidth, nativeHeight);
+        const warpEnabled = this.settings.apertureWarp > 0;
+        let filteredFrame = null;
 
         if (CATALOG.isBuiltin(this.settings.preset)) {
-          this.renderBuiltin(source, viewport, now);
+          if (warpEnabled) {
+            filteredFrame = this.ensurePresentationTarget(viewport.width, viewport.height);
+            this.renderBuiltin(
+              source,
+              {
+                left: 0,
+                bottom: 0,
+                width: viewport.width,
+                height: viewport.height,
+              },
+              now,
+              filteredFrame.framebuffer,
+            );
+          } else {
+            this.renderBuiltin(source, viewport, now);
+          }
         } else {
-          this.retroPipeline.render({
+          filteredFrame = this.retroPipeline.render({
             source,
             viewport,
             frameCount: this.frameCount,
             parameterValues: this.settings.shaderParameters,
+            presentToTarget: warpEnabled,
           });
         }
+        if (warpEnabled) {
+          this.renderPresentation(filteredFrame, viewport);
+        }
+        this.endGpuTimer(gpuQuery);
+        gpuQuery = null;
 
         const glError = this.gl.getError();
         if (glError !== this.gl.NO_ERROR) {
           throw new Error(`WebGL rendering error ${glError}`);
         }
       } catch (error) {
+        this.endGpuTimer(gpuQuery);
         this.fail(error.name === "SecurityError"
           ? "This video blocks shader access"
           : error.message);
         return;
       }
 
+      if (this.settings.showPerformance) {
+        this.cpuSampleMilliseconds += performance.now() - cpuStarted;
+      }
       this.frameCount = (this.frameCount + 1) & 0x7fffffff;
       this.canvas.hidden = false;
       this.video.classList.add("retrotube-source-hidden");
+      this.updateFps(now);
       this.status = "active";
       this.errorMessage = "";
+    }
+
+    updateFps(now) {
+      if (!this.fpsOverlay) {
+        return;
+      }
+      if (!this.settings.showFps && !this.settings.showPerformance) {
+        this.stopFpsCounter();
+        return;
+      }
+
+      if (this.fpsTimer === null) {
+        this.fpsSampleTime = now;
+        this.fpsSampleFrameCount = this.frameCount;
+        this.cpuSampleMilliseconds = 0;
+        this.fpsOverlay.textContent = [
+          this.settings.showFps ? "0 FPS" : "",
+          this.settings.showPerformance ? "CPU 0% · GPU —" : "",
+        ].filter(Boolean).join("\n");
+        this.fpsTimer = setInterval(() => {
+          const sampleTime = performance.now();
+          const elapsed = sampleTime - this.fpsSampleTime;
+          const renderedFrames = Math.max(0, this.frameCount - this.fpsSampleFrameCount);
+          const fps = elapsed > 0 ? renderedFrames * 1000 / elapsed : 0;
+          const cpuLoad = elapsed > 0
+            ? clamp(this.cpuSampleMilliseconds * 100 / elapsed, 0, 999)
+            : 0;
+          const gpuLoad = this.gpuFrameMilliseconds === null
+            ? null
+            : clamp(this.gpuFrameMilliseconds * fps / 10, 0, 999);
+          this.fpsOverlay.textContent = [
+            this.settings.showFps ? `${fps.toFixed(fps < 10 ? 1 : 0)} FPS` : "",
+            this.settings.showPerformance
+              ? `CPU ${cpuLoad.toFixed(0)}% · GPU ${gpuLoad === null ? "—" : `${gpuLoad.toFixed(0)}%`}`
+              : "",
+          ].filter(Boolean).join("\n");
+          this.fpsSampleTime = sampleTime;
+          this.fpsSampleFrameCount = this.frameCount;
+          this.cpuSampleMilliseconds = 0;
+        }, 500);
+      }
+      this.fpsOverlay.hidden = false;
+    }
+
+    stopFpsCounter() {
+      if (this.fpsTimer !== null) {
+        clearInterval(this.fpsTimer);
+        this.fpsTimer = null;
+      }
+      if (this.fpsOverlay) {
+        this.fpsOverlay.hidden = true;
+      }
+      this.fpsSampleTime = 0;
+      this.fpsSampleFrameCount = this.frameCount;
+      this.cpuSampleMilliseconds = 0;
     }
 
     startLoop() {
@@ -1249,31 +1639,28 @@
       }
 
       this.running = true;
-      if (typeof this.video.requestVideoFrameCallback === "function") {
-        this.frameRequestKind = "video";
-        const onFrame = (now) => {
-          if (!this.running || !this.video) {
-            return;
-          }
+      this.frameRequestKind = "animation";
+      this.lastDecodedFrame = -1;
+      const onFrame = (now) => {
+        if (!this.running || !this.video) {
+          return;
+        }
+        const quality = this.video.getVideoPlaybackQuality?.();
+        const decodedFrame = Number.isFinite(quality?.totalVideoFrames)
+          ? quality.totalVideoFrames
+          : null;
+        const frameKey = decodedFrame > 0
+          ? `decoded:${decodedFrame}`
+          : `time:${Math.floor(this.video.currentTime * 60)}`;
+        if (frameKey !== this.lastDecodedFrame) {
+          this.lastDecodedFrame = frameKey;
           this.render(now);
-          if (this.running && this.video) {
-            this.frameRequest = this.video.requestVideoFrameCallback(onFrame);
-          }
-        };
-        this.frameRequest = this.video.requestVideoFrameCallback(onFrame);
-      } else {
-        this.frameRequestKind = "animation";
-        const onFrame = (now) => {
-          if (!this.running) {
-            return;
-          }
-          this.render(now);
-          if (this.running) {
-            this.frameRequest = requestAnimationFrame(onFrame);
-          }
-        };
-        this.frameRequest = requestAnimationFrame(onFrame);
-      }
+        }
+        if (this.running) {
+          this.frameRequest = requestAnimationFrame(onFrame);
+        }
+      };
+      this.frameRequest = requestAnimationFrame(onFrame);
     }
 
     stopLoop() {
@@ -1289,6 +1676,7 @@
       }
       this.frameRequest = null;
       this.frameRequestKind = null;
+      this.lastDecodedFrame = -1;
     }
 
     showOriginal(status = "waiting") {
@@ -1298,6 +1686,7 @@
       if (this.canvas) {
         this.canvas.hidden = true;
       }
+      this.stopFpsCounter();
       this.status = status;
     }
 
@@ -1323,14 +1712,24 @@
       this.retroPipeline?.destroy();
       this.retroPipeline = null;
       this.retroDefinition = null;
+      if (this.presentationTarget) {
+        this.gl?.deleteFramebuffer(this.presentationTarget.framebuffer);
+        this.gl?.deleteTexture(this.presentationTarget.texture);
+      }
+      this.presentationTarget = null;
+      this.stopFpsCounter();
       this.canvas?.remove();
+      this.fpsOverlay?.remove();
       this.canvas = null;
+      this.fpsOverlay = null;
       this.video = null;
       this.gl = null;
       this.vertexBuffer = null;
       this.sourceTexture = null;
       this.builtinProgram = null;
       this.builtinLocations = null;
+      this.presentationProgram = null;
+      this.presentationLocations = null;
     }
 
     response() {
@@ -1350,6 +1749,7 @@
           : `retroarch-${this.retroDefinition?.format || "glslp"}`,
       };
     }
+
   }
 
   const renderer = new RetroTubeRenderer();

@@ -30,10 +30,63 @@
       </div>
 
       <section class="controls" aria-label="Shader settings">
-        <label class="field" for="preset">
-          <span>Preset</span>
-          <select id="preset"></select>
+        <div class="field">
+          <label class="field-heading" for="preset-search">
+            <span>Preset</span>
+            <output id="search-count" class="search-count"></output>
+          </label>
+          <div id="preset-combo" class="preset-combo">
+            <input
+              id="preset-search"
+              type="search"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-controls="preset-options"
+              aria-expanded="false"
+              placeholder="Search shaders…"
+              autocomplete="off"
+              spellcheck="false"
+            >
+            <button
+              id="preset-toggle"
+              class="preset-toggle"
+              type="button"
+              aria-label="Show shader presets"
+              tabindex="-1"
+            >⌄</button>
+            <div id="preset-options" class="preset-options" role="listbox" hidden></div>
+          </div>
+          <select id="preset" hidden aria-hidden="true" tabindex="-1"></select>
+        </div>
+        <p class="hint">Type to filter by name, format, category, or path. Use ↑/↓ and Enter to choose.</p>
+
+        <label class="check-field" for="show-fps">
+          <span>Show FPS in player</span>
+          <input id="show-fps" type="checkbox">
         </label>
+
+        <label class="check-field" for="show-performance">
+          <span>Show CPU/GPU load</span>
+          <input id="show-performance" type="checkbox">
+        </label>
+
+        <label class="field" for="aspect-ratio">
+          <span>Display aspect ratio</span>
+          <select id="aspect-ratio">
+            <option value="source">Original video</option>
+            <option value="4:3">4:3 — Retro TV</option>
+            <option value="16:9">16:9 — Widescreen</option>
+            <option value="8:7">8:7 — Square pixels</option>
+            <option value="1:1">1:1 — Square</option>
+          </select>
+        </label>
+        <p class="hint">Aspect correction fits the full frame with black bars; it never crops the video.</p>
+
+        <label class="field" for="aperture-warp">
+          <span>Aperture warp <output id="aperture-warp-value">Off</output></span>
+          <input id="aperture-warp" type="range" min="0" max="100" step="1" value="0">
+        </label>
+        <p class="hint">Curves the final picture like a rounded CRT aperture. Zero leaves the preset unchanged.</p>
 
         <div id="builtin-controls" class="control-group">
           <label class="field" for="intensity">
@@ -58,6 +111,15 @@
             </select>
           </label>
           <p class="hint">RetroArch shaders expect a low-resolution emulator frame.</p>
+          <label class="field" for="output-height">
+            <span>Output quality</span>
+            <select id="output-height">
+              <option value="720">720p — Performance</option>
+              <option value="1080">1080p — High quality</option>
+              <option value="0">Native — Maximum quality</option>
+            </select>
+          </label>
+          <p class="hint">Complex presets such as CRT Royale use many GPU passes. Try 720p or a “fast” variant to reduce load.</p>
           <div class="parameter-heading">
             <span>Shader parameters</span>
             <span id="format-badge" class="format-badge">GLSLP</span>

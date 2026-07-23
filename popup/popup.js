@@ -5,18 +5,34 @@ const DEFAULT_SETTINGS = Object.freeze({
   intensity: 70,
   pixelSize: 3,
   inputHeight: 240,
+  outputHeight: 720,
+  showFps: false,
+  showPerformance: false,
+  aspectRatio: "source",
+  apertureWarp: 0,
   shaderParameters: {},
 });
 
 const controls = {
   enabled: document.querySelector("#enabled"),
   version: document.querySelector("#version"),
+  presetCombo: document.querySelector("#preset-combo"),
+  presetSearch: document.querySelector("#preset-search"),
+  presetToggle: document.querySelector("#preset-toggle"),
+  presetOptions: document.querySelector("#preset-options"),
+  searchCount: document.querySelector("#search-count"),
   preset: document.querySelector("#preset"),
   intensity: document.querySelector("#intensity"),
   intensityValue: document.querySelector("#intensity-value"),
   pixelSize: document.querySelector("#pixel-size"),
   pixelSizeValue: document.querySelector("#pixel-size-value"),
   inputHeight: document.querySelector("#input-height"),
+  outputHeight: document.querySelector("#output-height"),
+  showFps: document.querySelector("#show-fps"),
+  showPerformance: document.querySelector("#show-performance"),
+  aspectRatio: document.querySelector("#aspect-ratio"),
+  apertureWarp: document.querySelector("#aperture-warp"),
+  apertureWarpValue: document.querySelector("#aperture-warp-value"),
   builtinControls: document.querySelector("#builtin-controls"),
   retroArchControls: document.querySelector("#retroarch-controls"),
   shaderParameters: document.querySelector("#shader-parameters"),
@@ -28,29 +44,175 @@ const controls = {
 let shaderParameterValues = {};
 let saveTimer;
 let applyRevision = 0;
+let visiblePresetChoices = [];
+let activePresetIndex = -1;
 
 controls.version.textContent = `v${chrome.runtime.getManifest().version}`;
 
-function addPresetOptions() {
-  const builtinGroup = document.createElement("optgroup");
-  builtinGroup.label = "Built-in effects";
-  for (const preset of CATALOG.BUILTIN_PRESETS) {
-    builtinGroup.append(new Option(preset.label, preset.id));
+const FORMAT_LABELS = Object.freeze({ glslp: "GLSLP", slangp: "Slang", cgp: "Cg" });
+const FORMAT_PRIORITY = Object.freeze({ slangp: 0, glslp: 1, cgp: 2 });
+
+const retroArchChoices = CATALOG.RETROARCH_PRESETS.map((preset) => {
+  const format = FORMAT_LABELS[preset.format] || preset.format;
+  const category = preset.category.replace(/^(?:Slang|Cg) \/ /, "");
+  return {
+    ...preset,
+    formatLabel: format,
+    group: `RetroArch ${format} — ${category}`,
+    optionLabel: `${preset.label} · ${format}`,
+    searchText: `${preset.label} ${preset.id} ${preset.path} ${format} ${category}`,
+  };
+}).sort((left, right) => (
+  (FORMAT_PRIORITY[left.format] ?? 99) - (FORMAT_PRIORITY[right.format] ?? 99)
+  || left.label.localeCompare(right.label)
+  || left.id.localeCompare(right.id)
+));
+
+const PRESET_CHOICES = [
+  ...CATALOG.BUILTIN_PRESETS.map((preset) => ({
+    ...preset,
+    group: "Built-in effects",
+    optionLabel: preset.label,
+    searchText: `${preset.label} ${preset.id} built-in`,
+  })),
+  ...retroArchChoices,
+];
+const MAX_COMBO_RESULTS = 100;
+
+function normalizeSearch(value) {
+  return value
+    .normalize("NFKD")
+    .replace(/\p{Diacritic}/gu, "")
+    .toLowerCase()
+    .trim();
+}
+
+function matchingPresets(query) {
+  const normalizedQuery = normalizeSearch(query);
+  const tokens = normalizedQuery.split(/\s+/).filter(Boolean);
+  if (!tokens.length) return PRESET_CHOICES;
+  const labelQuery = tokens
+    .filter((token) => !["slang", "slangp", "glsl", "glslp", "cg", "cgp"].includes(token))
+    .join(" ");
+  return PRESET_CHOICES.filter((preset) => {
+    const haystack = normalizeSearch(preset.searchText);
+    return tokens.every((token) => haystack.includes(token));
+  }).sort((left, right) => {
+    const score = (preset) => {
+      const label = normalizeSearch(preset.label);
+      const format = normalizeSearch(preset.formatLabel || "");
+      if (`${label} ${format}` === normalizedQuery) return 0;
+      if (label === labelQuery) return 1;
+      if (label.startsWith(labelQuery)) return 2;
+      return 3;
+    };
+    return score(left) - score(right)
+      || (FORMAT_PRIORITY[left.format] ?? 99) - (FORMAT_PRIORITY[right.format] ?? 99)
+      || left.label.localeCompare(right.label);
+  });
+}
+
+function populatePresetState() {
+  const groups = new Map();
+  controls.preset.replaceChildren();
+  for (const preset of PRESET_CHOICES) {
+    if (!groups.has(preset.group)) {
+      const group = document.createElement("optgroup");
+      group.label = preset.group;
+      groups.set(preset.group, group);
+    }
+    const option = new Option(preset.optionLabel, preset.id);
+    groups.get(preset.group).append(option);
+  }
+  controls.preset.append(...groups.values());
+}
+
+function setActivePreset(index) {
+  const options = [...controls.presetOptions.querySelectorAll(".preset-option")];
+  if (!options.length) {
+    activePresetIndex = -1;
+    controls.presetSearch.removeAttribute("aria-activedescendant");
+    return;
   }
 
-  const categoryGroups = new Map();
-  for (const preset of CATALOG.RETROARCH_PRESETS) {
-    const format = { glslp: "GLSLP", slangp: "Slang", cgp: "Cg" }[preset.format] || preset.format;
-    const category = preset.category.replace(/^(?:Slang|Cg) \/ /, "");
-    const groupKey = `${format}:${category}`;
-    if (!categoryGroups.has(groupKey)) {
-      const group = document.createElement("optgroup");
-      group.label = `RetroArch ${format} — ${category}`;
-      categoryGroups.set(groupKey, group);
-    }
-    categoryGroups.get(groupKey).append(new Option(preset.label, preset.id));
+  activePresetIndex = Math.max(0, Math.min(index, options.length - 1));
+  options.forEach((option, optionIndex) => {
+    option.dataset.active = String(optionIndex === activePresetIndex);
+  });
+  const activeOption = options[activePresetIndex];
+  controls.presetSearch.setAttribute("aria-activedescendant", activeOption.id);
+  activeOption.scrollIntoView({ block: "nearest" });
+}
+
+function renderPresetOptions(query = "", selectedId = controls.preset.value || DEFAULT_SETTINGS.preset) {
+  const matches = matchingPresets(query);
+  const selected = PRESET_CHOICES.find((preset) => preset.id === selectedId);
+  visiblePresetChoices = matches.slice(0, MAX_COMBO_RESULTS);
+  if (
+    selected
+    && matches.some((preset) => preset.id === selected.id)
+    && !visiblePresetChoices.some((preset) => preset.id === selected.id)
+  ) {
+    visiblePresetChoices = [selected, ...visiblePresetChoices.slice(0, MAX_COMBO_RESULTS - 1)];
   }
-  controls.preset.append(builtinGroup, ...categoryGroups.values());
+
+  controls.presetOptions.replaceChildren();
+  for (const [index, preset] of visiblePresetChoices.entries()) {
+    const option = document.createElement("button");
+    option.type = "button";
+    option.id = `preset-option-${index}`;
+    option.className = "preset-option";
+    option.setAttribute("role", "option");
+    option.setAttribute("aria-selected", String(preset.id === selectedId));
+    option.dataset.preset = preset.id;
+
+    const label = document.createElement("span");
+    label.textContent = preset.optionLabel;
+    const detail = document.createElement("small");
+    detail.textContent = preset.group;
+    option.append(label, detail);
+    option.addEventListener("mousedown", (event) => event.preventDefault());
+    option.addEventListener("click", () => selectPreset(preset.id));
+    controls.presetOptions.append(option);
+  }
+  if (!matches.length) {
+    const empty = document.createElement("div");
+    empty.className = "preset-empty";
+    empty.textContent = "No matching shaders";
+    controls.presetOptions.append(empty);
+  }
+
+  controls.searchCount.value = query
+    ? `${matches.length} match${matches.length === 1 ? "" : "es"}`
+    : `${PRESET_CHOICES.length.toLocaleString()} presets`;
+  const selectedIndex = visiblePresetChoices.findIndex((preset) => preset.id === selectedId);
+  setActivePreset(selectedIndex >= 0 ? selectedIndex : 0);
+}
+
+function openPresetCombo() {
+  controls.presetOptions.hidden = false;
+  controls.presetSearch.setAttribute("aria-expanded", "true");
+}
+
+function closePresetCombo(restoreSelection = false) {
+  controls.presetOptions.hidden = true;
+  controls.presetSearch.setAttribute("aria-expanded", "false");
+  controls.presetSearch.removeAttribute("aria-activedescendant");
+  if (restoreSelection) {
+    const selected = PRESET_CHOICES.find((preset) => preset.id === controls.preset.value);
+    controls.presetSearch.value = selected?.optionLabel || "";
+    renderPresetOptions("", controls.preset.value);
+  }
+}
+
+function selectPreset(presetId) {
+  const selected = PRESET_CHOICES.find((preset) => preset.id === presetId);
+  if (!selected) return;
+  controls.preset.value = selected.id;
+  controls.presetSearch.value = selected.optionLabel;
+  renderPresetOptions("", selected.id);
+  closePresetCombo();
+  controls.preset.dispatchEvent(new Event("change"));
 }
 
 function readControls() {
@@ -60,6 +222,11 @@ function readControls() {
     intensity: Number(controls.intensity.value),
     pixelSize: Number(controls.pixelSize.value),
     inputHeight: Number(controls.inputHeight.value),
+    outputHeight: Number(controls.outputHeight.value),
+    showFps: controls.showFps.checked,
+    showPerformance: controls.showPerformance.checked,
+    aspectRatio: controls.aspectRatio.value,
+    apertureWarp: Number(controls.apertureWarp.value),
     shaderParameters: { ...shaderParameterValues },
   };
 }
@@ -67,9 +234,18 @@ function readControls() {
 function writeControls(settings) {
   controls.enabled.checked = settings.enabled;
   controls.preset.value = settings.preset;
+  const selected = PRESET_CHOICES.find((preset) => preset.id === settings.preset);
+  controls.presetSearch.value = selected?.optionLabel || "";
+  renderPresetOptions("", settings.preset);
+  closePresetCombo();
   controls.intensity.value = settings.intensity;
   controls.pixelSize.value = settings.pixelSize;
   controls.inputHeight.value = String(settings.inputHeight);
+  controls.outputHeight.value = String(settings.outputHeight);
+  controls.showFps.checked = settings.showFps;
+  controls.showPerformance.checked = settings.showPerformance;
+  controls.aspectRatio.value = settings.aspectRatio;
+  controls.apertureWarp.value = String(settings.apertureWarp);
   shaderParameterValues = { ...(settings.shaderParameters || {}) };
   updateOutputs();
   updateMode();
@@ -78,6 +254,9 @@ function writeControls(settings) {
 function updateOutputs() {
   controls.intensityValue.value = `${controls.intensity.value}%`;
   controls.pixelSizeValue.value = `${controls.pixelSize.value}×`;
+  controls.apertureWarpValue.value = Number(controls.apertureWarp.value) === 0
+    ? "Off"
+    : `${controls.apertureWarp.value}%`;
 }
 
 function updateMode() {
@@ -142,6 +321,42 @@ async function getActiveTab() {
   return tab;
 }
 
+function delay(milliseconds) {
+  return new Promise((resolve) => setTimeout(resolve, milliseconds));
+}
+
+function isYouTubeTab(tab) {
+  return /^https:\/\/(?:www|m)\.youtube\.com\//.test(tab?.url || "");
+}
+
+async function sendSettings(tab, settings, recoverMissingRuntime = false) {
+  try {
+    return await chrome.tabs.sendMessage(tab.id, {
+      type: "RETROTUBE_APPLY",
+      settings,
+    });
+  } catch (initialError) {
+    if (!recoverMissingRuntime || !isYouTubeTab(tab)) {
+      throw initialError;
+    }
+
+    setStatus("Refreshing the YouTube shader runtime…", "idle");
+    await chrome.tabs.reload(tab.id);
+    for (let attempt = 0; attempt < 80; attempt += 1) {
+      await delay(125);
+      try {
+        return await chrome.tabs.sendMessage(tab.id, {
+          type: "RETROTUBE_APPLY",
+          settings,
+        });
+      } catch {
+        // The manifest content scripts have not reached document_idle yet.
+      }
+    }
+    throw new Error("The YouTube shader runtime did not reload");
+  }
+}
+
 async function applySettings(settings) {
   const revision = ++applyRevision;
   await chrome.storage.sync.set({ settings });
@@ -153,10 +368,7 @@ async function applySettings(settings) {
   }
 
   try {
-    const response = await chrome.tabs.sendMessage(tab.id, {
-      type: "RETROTUBE_APPLY",
-      settings,
-    });
+    const response = await sendSettings(tab, settings, true);
     if (revision !== applyRevision) {
       return;
     }
@@ -164,8 +376,10 @@ async function applySettings(settings) {
     if (CATALOG.getRetroArch(settings.preset)) {
       renderParameters(response?.parameters || []);
     }
-  } catch {
-    setStatus("Open or reload a YouTube video", "error");
+  } catch (error) {
+    setStatus(isYouTubeTab(tab)
+      ? (error.message || "Reload this YouTube tab")
+      : "Open a YouTube video", "error");
   }
 }
 
@@ -194,7 +408,8 @@ function scheduleSave() {
 }
 
 async function load() {
-  addPresetOptions();
+  populatePresetState();
+  renderPresetOptions();
   const stored = await chrome.storage.sync.get({ settings: DEFAULT_SETTINGS });
   const settings = { ...DEFAULT_SETTINGS, ...stored.settings };
   writeControls(settings);
@@ -212,11 +427,58 @@ async function load() {
       renderParameters(response?.parameters || []);
     }
   } catch {
-    setStatus("Open or reload a YouTube video", "error");
+    setStatus(isYouTubeTab(tab) ? "Reload this YouTube tab" : "Open a YouTube video", "error");
   }
 }
 
 controls.enabled.addEventListener("change", scheduleSave);
+controls.presetSearch.addEventListener("focus", () => {
+  controls.presetSearch.select();
+  renderPresetOptions("", controls.preset.value);
+  openPresetCombo();
+});
+controls.presetSearch.addEventListener("input", () => {
+  renderPresetOptions(controls.presetSearch.value, controls.preset.value);
+  openPresetCombo();
+});
+controls.presetSearch.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+    event.preventDefault();
+    if (controls.presetOptions.hidden) {
+      renderPresetOptions("", controls.preset.value);
+      openPresetCombo();
+    }
+    setActivePreset(activePresetIndex + (event.key === "ArrowDown" ? 1 : -1));
+  } else if (event.key === "Home" && !controls.presetOptions.hidden) {
+    event.preventDefault();
+    setActivePreset(0);
+  } else if (event.key === "End" && !controls.presetOptions.hidden) {
+    event.preventDefault();
+    setActivePreset(visiblePresetChoices.length - 1);
+  } else if (event.key === "Enter" && !controls.presetOptions.hidden && activePresetIndex >= 0) {
+    event.preventDefault();
+    selectPreset(visiblePresetChoices[activePresetIndex]?.id);
+  } else if (event.key === "Escape" && !controls.presetOptions.hidden) {
+    event.preventDefault();
+    closePresetCombo(true);
+  }
+});
+controls.presetToggle.addEventListener("mousedown", (event) => event.preventDefault());
+controls.presetToggle.addEventListener("click", () => {
+  if (controls.presetOptions.hidden) {
+    controls.presetSearch.focus();
+    controls.presetSearch.select();
+    renderPresetOptions("", controls.preset.value);
+    openPresetCombo();
+  } else {
+    closePresetCombo(true);
+  }
+});
+document.addEventListener("mousedown", (event) => {
+  if (!controls.presetCombo.contains(event.target)) {
+    closePresetCombo(true);
+  }
+});
 controls.preset.addEventListener("change", () => {
   updateMode();
   if (CATALOG.getRetroArch(controls.preset.value)) {
@@ -226,6 +488,14 @@ controls.preset.addEventListener("change", () => {
   scheduleSave();
 });
 controls.inputHeight.addEventListener("change", scheduleSave);
+controls.outputHeight.addEventListener("change", scheduleSave);
+controls.showFps.addEventListener("change", scheduleSave);
+controls.showPerformance.addEventListener("change", scheduleSave);
+controls.aspectRatio.addEventListener("change", scheduleSave);
+controls.apertureWarp.addEventListener("input", () => {
+  updateOutputs();
+  scheduleSave();
+});
 controls.intensity.addEventListener("input", () => {
   updateOutputs();
   scheduleSave();
@@ -235,6 +505,7 @@ controls.pixelSize.addEventListener("input", () => {
   scheduleSave();
 });
 controls.reset.addEventListener("click", () => {
+  controls.presetSearch.value = "";
   writeControls(DEFAULT_SETTINGS);
   renderParameters([]);
   applySettings({ ...DEFAULT_SETTINGS, shaderParameters: {} });

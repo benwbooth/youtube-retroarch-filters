@@ -17,7 +17,29 @@
   display: none !important;
 }
 
+.retrotube-fps {
+  position: absolute !important;
+  z-index: 2 !important;
+  display: block !important;
+  min-width: 58px;
+  padding: 5px 7px !important;
+  transform: translateX(-100%);
+  border: 1px solid rgb(255 255 255 / 24%) !important;
+  border-radius: 5px !important;
+  background: rgb(0 0 0 / 72%) !important;
+  color: #fff !important;
+  font: 700 12px/1.15 ui-monospace, "SFMono-Regular", Consolas, monospace !important;
+  letter-spacing: 0.02em !important;
+  pointer-events: none !important;
+  text-align: right !important;
+  text-shadow: 0 1px 2px #000 !important;
+  white-space: pre-line !important;
+}
+
+.retrotube-fps[hidden] {
+  display: none !important;
+}
+
 video.retrotube-source-hidden {
   opacity: 0 !important;
-  visibility: hidden !important;
 }

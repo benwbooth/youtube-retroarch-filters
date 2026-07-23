@@ -1,6 +1,6 @@
 # RetroTube Shaders
 
-RetroTube Shaders is a Chrome/Brave extension that applies real-time WebGL effects to YouTube videos. Version 0.3 bundles the complete official preset catalogs from Libretro's GLSL, Slang, and Cg shader repositories alongside six native effects. The popup displays the installed extension version next to the RetroTube title.
+RetroTube Shaders is a Chrome/Brave extension that applies real-time WebGL effects to YouTube videos. Version 0.3.6 bundles the complete official preset catalogs from Libretro's GLSL, Slang, and Cg shader repositories alongside six native effects. The popup displays the installed extension version next to the RetroTube title.
 
 Everything used at runtime is packaged locally in this Manifest V3 extension. It has no runtime dependencies, remote scripts, or shader downloads.
 
@@ -13,11 +13,13 @@ Everything used at runtime is packaged locally in this Manifest V3 extension. It
 
 That is 3,757 official RetroArch presets in the menu. All 5,065 tracked Slang repository files are bundled; six additional `.slangp` files are shared parameter fragments rather than standalone presets, so they are intentionally not menu entries.
 
-The snapshots and their exact upstream commits are recorded in `presets/*-upstream.json`. CRT Royale is available in both the Slang and Cg groups, together with Mega Bezel, handheld, NTSC/PAL, scaling, interpolation, VHS, border, and procedural collections.
+The popup's preset control is a single searchable combo box that filters incrementally by shader name, format, category, ID, or path. Use the arrow keys and Enter, or click a result, to choose a shader. If an extension update left an already-open YouTube tab without the current renderer, choosing a shader refreshes that tab once and retries automatically.
+
+The snapshots and their exact upstream commits are recorded in `presets/*-upstream.json`. CRT Royale is available in the Slang, GLSL, and Cg groups, together with Mega Bezel, handheld, NTSC/PAL, scaling, interpolation, VHS, border, and procedural collections. Each search result includes its shader format so similarly named variants are unambiguous.
 
 The extension reads the original preset files, resolves inheritance and includes, builds their pass graphs, and exposes `#pragma parameter` controls. Slang is compiled offline through glslang and SPIRV-Cross. Cg is compiled offline with NVIDIA's original `cgc` compiler. Their generated WebGL stages are shipped with the source snapshots; no compilation occurs in the browser.
 
-A virtual 224p, 240p, or 480p source can be selected so shaders receive dimensions resembling an emulator frame instead of an already-upscaled YouTube stream. Settings sync through Chrome, and the unfiltered video is restored immediately when the extension is disabled.
+A virtual 224p, 240p, or 480p source can be selected so shaders receive dimensions resembling an emulator frame instead of an already-upscaled YouTube stream. Multi-pass RetroArch presets render at 720p by default to limit GPU load; the popup also offers 1080p and native-display output. Display-aspect correction supports the source ratio, 4:3, 16:9, 8:7, and 1:1 without cropping. An optional aperture-warp control barrel-curves the final picture without changing the selected preset. Optional upper-right statistics report FPS plus RetroTube's measured CPU and GPU render load. Settings sync through Chrome, and the unfiltered video is restored immediately when the extension is disabled.
 
 ## Install it locally
 
@@ -27,7 +29,7 @@ A virtual 224p, 240p, or 480p source can be selected so shaders receive dimensio
 4. Select this repository folder.
 5. Open or reload a YouTube video, then choose a preset from the extension menu.
 
-The extension only asks for storage access and only injects its renderer on `youtube.com` and `m.youtube.com`.
+The extension asks for storage access plus temporary access to the active tab when its toolbar button is clicked. It only injects its renderer on `youtube.com` and `m.youtube.com`.
 
 ## Development
 
@@ -43,13 +45,15 @@ Useful commands:
 ```sh
 npm run audit:glslp
 npm run audit:glslp-browser
+npm run audit:popup-browser
+npm run audit:youtube-browser
 npm run compile:slang
 npm run audit:slang-browser
 npm run compile:cg
 npm run audit:cg-browser
 ```
 
-The browser audits use `CHROME` to select a Chromium-family executable. For example:
+The browser audits use `CHROME` to select a Chromium-family executable. The YouTube audit runs the unpacked extension on a real watch page and captures original and filtered frames. For example:
 
 ```sh
 CHROME=/etc/profiles/per-user/ben/bin/brave npm run audit:slang-browser -- --angle gl
@@ -74,5 +78,9 @@ The runtime supports up to 64 passes, source/viewport/absolute scaling, preset i
 See [the compatibility notes](docs/glslp-compatibility.md) for details and platform caveats. Browser audit reports are stored under `presets/*-browser-audit.json`.
 
 RetroArch normally receives an emulator's original framebuffer. YouTube supplies a compressed, often already-scaled video, so the same preset can look different here. The virtual-source setting cannot reconstruct detail removed before playback. Protected or cross-origin streams may also refuse WebGL texture access; when that happens, RetroTube reports the problem and restores the original video. Audio is never captured or modified.
+
+Complex presets can be expensive: the Cg CRT Royale NTSC 256px Composite preset runs fourteen passes, while Mega Bezel presets can be heavier still. Start with the 720p output setting or choose a preset whose name includes `fast` if playback drops frames or the GPU fans become noticeable. Native output renders up to the display's pixel density and is intentionally the most demanding option.
+
+The CPU/GPU overlay measures RetroTube's own rendering workload, not whole-system utilization. CPU load is the fraction of one browser main thread spent rendering; GPU load is estimated from WebGL timer queries and displays `—` when the browser or graphics driver does not expose them.
 
 RetroTube Shaders is not affiliated with RetroArch, Libretro, YouTube, or NVIDIA.
