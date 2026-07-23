@@ -94,6 +94,7 @@ test("popup uses one searchable preset combobox and recovers stale YouTube tabs"
   assert.match(script, /choice\.title = preset\.optionLabel/);
   assert.match(script, /recentPresets:\s*\[\]/);
   assert.match(script, /favoritePresets:\s*\[\]/);
+  assert.doesNotMatch(script, /MAX_COMBO_RESULTS|matches\.slice\(/);
   assert.match(script, /presetSearch\.addEventListener\("input"/);
   assert.match(script, /event\.key === "ArrowDown"/);
   assert.match(script, /aria-activedescendant/);

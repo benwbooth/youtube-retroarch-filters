@@ -109,6 +109,11 @@ try {
           badges[format] = badge.textContent;
         }
         const search = document.querySelector("#preset-search");
+        search.value = "";
+        search.dispatchEvent(new Event("input"));
+        const clearedRenderedOptions = document.querySelectorAll(
+          "#preset-options .preset-option",
+        ).length;
         search.value = "crt";
         search.dispatchEvent(new Event("input"));
         const initialMatches = Number.parseInt(
@@ -162,6 +167,7 @@ try {
           search: {
             initialMatches,
             refinedMatches,
+            clearedRenderedOptions,
             exactPresetVisible: filteredOptions.includes("libretro-slang:crt/crt-royale.slangp"),
             combined,
             firstKeyboardSelection,
@@ -202,6 +208,7 @@ try {
     ])
     || search.favoriteFirst !== "libretro-slang:crt/crt-royale.slangp"
     || search.favoritePressed !== "true"
+    || search.clearedRenderedOptions !== expectedTotal
     || !(search.refinedMatches > 0)
     || !(search.refinedMatches < search.initialMatches)
   ) {

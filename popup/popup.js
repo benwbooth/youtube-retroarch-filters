@@ -83,7 +83,6 @@ const PRESET_CHOICES = [
   })),
   ...retroArchChoices,
 ];
-const MAX_COMBO_RESULTS = 100;
 const MAX_FAVORITE_PRESETS = 64;
 
 function normalizeSearch(value) {
@@ -182,15 +181,7 @@ function setActivePreset(index) {
 function renderPresetOptions(query = "", selectedId = controls.preset.value || DEFAULT_SETTINGS.preset) {
   currentPresetQuery = query;
   const matches = matchingPresets(query);
-  const selected = PRESET_CHOICES.find((preset) => preset.id === selectedId);
-  visiblePresetChoices = matches.slice(0, MAX_COMBO_RESULTS);
-  if (
-    selected
-    && matches.some((preset) => preset.id === selected.id)
-    && !visiblePresetChoices.some((preset) => preset.id === selected.id)
-  ) {
-    visiblePresetChoices = [selected, ...visiblePresetChoices.slice(0, MAX_COMBO_RESULTS - 1)];
-  }
+  visiblePresetChoices = matches;
 
   controls.presetOptions.replaceChildren();
   for (const [index, preset] of visiblePresetChoices.entries()) {
