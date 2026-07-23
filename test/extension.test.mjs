@@ -6,6 +6,7 @@ import vm from "node:vm";
 
 const root = new URL("../", import.meta.url);
 const manifest = JSON.parse(await readFile(new URL("manifest.json", root), "utf8"));
+const packageMetadata = JSON.parse(await readFile(new URL("package.json", root), "utf8"));
 const upstream = JSON.parse(await readFile(new URL("presets/glsl-upstream.json", root), "utf8"));
 const slangUpstream = JSON.parse(await readFile(new URL("presets/slang-upstream.json", root), "utf8"));
 const cgUpstream = JSON.parse(await readFile(new URL("presets/cg-upstream.json", root), "utf8"));
@@ -64,7 +65,15 @@ test("popup derives its visible version from the loaded manifest", async () => {
 
   assert.match(markup, /id="version"[^>]*aria-label="Extension version"/);
   assert.match(script, /chrome\.runtime\.getManifest\(\)\.version/);
-  assert.equal(manifest.version, JSON.parse(await text("package.json")).version);
+  assert.equal(manifest.version, packageMetadata.version);
+});
+
+test("project code uses RetroArch-compatible GPLv3-or-later terms", async () => {
+  const license = await text("LICENSE");
+
+  assert.equal(packageMetadata.license, "GPL-3.0-or-later");
+  assert.match(license, /either version 3 of the License, or \(at your option\)\s+any later version/);
+  assert.match(license, /third-party works bundled with the extension/);
 });
 
 test("popup loads and labels all three RetroArch catalogs", async () => {

@@ -21,15 +21,72 @@ The extension reads the original preset files, resolves inheritance and includes
 
 A virtual 224p, 240p, or 480p source can be selected so shaders receive dimensions resembling an emulator frame instead of an already-upscaled YouTube stream. Multi-pass RetroArch presets render at 720p by default to limit GPU load; the popup also offers 1080p and native-display output. Display-aspect correction supports the source ratio, 4:3, 16:9, 8:7, and 1:1 without cropping. Audio timing can be shifted up to two seconds earlier or later in 10 ms steps: earlier settings buffer filtered video for Bluetooth compensation, while later settings delay audio through Web Audio. An optional aperture-warp control barrel-curves the final picture without changing the selected preset. Optional upper-right statistics report FPS plus RetroTube's measured CPU and GPU render load. Settings sync through Chrome, and the unfiltered video is restored immediately when the extension is disabled.
 
-## Install it locally
+## Install manually
 
-1. Open `brave://extensions` in Brave or `chrome://extensions` in Chrome.
-2. Turn on **Developer mode**.
-3. Click **Load unpacked**.
-4. Select this repository folder.
-5. Open or reload a YouTube video, then choose a preset from the extension menu.
+RetroTube Shaders is installed as an unpacked extension. Chrome and Brave
+cannot load the downloaded ZIP directly; extract it first and keep the
+extracted folder somewhere permanent.
 
-The extension asks for storage access plus temporary access to the active tab when its toolbar button is clicked. It only injects its renderer on `youtube.com` and `m.youtube.com`.
+### Download and install
+
+1. Open the
+   [RetroTube Shaders GitHub repository](https://github.com/benwbooth/retrotube-shaders).
+2. Click the green **Code** button, then click **Download ZIP**.
+3. Extract `retrotube-shaders-main.zip`. Do not move or delete the
+   extracted folder after installation.
+4. Open `brave://extensions` in Brave or `chrome://extensions` in Chrome.
+5. Enable **Developer mode** in the upper-right corner.
+6. Click **Load unpacked**.
+7. Select the extracted `retrotube-shaders-main` folder—the folder
+   that directly contains `manifest.json`.
+8. Pin **RetroTube Shaders** from the browser's Extensions menu if you want
+   its CRT icon to remain visible on the toolbar.
+9. Open or reload a YouTube video, click the RetroTube icon, enable the
+   extension, and choose a shader.
+
+If the browser reports that it cannot find or parse the manifest, the wrong
+folder was selected. Choose the inner folder containing `manifest.json`, not
+the ZIP file or its parent directory.
+
+### Update an existing installation
+
+The easiest update method for Git users is to keep the repository in the same
+location:
+
+```sh
+git clone https://github.com/benwbooth/retrotube-shaders.git
+cd retrotube-shaders
+git pull
+```
+
+After downloading an update:
+
+1. Keep the extension at the same filesystem path so its unpacked-extension
+   identity and saved settings remain stable.
+2. Open `brave://extensions` or `chrome://extensions`.
+3. Click the reload button on the **RetroTube Shaders** card.
+4. Reload any already-open YouTube tabs.
+
+When updating without Git, extract the new download and replace the contents
+of the existing extension folder while keeping that folder's path unchanged.
+
+### Troubleshooting
+
+- **The menu says to reload YouTube:** reload the current video tab after
+  reloading or updating the extension.
+- **A shader is active but the picture is black:** reload RetroTube on the
+  extensions page, then reload YouTube. If it persists, select a different
+  preset and report the exact preset name.
+- **Playback is slow or the computer gets loud:** select 720p output or a
+  preset containing `fast`; CRT Royale and Mega Bezel presets can use many GPU
+  passes.
+- **Chrome warns about Developer mode:** this is expected for manually loaded
+  unpacked extensions.
+
+The extension asks for storage access plus temporary access to the active tab
+when its toolbar button is clicked. It only injects its renderer on
+`youtube.com` and `m.youtube.com`. Everything used at runtime is included in
+the downloaded folder.
 
 ## Development
 
@@ -87,3 +144,14 @@ The CPU/GPU overlay measures RetroTube's own rendering workload, not whole-syste
 Large “audio earlier” offsets require a rolling video buffer. RetroTube caps that buffer at 128 MiB and automatically reduces its internal source resolution when necessary; the selected shader still renders at the configured output quality.
 
 RetroTube Shaders is not affiliated with RetroArch, Libretro, YouTube, or NVIDIA.
+
+## License
+
+The original RetroTube Shaders extension code is licensed under the
+[GNU General Public License version 3 or later](LICENSE), matching
+RetroArch's GPLv3-or-later terms.
+
+The bundled Libretro shader snapshots are separately authored works under
+multiple licenses. Their preserved license files, source headers, copyright
+notices, and attribution requirements remain in effect; see
+[the third-party notice](third_party/README.md).
