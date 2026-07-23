@@ -146,6 +146,37 @@ function matchingPresets(query) {
   });
 }
 
+function groupPresetChoices(presets) {
+  const favorites = [];
+  const recent = [];
+  const groups = new Map();
+
+  for (const preset of presets) {
+    if (preset.favorite) {
+      favorites.push(preset);
+    } else if (preset.recentlyUsed) {
+      recent.push(preset);
+    } else {
+      if (!groups.has(preset.group)) {
+        groups.set(preset.group, []);
+      }
+      groups.get(preset.group).push(preset);
+    }
+  }
+
+  return [
+    ...favorites,
+    ...recent,
+    ...[...groups.values()].flat(),
+  ];
+}
+
+function presetSection(preset) {
+  if (preset.favorite) return "Favorites";
+  if (preset.recentlyUsed) return "Recently used";
+  return preset.group;
+}
+
 function populatePresetState() {
   const groups = new Map();
   controls.preset.replaceChildren();
@@ -181,10 +212,21 @@ function setActivePreset(index) {
 function renderPresetOptions(query = "", selectedId = controls.preset.value || DEFAULT_SETTINGS.preset) {
   currentPresetQuery = query;
   const matches = matchingPresets(query);
-  visiblePresetChoices = matches;
+  visiblePresetChoices = groupPresetChoices(matches);
 
   controls.presetOptions.replaceChildren();
+  let currentSection = "";
   for (const [index, preset] of visiblePresetChoices.entries()) {
+    const section = presetSection(preset);
+    if (section !== currentSection) {
+      const heading = document.createElement("div");
+      heading.className = "preset-group";
+      heading.setAttribute("role", "presentation");
+      heading.textContent = section;
+      controls.presetOptions.append(heading);
+      currentSection = section;
+    }
+
     const option = document.createElement("div");
     option.id = `preset-option-${index}`;
     option.className = "preset-option";

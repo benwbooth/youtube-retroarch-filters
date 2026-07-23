@@ -92,12 +92,15 @@ test("popup loads and labels all three RetroArch catalogs", async () => {
 test("popup uses one searchable preset combobox and recovers stale YouTube tabs", async () => {
   const markup = await text("popup/popup.html");
   const script = await text("popup/popup.js");
+  const styles = await text("popup/popup.css");
 
   assert.match(markup, /id="preset-search"[\s\S]*?type="search"[\s\S]*?role="combobox"/);
   assert.match(markup, /id="preset-options"[^>]*role="listbox"/);
   assert.match(markup, /id="preset"[^>]*hidden[^>]*aria-hidden="true"/);
   assert.match(markup, /id="search-count"/);
   assert.match(script, /function matchingPresets\(query\)/);
+  assert.match(script, /function groupPresetChoices\(presets\)/);
+  assert.match(script, /function presetSection\(preset\)/);
   assert.match(script, /function selectPreset\(presetId\)/);
   assert.match(script, /function toggleFavorite\(presetId\)/);
   assert.match(script, /choice\.title = preset\.optionLabel/);
@@ -108,6 +111,7 @@ test("popup uses one searchable preset combobox and recovers stale YouTube tabs"
   assert.match(script, /event\.key === "ArrowDown"/);
   assert.match(script, /aria-activedescendant/);
   assert.match(script, /tokens\.every\(\(token\) => haystack\.includes\(token\)\)/);
+  assert.match(styles, /\.preset-group\s*\{/);
   assert.match(script, /chrome\.tabs\.reload\(tab\.id\)/);
   assert.match(script, /Refreshing the YouTube shader runtime/);
 });

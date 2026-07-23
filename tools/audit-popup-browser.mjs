@@ -114,6 +114,9 @@ try {
         const clearedRenderedOptions = document.querySelectorAll(
           "#preset-options .preset-option",
         ).length;
+        const clearedGroupLabels = [
+          ...document.querySelectorAll("#preset-options .preset-group"),
+        ].map((group) => group.textContent);
         search.value = "crt";
         search.dispatchEvent(new Event("input"));
         const initialMatches = Number.parseInt(
@@ -150,6 +153,7 @@ try {
           .querySelector(\`.preset-option[data-preset="\${chosenPreset}"] .preset-star\`)
           ?.click();
         const firstRememberedPreset = document.querySelector(".preset-option")?.dataset.preset;
+        const firstRememberedGroup = document.querySelector(".preset-group")?.textContent;
         const chosenStar = document.querySelector(
           \`.preset-option[data-preset="\${chosenPreset}"] .preset-star\`,
         );
@@ -168,12 +172,14 @@ try {
             initialMatches,
             refinedMatches,
             clearedRenderedOptions,
+            clearedGroupLabels,
             exactPresetVisible: filteredOptions.includes("libretro-slang:crt/crt-royale.slangp"),
             combined,
             firstKeyboardSelection,
             keyboardSelection: preset.value,
             matchingMruOrder,
             favoriteFirst: firstRememberedPreset,
+            favoriteGroup: firstRememberedGroup,
             favoritePressed: chosenStar?.getAttribute("aria-pressed"),
           },
           audioTiming: {
@@ -207,8 +213,13 @@ try {
       "libretro-slang:crt/crt-royale.slangp",
     ])
     || search.favoriteFirst !== "libretro-slang:crt/crt-royale.slangp"
+    || search.favoriteGroup !== "Favorites"
     || search.favoritePressed !== "true"
     || search.clearedRenderedOptions !== expectedTotal
+    || !search.clearedGroupLabels.includes("Built-in effects")
+    || !search.clearedGroupLabels.some((label) => label.startsWith("RetroArch Slang — "))
+    || !search.clearedGroupLabels.some((label) => label.startsWith("RetroArch GLSLP — "))
+    || !search.clearedGroupLabels.some((label) => label.startsWith("RetroArch Cg — "))
     || !(search.refinedMatches > 0)
     || !(search.refinedMatches < search.initialMatches)
   ) {
