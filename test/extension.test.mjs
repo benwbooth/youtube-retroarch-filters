@@ -98,6 +98,7 @@ test("extension JavaScript parses", () => {
     "content/retroarch.js",
     "content/content.js",
     "shared/presets.js",
+    "shared/koko-bezel-styles.js",
     "popup/popup.js",
     "test/shader-smoke.js",
     "test/renderer-smoke-setup.js",
@@ -119,7 +120,10 @@ test("popup derives its visible version from the loaded manifest", async () => {
   const script = await text("popup/popup.js");
 
   assert.match(markup, /id="version"[^>]*aria-label="Extension version"/);
-  assert.match(script, /chrome\.runtime\.getManifest\(\)\.version/);
+  assert.match(script, /controls\.version\.textContent = `v\$\{loadedManifest\.version\}`/);
+  assert.match(script, new RegExp(`SOURCE_VERSION = "${manifest.version}"`));
+  assert.match(script, /loadedManifest\.version !== SOURCE_VERSION/);
+  assert.match(script, /chrome\.runtime\.reload\(\)/);
   assert.equal(manifest.version, packageMetadata.version);
 });
 
@@ -187,12 +191,22 @@ test("RetroArch performance, timing, aspect-ratio, and player-stat controls are 
   assert.match(markup, /id="aspect-ratio"/);
   assert.match(markup, /value="4:3">4:3 — Retro TV/);
   assert.match(markup, /id="aperture-warp"[^>]*type="range"/);
+  assert.match(markup, /id="bezel-style"/);
+  assert.match(markup, /id="bezel-auto-crop"[^>]*type="checkbox"/);
+  assert.match(markup, /Koko's generated monitor frames/);
+  assert.match(markup, /every 1084S variant/);
+  assert.match(markup, /all bundled handheld overlays/);
   assert.match(popupScript, /outputHeight:\s*Number\(controls\.outputHeight\.value\)/);
   assert.match(popupScript, /showFps:\s*controls\.showFps\.checked/);
   assert.match(popupScript, /showPerformance:\s*controls\.showPerformance\.checked/);
   assert.match(popupScript, /audioTimingMs:\s*Number\(controls\.audioTiming\.value\)/);
   assert.match(popupScript, /aspectRatio:\s*controls\.aspectRatio\.value/);
   assert.match(popupScript, /apertureWarp:\s*Number\(controls\.apertureWarp\.value\)/);
+  assert.match(popupScript, /bezelStyle:\s*controls\.bezelStyle\.value/);
+  assert.match(popupScript, /bezelAutoCrop:\s*controls\.bezelAutoCrop\.checked/);
+  assert.match(popupScript, /function populateBezelStyles\(\)/);
+  assert.match(popupScript, /for \(const style of KOKO\.styles\)/);
+  assert.match(popupScript, /document\.createElement\("optgroup"\)/);
   assert.match(contentScript, /outputHeight:\s*720/);
   assert.match(contentScript, /this\.settings\.outputHeight\s*\/\s*cssHeight/);
   assert.match(contentScript, /EXT_disjoint_timer_query_webgl2/);
@@ -204,24 +218,138 @@ test("RetroArch performance, timing, aspect-ratio, and player-stat controls are 
   assert.match(contentScript, /VIDEO_DELAY_MEMORY_BYTES/);
   assert.match(contentScript, /ASPECT_RATIOS\[this\.settings\.aspectRatio\]/);
   assert.match(contentScript, /apertureWarp:\s*0/);
-  assert.match(contentScript, /presentToTarget:\s*warpEnabled/);
+  assert.match(contentScript, /bezelStyle:\s*"off"/);
+  assert.match(contentScript, /bezelAutoCrop:\s*true/);
+  assert.match(contentScript, /presentToTarget:\s*presentationEnabled/);
   assert.match(contentScript, /renderPresentation\(frame, viewport\)/);
+  assert.match(contentScript, /renderKokoBezelPresentation\(frame, viewport\)/);
   assert.match(contentScript, /this\.settings\.apertureWarp \* 0\.0018/);
+  assert.match(contentScript, /updateBezelCrop\(now\)/);
   assert.match(contentScript, /className\s*=\s*"retrotube-fps"/);
   assert.match(contentScript, /this\.updateFps\(now\)/);
   assert.match(styles, /\.retrotube-fps\s*\{/);
   assert.match(styles, /\.retrotube-fps\[hidden\]/);
 });
 
-test("aperture warp uses an optional GPU presentation pass", async () => {
+test("reflective TV bezel uses Koko-AIO artwork and monitor-channel semantics", async () => {
   const shader = await text("content/shaders.js");
   const contentScript = await text("content/content.js");
+  const bezelCatalog = await text("shared/koko-bezel-styles.js");
 
   assert.match(shader, /uniform float u_aperture_warp;/);
+  assert.match(shader, /uniform vec4 u_content_crop;/);
   assert.match(shader, /dot\(centered, centered\) \* u_aperture_warp/);
-  assert.match(shader, /color \* visible/);
+  assert.match(shader, /uniform sampler2D u_koko_background;/);
+  assert.match(shader, /uniform sampler2D u_koko_monitor;/);
+  assert.match(shader, /KOKO_REFLECTION_PRE_FRAGMENT_SOURCE/);
+  assert.match(shader, /KOKO_REFLECTION_BLUR_FRAGMENT_SOURCE/);
+  assert.match(shader, /KOKO_LOW_FREQUENCY_FRAGMENT_SOURCE/);
+  assert.match(shader, /KOKO_AMBIENT_FRAGMENT_SOURCE/);
+  assert.match(shader, /uniform sampler2D u_low_frequency;/);
+  assert.match(shader, /for \(int y = 0; y < 4; y \+= 1\)/);
+  assert.match(shader, /vec2\( 0\.98078528,\s+0\.19509032\)/);
+  assert.match(shader, /const float skipBorder = 0\.08;/);
+  assert.match(shader, /for \(int index = 0; index < 8; index \+= 1\)/);
+  assert.match(shader, /u_previous_ambient/);
+  assert.match(shader, /u_ambient_steps/);
+  assert.match(shader, /float cabinetLuminance = monitor\.r;/);
+  assert.match(shader, /float cabinetSpecular = monitor\.g \* u_specular_strength;/);
+  assert.match(shader, /u_roughness/);
+  assert.match(shader, /kokoAmbientBezelMask/);
+  assert.match(shader, /kokoLightOverImage/);
+  assert.match(shader, /float artworkAlpha = u_style_mode > 0\.5 \? 1\.0 : background\.a;/);
+  assert.match(shader, /float reflectionStrength = monitor\.b \* artworkAlpha;/);
+  assert.match(shader, /u_background_image_enabled > 0\.5/);
+  assert.match(shader, /float apertureVisible = smoothstep\(/);
+  assert.match(shader, /\* contentVisible\s*\n\s*\* apertureVisible/);
+  assert.match(shader, /vec2 warpInput = centered \/ \(1\.0 \+ u_aperture_warp\)/);
+  assert.doesNotMatch(shader, /warped \*= 0\.90/);
+  assert.match(bezelCatalog, /background_over\.png/);
+  assert.match(bezelCatalog, /background_under\.png/);
+  assert.match(bezelCatalog, /monitor_body_curved\.png/);
+  assert.match(bezelCatalog, /monitor_body_straight\.png/);
+  assert.match(bezelCatalog, /side_shade-helper\.png/);
+  assert.match(bezelCatalog, /overlays\/gamegear\.jpg/);
+  assert.match(bezelCatalog, /overlays\/psp-e1000\.jpg/);
+  assert.match(contentScript, /async ensureKokoBezelTextures\(\)/);
+  assert.match(contentScript, /Koko-AIO low-frequency light source/);
+  assert.match(contentScript, /renderKokoLighting\(frame, viewport, style\)/);
+  assert.match(contentScript, /textures\[style\.asset\]/);
+  assert.match(contentScript, /KOKO_STYLE_MODES\[style\.mode\]/);
+  assert.match(contentScript, /96,\s*\n\s*64,/);
+  assert.match(contentScript, /renderKokoBezelPresentation\(frame, viewport\)/);
+  assert.doesNotMatch(contentScript, /function buildTvMeshes\(/);
+  assert.match(contentScript, /\|\| this\.settings\.bezelStyle !== "off"/);
   assert.match(contentScript, /const targetLastPass = captureLastPass \|\| presentToTarget;/);
   assert.match(contentScript, /return presentToTarget \? outputs\[lastPass\] : null;/);
+});
+
+test("Koko bezel catalog exposes every distinct bundled bezel and overlay style", async () => {
+  const script = await text("shared/koko-bezel-styles.js");
+  const context = vm.createContext({});
+  vm.runInContext(script, context);
+  const catalog = context.RetroTubeKokoBezelStyles;
+  const styles = Array.from(catalog.styles);
+  const ids = styles.map((style) => style.id);
+
+  assert.equal(styles.length, 34);
+  assert.equal(new Set(ids).size, styles.length);
+  assert.deepEqual(
+    [...new Set(styles.map((style) => style.group))],
+    [
+      "General",
+      "Koko monitor frames",
+      "Commodore 1084S",
+      "Koko handheld overlays",
+    ],
+  );
+  for (const id of [
+    "monitor-dark-curved",
+    "monitor-wide-straight",
+    "monitor-shiny-curved",
+    "monitor-backimage-straight",
+    "monitor-ambilight-curved",
+    "1084s-curved",
+    "1084s-straight",
+    "1084s-night",
+    "1084s-wide",
+    "1084s-night-wide",
+    "gamegear",
+    "gamegear-night",
+    "gba",
+    "gba-night",
+    "gbc",
+    "gbc-tall",
+    "gbc-ips",
+    "gbc-tall-ips",
+    "gbm",
+    "gbm-tall",
+    "gbp",
+    "gbp-tall",
+    "lynx",
+    "lynx-night",
+    "psp-small",
+    "psp-small-yflip",
+    "psp-big",
+    "psp-big-yflip",
+  ]) {
+    assert.ok(catalog.byId[id], `missing Koko bezel style ${id}`);
+  }
+  assert.equal(catalog.byId["monitor-dark-curved"].backgroundImageEnabled, false);
+  assert.equal(catalog.byId["monitor-dark-curved"].reflectionStrength, 0.33);
+  assert.equal(catalog.byId["monitor-dark-curved"].reflectionSharpness, -0.5);
+  assert.equal(catalog.byId["monitor-dark-curved"].reflectionContrast, 0.85);
+  assert.equal(catalog.byId["monitor-dark-curved"].diffusionStrength, 0.17);
+  assert.equal(catalog.byId["monitor-dark-curved"].specularStrength, 0.35);
+  assert.equal(catalog.byId["monitor-dark-curved"].roughness, 2);
+  assert.equal(catalog.byId["monitor-wide-straight"].backgroundImageEnabled, false);
+  assert.equal(catalog.byId["monitor-shiny-curved"].backgroundImageEnabled, true);
+  assert.equal(catalog.byId["monitor-backimage-straight"].backgroundImageEnabled, true);
+  assert.equal(catalog.byId["monitor-ambilight-curved"].asset, "background1084");
+  assert.equal(catalog.byId["monitor-ambilight-curved"].mode, "photo");
+  for (const asset of Object.values(catalog.assets)) {
+    assert.ok((await text(asset)).length > 0, `${asset} should not be empty`);
+  }
 });
 
 test("Cg pipelines bind split-stage uniforms and numbered alias samplers", async () => {

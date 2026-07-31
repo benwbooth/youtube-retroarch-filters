@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "RetroTube Shaders",
-  "version": "0.3.8",
+  "version": "0.3.17",
   "description": "Apply real RetroArch GLSL, Slang, and Cg shader presets to YouTube videos.",
   "permissions": ["storage", "activeTab"],
   "background": {
@@ -35,6 +35,7 @@
         "shared/slang-presets.generated.js",
         "shared/cg-presets.generated.js",
         "shared/presets.js",
+        "shared/koko-bezel-styles.js",
         "content/shaders.js",
         "content/retroarch.js",
         "content/content.js"

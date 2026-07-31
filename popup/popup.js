@@ -1,4 +1,6 @@
 const CATALOG = globalThis.RetroTubePresetCatalog;
+const KOKO = globalThis.RetroTubeKokoBezelStyles;
+const SOURCE_VERSION = "0.3.17";
 const DEFAULT_SETTINGS = Object.freeze({
   enabled: true,
   preset: "crt-geom",
@@ -11,6 +13,8 @@ const DEFAULT_SETTINGS = Object.freeze({
   audioTimingMs: 0,
   aspectRatio: "source",
   apertureWarp: 0,
+  bezelStyle: "off",
+  bezelAutoCrop: true,
   shaderParameters: {},
 });
 const ACTIVE_TOOLBAR_ICONS = Object.freeze({
@@ -48,6 +52,8 @@ const controls = {
   aspectRatio: document.querySelector("#aspect-ratio"),
   apertureWarp: document.querySelector("#aperture-warp"),
   apertureWarpValue: document.querySelector("#aperture-warp-value"),
+  bezelStyle: document.querySelector("#bezel-style"),
+  bezelAutoCrop: document.querySelector("#bezel-auto-crop"),
   builtinControls: document.querySelector("#builtin-controls"),
   retroArchControls: document.querySelector("#retroarch-controls"),
   shaderParameters: document.querySelector("#shader-parameters"),
@@ -55,6 +61,26 @@ const controls = {
   reset: document.querySelector("#reset"),
   status: document.querySelector("#status"),
 };
+
+function populateBezelStyles() {
+  const groups = new Map();
+  for (const style of KOKO.styles) {
+    if (style.id === "off") {
+      controls.bezelStyle.append(new Option(style.label, style.id));
+      continue;
+    }
+    let group = groups.get(style.group);
+    if (!group) {
+      group = document.createElement("optgroup");
+      group.label = style.group;
+      groups.set(style.group, group);
+      controls.bezelStyle.append(group);
+    }
+    group.append(new Option(style.label, style.id));
+  }
+}
+
+populateBezelStyles();
 
 let shaderParameterValues = {};
 let saveTimer;
@@ -65,7 +91,8 @@ let recentPresetIds = [];
 let favoritePresetIds = [];
 let currentPresetQuery = "";
 
-controls.version.textContent = `v${chrome.runtime.getManifest().version}`;
+const loadedManifest = chrome.runtime.getManifest();
+controls.version.textContent = `v${loadedManifest.version}`;
 
 const FORMAT_LABELS = Object.freeze({ glslp: "GLSLP", slangp: "Slang", cgp: "Cg" });
 const FORMAT_PRIORITY = Object.freeze({ slangp: 0, glslp: 1, cgp: 2 });
@@ -353,6 +380,8 @@ function readControls() {
     audioTimingMs: Number(controls.audioTiming.value),
     aspectRatio: controls.aspectRatio.value,
     apertureWarp: Number(controls.apertureWarp.value),
+    bezelStyle: controls.bezelStyle.value,
+    bezelAutoCrop: controls.bezelAutoCrop.checked,
     shaderParameters: { ...shaderParameterValues },
   };
 }
@@ -373,6 +402,9 @@ function writeControls(settings) {
   controls.audioTiming.value = String(settings.audioTimingMs);
   controls.aspectRatio.value = settings.aspectRatio;
   controls.apertureWarp.value = String(settings.apertureWarp);
+  controls.bezelStyle.value = settings.bezelStyle
+    || (settings.tvBezel ? "1084s-curved" : "off");
+  controls.bezelAutoCrop.checked = settings.bezelAutoCrop;
   shaderParameterValues = { ...(settings.shaderParameters || {}) };
   updateOutputs();
   updateMode();
@@ -552,6 +584,10 @@ async function updateToolbarState(enabled) {
 }
 
 async function load() {
+  if (loadedManifest.version !== SOURCE_VERSION) {
+    chrome.runtime.reload();
+    return;
+  }
   populatePresetState();
   renderPresetOptions();
   const [stored, storedLocal] = await Promise.all([
@@ -571,6 +607,12 @@ async function load() {
       .slice(0, MAX_FAVORITE_PRESETS)
     : [];
   const settings = { ...DEFAULT_SETTINGS, ...stored.settings };
+  if (
+    !Object.hasOwn(stored.settings || {}, "bezelStyle")
+    && stored.settings?.tvBezel
+  ) {
+    settings.bezelStyle = "1084s-curved";
+  }
   writeControls(settings);
 
   const tab = await getActiveTab();
@@ -671,6 +713,8 @@ controls.apertureWarp.addEventListener("input", () => {
   updateOutputs();
   scheduleSave();
 });
+controls.bezelStyle.addEventListener("change", scheduleSave);
+controls.bezelAutoCrop.addEventListener("change", scheduleSave);
 controls.intensity.addEventListener("input", () => {
   updateOutputs();
   scheduleSave();

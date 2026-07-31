@@ -9,6 +9,7 @@
   const SHADERS = globalThis.RetroTubeShaders;
   const CATALOG = globalThis.RetroTubePresetCatalog;
   const RETROARCH = globalThis.RetroTubeRetroArch;
+  const KOKO = globalThis.RetroTubeKokoBezelStyles;
   const INPUT_HEIGHTS = new Set([0, 224, 240, 480]);
   const OUTPUT_HEIGHTS = new Set([0, 720, 1080]);
   const ASPECT_RATIOS = Object.freeze({
@@ -28,6 +29,17 @@
   const MAX_AUDIO_TIMING_MS = 2000;
   const VIDEO_DELAY_MEMORY_BYTES = 128 * 1024 * 1024;
   const VIDEO_DELAY_ASSUMED_FPS = 60;
+  const BEZEL_CROP_SAMPLE_WIDTH = 160;
+  const BEZEL_CROP_SAMPLE_INTERVAL_MS = 500;
+  const BEZEL_CROP_COLOR_TOLERANCE = 20;
+  const BEZEL_CROP_MAX_MARGIN = 0.24;
+  const KOKO_BEZEL_ASSETS = KOKO.assets;
+  const KOKO_BEZEL_STYLES = KOKO.byId;
+  const KOKO_STYLE_MODES = Object.freeze({
+    photo: 0,
+    generated: 1,
+    overlay: 2,
+  });
   const programCaches = new WeakMap();
   const DEFAULT_SETTINGS = Object.freeze({
     enabled: true,
@@ -41,6 +53,8 @@
     audioTimingMs: 0,
     aspectRatio: "source",
     apertureWarp: 0,
+    bezelStyle: "off",
+    bezelAutoCrop: true,
     shaderParameters: {},
   });
 
@@ -93,6 +107,16 @@
       apertureWarp: Number.isFinite(apertureWarp)
         ? clamp(apertureWarp, 0, 100)
         : DEFAULT_SETTINGS.apertureWarp,
+      bezelStyle: Object.hasOwn(KOKO_BEZEL_STYLES, input.bezelStyle)
+        ? input.bezelStyle
+        : (
+            input.tvBezel === true || Number(input.tvBezel) > 0
+              ? "1084s-curved"
+              : DEFAULT_SETTINGS.bezelStyle
+          ),
+      bezelAutoCrop: typeof input.bezelAutoCrop === "boolean"
+        ? input.bezelAutoCrop
+        : DEFAULT_SETTINGS.bezelAutoCrop,
       shaderParameters,
     };
   }
@@ -994,6 +1018,32 @@
       this.presentationProgram = null;
       this.presentationLocations = null;
       this.presentationTarget = null;
+      this.kokoLowFrequencyProgram = null;
+      this.kokoLowFrequencyLocations = null;
+      this.kokoBezelProgram = null;
+      this.kokoBezelLocations = null;
+      this.kokoReflectionPreProgram = null;
+      this.kokoReflectionPreLocations = null;
+      this.kokoReflectionBlurProgram = null;
+      this.kokoReflectionBlurLocations = null;
+      this.kokoAmbientProgram = null;
+      this.kokoAmbientLocations = null;
+      this.kokoBezelTextures = null;
+      this.kokoBezelLoadPromise = null;
+      this.kokoLowFrequencyTarget = null;
+      this.kokoReflectionPreTarget = null;
+      this.kokoReflectionTarget = null;
+      this.kokoAmbientTargets = [null, null];
+      this.kokoAmbientIndex = 0;
+      this.bezelCropCanvas = document.createElement("canvas");
+      this.bezelCropContext = this.bezelCropCanvas.getContext("2d", {
+        alpha: false,
+        willReadFrequently: true,
+      });
+      this.bezelCrop = { left: 0, top: 0, right: 0, bottom: 0 };
+      this.bezelCropInitialized = false;
+      this.bezelCropLastSample = -Infinity;
+      this.bezelCropUnavailable = false;
       this.retroPipeline = null;
       this.retroDefinition = null;
       this.pipelineLoadToken = 0;
@@ -1189,6 +1239,304 @@
         outputSize: gl.getUniformLocation(this.presentationProgram, "u_output_size"),
         warp: gl.getUniformLocation(this.presentationProgram, "u_aperture_warp"),
       };
+      this.kokoLowFrequencyProgram = createProgram(
+        gl,
+        isWebGL2 ? SHADERS.VERTEX_SOURCE_WEBGL2 : SHADERS.VERTEX_SOURCE,
+        isWebGL2
+          ? SHADERS.KOKO_LOW_FREQUENCY_FRAGMENT_SOURCE_WEBGL2
+          : SHADERS.KOKO_LOW_FREQUENCY_FRAGMENT_SOURCE,
+        "Koko-AIO low-frequency light source",
+      );
+      this.kokoLowFrequencyLocations = {
+        position: gl.getAttribLocation(this.kokoLowFrequencyProgram, "a_position"),
+        frame: gl.getUniformLocation(this.kokoLowFrequencyProgram, "u_frame"),
+        inputSize: gl.getUniformLocation(
+          this.kokoLowFrequencyProgram,
+          "u_input_size",
+        ),
+        contentCrop: gl.getUniformLocation(
+          this.kokoLowFrequencyProgram,
+          "u_content_crop",
+        ),
+      };
+      this.kokoReflectionPreProgram = createProgram(
+        gl,
+        isWebGL2 ? SHADERS.VERTEX_SOURCE_WEBGL2 : SHADERS.VERTEX_SOURCE,
+        isWebGL2
+          ? SHADERS.KOKO_REFLECTION_PRE_FRAGMENT_SOURCE_WEBGL2
+          : SHADERS.KOKO_REFLECTION_PRE_FRAGMENT_SOURCE,
+        "Koko-AIO reflection pre-blur",
+      );
+      this.kokoReflectionPreLocations = {
+        position: gl.getAttribLocation(this.kokoReflectionPreProgram, "a_position"),
+        frame: gl.getUniformLocation(this.kokoReflectionPreProgram, "u_frame"),
+        outputSize: gl.getUniformLocation(
+          this.kokoReflectionPreProgram,
+          "u_output_size",
+        ),
+        contentCrop: gl.getUniformLocation(
+          this.kokoReflectionPreProgram,
+          "u_content_crop",
+        ),
+        reflectionSharpness: gl.getUniformLocation(
+          this.kokoReflectionPreProgram,
+          "u_reflection_sharpness",
+        ),
+      };
+      this.kokoReflectionBlurProgram = createProgram(
+        gl,
+        isWebGL2 ? SHADERS.VERTEX_SOURCE_WEBGL2 : SHADERS.VERTEX_SOURCE,
+        isWebGL2
+          ? SHADERS.KOKO_REFLECTION_BLUR_FRAGMENT_SOURCE_WEBGL2
+          : SHADERS.KOKO_REFLECTION_BLUR_FRAGMENT_SOURCE,
+        "Koko-AIO reflection blur",
+      );
+      this.kokoReflectionBlurLocations = {
+        position: gl.getAttribLocation(this.kokoReflectionBlurProgram, "a_position"),
+        preblur: gl.getUniformLocation(
+          this.kokoReflectionBlurProgram,
+          "u_preblur",
+        ),
+        lowFrequency: gl.getUniformLocation(
+          this.kokoReflectionBlurProgram,
+          "u_low_frequency",
+        ),
+        sideshade: gl.getUniformLocation(
+          this.kokoReflectionBlurProgram,
+          "u_sideshade",
+        ),
+        outputSize: gl.getUniformLocation(
+          this.kokoReflectionBlurProgram,
+          "u_output_size",
+        ),
+        reflectionStrength: gl.getUniformLocation(
+          this.kokoReflectionBlurProgram,
+          "u_reflection_strength",
+        ),
+        diffusionStrength: gl.getUniformLocation(
+          this.kokoReflectionBlurProgram,
+          "u_diffusion_strength",
+        ),
+        cornerDark: gl.getUniformLocation(
+          this.kokoReflectionBlurProgram,
+          "u_corner_dark",
+        ),
+        reflectionContrast: gl.getUniformLocation(
+          this.kokoReflectionBlurProgram,
+          "u_reflection_contrast",
+        ),
+        reflectionNoFadeout: gl.getUniformLocation(
+          this.kokoReflectionBlurProgram,
+          "u_reflection_no_fadeout",
+        ),
+      };
+      this.kokoAmbientProgram = createProgram(
+        gl,
+        isWebGL2 ? SHADERS.VERTEX_SOURCE_WEBGL2 : SHADERS.VERTEX_SOURCE,
+        isWebGL2
+          ? SHADERS.KOKO_AMBIENT_FRAGMENT_SOURCE_WEBGL2
+          : SHADERS.KOKO_AMBIENT_FRAGMENT_SOURCE,
+        "Koko-AIO temporal ambient light",
+      );
+      this.kokoAmbientLocations = {
+        position: gl.getAttribLocation(this.kokoAmbientProgram, "a_position"),
+        lowFrequency: gl.getUniformLocation(
+          this.kokoAmbientProgram,
+          "u_low_frequency",
+        ),
+        previous: gl.getUniformLocation(
+          this.kokoAmbientProgram,
+          "u_previous_ambient",
+        ),
+        outputSize: gl.getUniformLocation(
+          this.kokoAmbientProgram,
+          "u_output_size",
+        ),
+        frameAspect: gl.getUniformLocation(
+          this.kokoAmbientProgram,
+          "u_frame_aspect",
+        ),
+        styleMode: gl.getUniformLocation(
+          this.kokoAmbientProgram,
+          "u_style_mode",
+        ),
+        backgroundZoom: gl.getUniformLocation(
+          this.kokoAmbientProgram,
+          "u_background_zoom",
+        ),
+        backgroundOffset: gl.getUniformLocation(
+          this.kokoAmbientProgram,
+          "u_background_offset",
+        ),
+        screenMin: gl.getUniformLocation(
+          this.kokoAmbientProgram,
+          "u_screen_min",
+        ),
+        screenMax: gl.getUniformLocation(
+          this.kokoAmbientProgram,
+          "u_screen_max",
+        ),
+        contentAspect: gl.getUniformLocation(
+          this.kokoAmbientProgram,
+          "u_content_aspect",
+        ),
+        contentZoom: gl.getUniformLocation(
+          this.kokoAmbientProgram,
+          "u_content_zoom",
+        ),
+        contentOffset: gl.getUniformLocation(
+          this.kokoAmbientProgram,
+          "u_content_offset",
+        ),
+        ambientEnabled: gl.getUniformLocation(
+          this.kokoAmbientProgram,
+          "u_ambient_enabled",
+        ),
+        ambientSteps: gl.getUniformLocation(
+          this.kokoAmbientProgram,
+          "u_ambient_steps",
+        ),
+        ambientFalloff: gl.getUniformLocation(
+          this.kokoAmbientProgram,
+          "u_ambient_falloff",
+        ),
+        ambientPower: gl.getUniformLocation(
+          this.kokoAmbientProgram,
+          "u_ambient_power",
+        ),
+        ambientGamma: gl.getUniformLocation(
+          this.kokoAmbientProgram,
+          "u_ambient_gamma",
+        ),
+        ambientStretch: gl.getUniformLocation(
+          this.kokoAmbientProgram,
+          "u_ambient_stretch",
+        ),
+        ambientLedOffset: gl.getUniformLocation(
+          this.kokoAmbientProgram,
+          "u_ambient_led_offset",
+        ),
+      };
+      this.kokoBezelProgram = createProgram(
+        gl,
+        isWebGL2 ? SHADERS.VERTEX_SOURCE_WEBGL2 : SHADERS.VERTEX_SOURCE,
+        isWebGL2
+          ? SHADERS.KOKO_BEZEL_FRAGMENT_SOURCE_WEBGL2
+          : SHADERS.KOKO_BEZEL_FRAGMENT_SOURCE,
+        "Koko-AIO bezel compositor",
+      );
+      this.kokoBezelLocations = {
+        position: gl.getAttribLocation(this.kokoBezelProgram, "a_position"),
+        frame: gl.getUniformLocation(this.kokoBezelProgram, "u_frame"),
+        background: gl.getUniformLocation(
+          this.kokoBezelProgram,
+          "u_koko_background",
+        ),
+        monitor: gl.getUniformLocation(
+          this.kokoBezelProgram,
+          "u_koko_monitor",
+        ),
+        reflection: gl.getUniformLocation(
+          this.kokoBezelProgram,
+          "u_koko_reflection",
+        ),
+        ambient: gl.getUniformLocation(
+          this.kokoBezelProgram,
+          "u_koko_ambient",
+        ),
+        outputSize: gl.getUniformLocation(
+          this.kokoBezelProgram,
+          "u_output_size",
+        ),
+        frameAspect: gl.getUniformLocation(
+          this.kokoBezelProgram,
+          "u_frame_aspect",
+        ),
+        apertureWarp: gl.getUniformLocation(
+          this.kokoBezelProgram,
+          "u_aperture_warp",
+        ),
+        styleMode: gl.getUniformLocation(
+          this.kokoBezelProgram,
+          "u_style_mode",
+        ),
+        backgroundZoom: gl.getUniformLocation(
+          this.kokoBezelProgram,
+          "u_background_zoom",
+        ),
+        backgroundAspect: gl.getUniformLocation(
+          this.kokoBezelProgram,
+          "u_background_aspect",
+        ),
+        backgroundOffset: gl.getUniformLocation(
+          this.kokoBezelProgram,
+          "u_background_offset",
+        ),
+        backgroundImageEnabled: gl.getUniformLocation(
+          this.kokoBezelProgram,
+          "u_background_image_enabled",
+        ),
+        flipY: gl.getUniformLocation(
+          this.kokoBezelProgram,
+          "u_flip_y",
+        ),
+        screenMin: gl.getUniformLocation(
+          this.kokoBezelProgram,
+          "u_screen_min",
+        ),
+        screenMax: gl.getUniformLocation(
+          this.kokoBezelProgram,
+          "u_screen_max",
+        ),
+        contentAspect: gl.getUniformLocation(
+          this.kokoBezelProgram,
+          "u_content_aspect",
+        ),
+        contentZoom: gl.getUniformLocation(
+          this.kokoBezelProgram,
+          "u_content_zoom",
+        ),
+        contentOffset: gl.getUniformLocation(
+          this.kokoBezelProgram,
+          "u_content_offset",
+        ),
+        nightStrength: gl.getUniformLocation(
+          this.kokoBezelProgram,
+          "u_night_strength",
+        ),
+        ambientOverBezel: gl.getUniformLocation(
+          this.kokoBezelProgram,
+          "u_ambient_over_bezel",
+        ),
+        ambientOverBezelSize: gl.getUniformLocation(
+          this.kokoBezelProgram,
+          "u_ambient_over_bezel_size",
+        ),
+        ambientAddOnBlack: gl.getUniformLocation(
+          this.kokoBezelProgram,
+          "u_ambient_add_on_black",
+        ),
+        specularStrength: gl.getUniformLocation(
+          this.kokoBezelProgram,
+          "u_specular_strength",
+        ),
+        roughness: gl.getUniformLocation(
+          this.kokoBezelProgram,
+          "u_roughness",
+        ),
+        bezelColor: gl.getUniformLocation(
+          this.kokoBezelProgram,
+          "u_bezel_color",
+        ),
+        bezelContrast: gl.getUniformLocation(
+          this.kokoBezelProgram,
+          "u_bezel_contrast",
+        ),
+        contentCrop: gl.getUniformLocation(
+          this.kokoBezelProgram,
+          "u_content_crop",
+        ),
+      };
 
       this.sourceTexture = gl.createTexture();
       gl.bindTexture(gl.TEXTURE_2D, this.sourceTexture);
@@ -1204,6 +1552,70 @@
         event.preventDefault();
         this.fail("The WebGL context was lost; reload the tab");
       });
+    }
+
+    async loadKokoBezelTexture(path) {
+      const gl = this.gl;
+      const response = await fetch(chrome.runtime.getURL(path));
+      if (!response.ok) {
+        throw new Error(`${path}: HTTP ${response.status}`);
+      }
+      const bitmap = await createImageBitmap(await response.blob(), {
+        colorSpaceConversion: "none",
+        imageOrientation: "none",
+        premultiplyAlpha: "none",
+      });
+      if (this.gl !== gl) {
+        bitmap.close();
+        throw new Error("WebGL context changed while loading Koko-AIO assets");
+      }
+
+      const texture = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+      gl.texImage2D(
+        gl.TEXTURE_2D,
+        0,
+        gl.RGBA,
+        gl.RGBA,
+        gl.UNSIGNED_BYTE,
+        bitmap,
+      );
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+      const resource = {
+        texture,
+        width: bitmap.width,
+        height: bitmap.height,
+      };
+      bitmap.close();
+      return resource;
+    }
+
+    async ensureKokoBezelTextures() {
+      if (this.kokoBezelTextures) {
+        return this.kokoBezelTextures;
+      }
+      if (!this.kokoBezelLoadPromise) {
+        const assets = Object.entries(KOKO_BEZEL_ASSETS);
+        this.kokoBezelLoadPromise = Promise.all(
+          assets.map(([, path]) => this.loadKokoBezelTexture(path)),
+        ).then((resources) => {
+          this.kokoBezelTextures = Object.fromEntries(
+            assets.map(([name], index) => [name, resources[index]]),
+          );
+          return this.kokoBezelTextures;
+        }).catch((error) => {
+          this.kokoBezelLoadPromise = null;
+          throw error;
+        });
+      }
+      return this.kokoBezelLoadPromise;
     }
 
     setAudioDelay(seconds) {
@@ -1390,6 +1802,8 @@
 
     async apply(settings) {
       const previousAudioTimingMs = this.settings.audioTimingMs;
+      const previousBezelStyle = this.settings.bezelStyle;
+      const previousBezelAutoCrop = this.settings.bezelAutoCrop;
       this.settings = normalizeSettings(settings);
       this.errorMessage = "";
       this.audioTimingError = "";
@@ -1397,6 +1811,23 @@
 
       if (this.settings.audioTimingMs !== previousAudioTimingMs) {
         this.clearVideoDelay();
+      }
+      if (this.settings.bezelStyle !== previousBezelStyle) {
+        this.kokoAmbientIndex = 0;
+        for (const target of this.kokoAmbientTargets) {
+          if (!target) continue;
+          this.gl.bindFramebuffer(this.gl.FRAMEBUFFER, target.framebuffer);
+          this.gl.viewport(0, 0, target.width, target.height);
+          this.gl.clearColor(0, 0, 0, 0);
+          this.gl.clear(this.gl.COLOR_BUFFER_BIT);
+          this.gl.clearColor(0, 0, 0, 1);
+        }
+      }
+      if (
+        this.settings.bezelStyle !== previousBezelStyle
+        || this.settings.bezelAutoCrop !== previousBezelAutoCrop
+      ) {
+        this.resetBezelCrop();
       }
 
       if (!this.settings.enabled) {
@@ -1410,6 +1841,17 @@
         this.status = "waiting";
         this.discoverVideo();
         return;
+      }
+
+      if (this.settings.bezelStyle !== "off" && !this.kokoBezelTextures) {
+        this.showOriginal("loading");
+        this.stopLoop();
+        try {
+          await this.ensureKokoBezelTextures();
+        } catch (error) {
+          this.fail(`Koko-AIO bezel failed: ${error.message}`);
+          return;
+        }
       }
 
       const retroEntry = CATALOG.getRetroArch(this.settings.preset);
@@ -1465,6 +1907,153 @@
       }
       this.sourceContext.drawImage(this.video, 0, 0, width, height);
       return { element: this.sourceCanvas, width, height };
+    }
+
+    resetBezelCrop() {
+      this.bezelCrop = { left: 0, top: 0, right: 0, bottom: 0 };
+      this.bezelCropInitialized = false;
+      this.bezelCropLastSample = -Infinity;
+      this.bezelCropUnavailable = false;
+    }
+
+    updateBezelCrop(now) {
+      if (
+        !this.settings.bezelAutoCrop
+        || this.settings.bezelStyle === "off"
+        || this.bezelCropUnavailable
+        || now - this.bezelCropLastSample < BEZEL_CROP_SAMPLE_INTERVAL_MS
+      ) {
+        return;
+      }
+      this.bezelCropLastSample = now;
+
+      const nativeWidth = this.video.videoWidth;
+      const nativeHeight = this.video.videoHeight;
+      if (!nativeWidth || !nativeHeight || !this.bezelCropContext) {
+        return;
+      }
+
+      const width = BEZEL_CROP_SAMPLE_WIDTH;
+      const height = Math.max(2, Math.round(width * nativeHeight / nativeWidth));
+      if (
+        this.bezelCropCanvas.width !== width
+        || this.bezelCropCanvas.height !== height
+      ) {
+        this.bezelCropCanvas.width = width;
+        this.bezelCropCanvas.height = height;
+      }
+
+      let pixels;
+      try {
+        this.bezelCropContext.drawImage(this.video, 0, 0, width, height);
+        pixels = this.bezelCropContext.getImageData(0, 0, width, height).data;
+      } catch {
+        // Some protected streams permit WebGL presentation but prohibit
+        // JavaScript pixel reads. Keep the complete frame in that case.
+        this.bezelCropUnavailable = true;
+        this.bezelCrop = { left: 0, top: 0, right: 0, bottom: 0 };
+        return;
+      }
+
+      const pixel = (x, y) => {
+        const offset = (y * width + x) * 4;
+        return [pixels[offset], pixels[offset + 1], pixels[offset + 2]];
+      };
+      const corners = [
+        pixel(1, 1),
+        pixel(width - 2, 1),
+        pixel(1, height - 2),
+        pixel(width - 2, height - 2),
+      ];
+      const reference = [0, 1, 2].map((channel) => (
+        corners.reduce((sum, color) => sum + color[channel], 0) / corners.length
+      ));
+      const colorDistance = (color) => Math.max(
+        Math.abs(color[0] - reference[0]),
+        Math.abs(color[1] - reference[1]),
+        Math.abs(color[2] - reference[2]),
+      );
+      if (corners.some((color) => colorDistance(color) > BEZEL_CROP_COLOR_TOLERANCE)) {
+        return;
+      }
+
+      const verticalSignal = (x) => {
+        let changed = 0;
+        for (let y = 0; y < height; y += 1) {
+          if (colorDistance(pixel(x, y)) > BEZEL_CROP_COLOR_TOLERANCE) {
+            changed += 1;
+          }
+        }
+        return changed >= Math.max(2, Math.floor(height * 0.025));
+      };
+      const horizontalSignal = (y) => {
+        let changed = 0;
+        for (let x = 0; x < width; x += 1) {
+          if (colorDistance(pixel(x, y)) > BEZEL_CROP_COLOR_TOLERANCE) {
+            changed += 1;
+          }
+        }
+        return changed >= Math.max(2, Math.floor(width * 0.025));
+      };
+      const maximumX = Math.floor(width * BEZEL_CROP_MAX_MARGIN);
+      const maximumY = Math.floor(height * BEZEL_CROP_MAX_MARGIN);
+      let left = 0;
+      let right = 0;
+      let top = 0;
+      let bottom = 0;
+      while (left < maximumX && !verticalSignal(left)) left += 1;
+      while (right < maximumX && !verticalSignal(width - 1 - right)) right += 1;
+      while (top < maximumY && !horizontalSignal(top)) top += 1;
+      while (bottom < maximumY && !horizontalSignal(height - 1 - bottom)) bottom += 1;
+
+      if (
+        left === maximumX
+        || right === maximumX
+        || top === maximumY
+        || bottom === maximumY
+      ) {
+        return;
+      }
+
+      const symmetricMargin = (first, second, size) => {
+        if (Math.abs(first - second) > Math.max(2, size * 0.035)) {
+          return 0;
+        }
+        const margin = Math.max(0, Math.min(first, second) - 1) / size;
+        return margin >= 0.015 && margin <= BEZEL_CROP_MAX_MARGIN ? margin : 0;
+      };
+      const horizontal = symmetricMargin(left, right, width);
+      const vertical = symmetricMargin(top, bottom, height);
+      const candidate = {
+        left: horizontal,
+        right: horizontal,
+        top: vertical,
+        bottom: vertical,
+      };
+      if (!this.bezelCropInitialized) {
+        this.bezelCrop = candidate;
+        this.bezelCropInitialized = true;
+        return;
+      }
+
+      for (const edge of ["left", "top", "right", "bottom"]) {
+        const current = this.bezelCrop[edge];
+        const next = candidate[edge];
+        // Reveal newly detected edge content immediately. Increase cropping
+        // gradually so scene changes cannot make the picture jump.
+        this.bezelCrop[edge] = next <= current
+          ? next
+          : current + (next - current) * 0.2;
+      }
+    }
+
+    bezelCropUniform() {
+      return [
+        this.bezelCrop.left,
+        this.bezelCrop.bottom,
+        1 - this.bezelCrop.right,
+        1 - this.bezelCrop.top,
+      ];
     }
 
     uploadSource(source) {
@@ -1559,8 +2148,272 @@
       return this.presentationTarget;
     }
 
+    ensureKokoRenderTarget(current, width, height, label) {
+      if (current?.width === width && current?.height === height) {
+        return current;
+      }
+      const gl = this.gl;
+      if (current) {
+        gl.deleteFramebuffer(current.framebuffer);
+        gl.deleteTexture(current.texture);
+      }
+      const texture = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texImage2D(
+        gl.TEXTURE_2D,
+        0,
+        gl.RGBA,
+        width,
+        height,
+        0,
+        gl.RGBA,
+        gl.UNSIGNED_BYTE,
+        null,
+      );
+      const framebuffer = gl.createFramebuffer();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
+      gl.framebufferTexture2D(
+        gl.FRAMEBUFFER,
+        gl.COLOR_ATTACHMENT0,
+        gl.TEXTURE_2D,
+        texture,
+        0,
+      );
+      if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) {
+        gl.deleteFramebuffer(framebuffer);
+        gl.deleteTexture(texture);
+        throw new Error(`Could not create ${label} render target`);
+      }
+      gl.viewport(0, 0, width, height);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.clearColor(0, 0, 0, 1);
+      return { framebuffer, texture, width, height };
+    }
+
+    ensureKokoLightingTargets(frame) {
+      const reflectionHeight = Math.min(frame.height, 480);
+      const reflectionWidth = Math.max(
+        1,
+        Math.round(reflectionHeight * frame.width / frame.height),
+      );
+      this.kokoLowFrequencyTarget = this.ensureKokoRenderTarget(
+        this.kokoLowFrequencyTarget,
+        96,
+        64,
+        "Koko low-frequency light source",
+      );
+      this.kokoReflectionPreTarget = this.ensureKokoRenderTarget(
+        this.kokoReflectionPreTarget,
+        reflectionWidth,
+        reflectionHeight,
+        "Koko reflection pre-blur",
+      );
+      this.kokoReflectionTarget = this.ensureKokoRenderTarget(
+        this.kokoReflectionTarget,
+        reflectionWidth,
+        reflectionHeight,
+        "Koko reflection blur",
+      );
+      this.kokoAmbientTargets = this.kokoAmbientTargets.map((target, index) => (
+        this.ensureKokoRenderTarget(
+          target,
+          96,
+          64,
+          `Koko ambient ${index + 1}`,
+        )
+      ));
+    }
+
+    bindKokoTexture(unit, resource, wrap = null) {
+      const gl = this.gl;
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, resource.texture);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap || gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap || gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    }
+
+    renderKokoLighting(frame, viewport, style) {
+      const gl = this.gl;
+      const textures = this.kokoBezelTextures;
+      const styleMode = KOKO_STYLE_MODES[style.mode];
+      const crop = this.bezelCropUniform();
+      this.ensureKokoLightingTargets(frame);
+
+      const lowFrequency = this.kokoLowFrequencyTarget;
+      const pre = this.kokoReflectionPreTarget;
+      const reflection = this.kokoReflectionTarget;
+      gl.bindFramebuffer(gl.FRAMEBUFFER, lowFrequency.framebuffer);
+      gl.viewport(0, 0, lowFrequency.width, lowFrequency.height);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.useProgram(this.kokoLowFrequencyProgram);
+      this.bindFullscreenGeometry(this.kokoLowFrequencyLocations.position);
+      this.bindKokoTexture(0, frame);
+      gl.uniform1i(this.kokoLowFrequencyLocations.frame, 0);
+      gl.uniform2f(
+        this.kokoLowFrequencyLocations.inputSize,
+        frame.width,
+        frame.height,
+      );
+      gl.uniform4f(this.kokoLowFrequencyLocations.contentCrop, ...crop);
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+      if (style.reflectionStrength > 0) {
+        gl.bindFramebuffer(gl.FRAMEBUFFER, pre.framebuffer);
+        gl.viewport(0, 0, pre.width, pre.height);
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.clearColor(0, 0, 0, 1);
+        gl.useProgram(this.kokoReflectionPreProgram);
+        this.bindFullscreenGeometry(this.kokoReflectionPreLocations.position);
+        this.bindKokoTexture(0, frame);
+        gl.uniform1i(this.kokoReflectionPreLocations.frame, 0);
+        gl.uniform2f(
+          this.kokoReflectionPreLocations.outputSize,
+          pre.width,
+          pre.height,
+        );
+        gl.uniform4f(this.kokoReflectionPreLocations.contentCrop, ...crop);
+        gl.uniform1f(
+          this.kokoReflectionPreLocations.reflectionSharpness,
+          style.reflectionSharpness,
+        );
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+        gl.bindFramebuffer(gl.FRAMEBUFFER, reflection.framebuffer);
+        gl.viewport(0, 0, reflection.width, reflection.height);
+        gl.clearColor(0, 0, 0, 0.5);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.clearColor(0, 0, 0, 1);
+        gl.useProgram(this.kokoReflectionBlurProgram);
+        this.bindFullscreenGeometry(this.kokoReflectionBlurLocations.position);
+        this.bindKokoTexture(0, pre);
+        gl.uniform1i(this.kokoReflectionBlurLocations.preblur, 0);
+        this.bindKokoTexture(1, lowFrequency);
+        gl.uniform1i(this.kokoReflectionBlurLocations.lowFrequency, 1);
+        this.bindKokoTexture(2, textures.sideshade);
+        gl.uniform1i(this.kokoReflectionBlurLocations.sideshade, 2);
+        gl.uniform2f(
+          this.kokoReflectionBlurLocations.outputSize,
+          reflection.width,
+          reflection.height,
+        );
+        gl.uniform1f(
+          this.kokoReflectionBlurLocations.reflectionStrength,
+          style.reflectionStrength,
+        );
+        gl.uniform1f(
+          this.kokoReflectionBlurLocations.diffusionStrength,
+          style.diffusionStrength,
+        );
+        gl.uniform1f(
+          this.kokoReflectionBlurLocations.cornerDark,
+          style.cornerDark,
+        );
+        gl.uniform1f(
+          this.kokoReflectionBlurLocations.reflectionContrast,
+          style.reflectionContrast,
+        );
+        gl.uniform1f(
+          this.kokoReflectionBlurLocations.reflectionNoFadeout,
+          style.reflectionNoFadeout,
+        );
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+      } else {
+        gl.bindFramebuffer(gl.FRAMEBUFFER, reflection.framebuffer);
+        gl.viewport(0, 0, reflection.width, reflection.height);
+        gl.clearColor(0, 0, 0, 0.5);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.clearColor(0, 0, 0, 1);
+      }
+
+      const previousAmbient = this.kokoAmbientTargets[this.kokoAmbientIndex];
+      const nextAmbientIndex = 1 - this.kokoAmbientIndex;
+      const ambient = this.kokoAmbientTargets[nextAmbientIndex];
+      gl.bindFramebuffer(gl.FRAMEBUFFER, ambient.framebuffer);
+      gl.viewport(0, 0, ambient.width, ambient.height);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.clearColor(0, 0, 0, 1);
+      gl.useProgram(this.kokoAmbientProgram);
+      this.bindFullscreenGeometry(this.kokoAmbientLocations.position);
+      this.bindKokoTexture(0, lowFrequency);
+      gl.uniform1i(this.kokoAmbientLocations.lowFrequency, 0);
+      this.bindKokoTexture(1, previousAmbient);
+      gl.uniform1i(this.kokoAmbientLocations.previous, 1);
+      gl.uniform2f(
+        this.kokoAmbientLocations.outputSize,
+        viewport.width,
+        viewport.height,
+      );
+      gl.uniform1f(
+        this.kokoAmbientLocations.frameAspect,
+        frame.width / frame.height,
+      );
+      gl.uniform1f(this.kokoAmbientLocations.styleMode, styleMode);
+      gl.uniform1f(
+        this.kokoAmbientLocations.backgroundZoom,
+        style.backgroundZoom,
+      );
+      gl.uniform2f(
+        this.kokoAmbientLocations.backgroundOffset,
+        style.backgroundOffset[0],
+        style.backgroundOffset[1],
+      );
+      gl.uniform2f(
+        this.kokoAmbientLocations.screenMin,
+        style.screenMin[0],
+        style.screenMin[1],
+      );
+      gl.uniform2f(
+        this.kokoAmbientLocations.screenMax,
+        style.screenMax[0],
+        style.screenMax[1],
+      );
+      gl.uniform1f(
+        this.kokoAmbientLocations.contentAspect,
+        style.contentAspect,
+      );
+      gl.uniform1f(
+        this.kokoAmbientLocations.contentZoom,
+        style.contentZoom,
+      );
+      gl.uniform2f(
+        this.kokoAmbientLocations.contentOffset,
+        style.contentOffset[0],
+        style.contentOffset[1],
+      );
+      gl.uniform1f(
+        this.kokoAmbientLocations.ambientEnabled,
+        style.ambientEnabled ? 1 : 0,
+      );
+      gl.uniform1f(this.kokoAmbientLocations.ambientSteps, style.ambientSteps);
+      gl.uniform1f(this.kokoAmbientLocations.ambientFalloff, style.ambientFalloff);
+      gl.uniform1f(this.kokoAmbientLocations.ambientPower, style.ambientPower);
+      gl.uniform1f(this.kokoAmbientLocations.ambientGamma, style.ambientGamma);
+      gl.uniform1f(
+        this.kokoAmbientLocations.ambientStretch,
+        style.ambientStretch,
+      );
+      gl.uniform1f(
+        this.kokoAmbientLocations.ambientLedOffset,
+        style.ambientLedOffset,
+      );
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+      this.kokoAmbientIndex = nextAmbientIndex;
+
+      return { reflection, ambient };
+    }
+
     renderBuiltin(source, viewport, now, framebuffer = null) {
       const gl = this.gl;
+      gl.disable(gl.DEPTH_TEST);
       gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.viewport(viewport.left, viewport.bottom, viewport.width, viewport.height);
@@ -1580,6 +2433,7 @@
 
     renderPresentation(frame, viewport) {
       const gl = this.gl;
+      gl.disable(gl.DEPTH_TEST);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.viewport(0, 0, this.canvas.width, this.canvas.height);
       gl.clear(gl.COLOR_BUFFER_BIT);
@@ -1602,6 +2456,144 @@
         this.presentationLocations.warp,
         this.settings.apertureWarp * 0.0018,
       );
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+    }
+
+    renderKokoBezelPresentation(frame, viewport) {
+      const gl = this.gl;
+      const textures = this.kokoBezelTextures;
+      if (!textures) {
+        throw new Error("Koko-AIO bezel assets are not loaded");
+      }
+      const style = KOKO_BEZEL_STYLES[this.settings.bezelStyle];
+      if (!style) {
+        throw new Error(`Unknown Koko-AIO bezel style ${this.settings.bezelStyle}`);
+      }
+      const styleMode = KOKO_STYLE_MODES[style.mode];
+      const lighting = this.renderKokoLighting(frame, viewport, style);
+      const crop = this.bezelCropUniform();
+
+      gl.disable(gl.DEPTH_TEST);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.viewport(0, 0, this.canvas.width, this.canvas.height);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.viewport(viewport.left, viewport.bottom, viewport.width, viewport.height);
+      gl.useProgram(this.kokoBezelProgram);
+      this.bindFullscreenGeometry(this.kokoBezelLocations.position);
+
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, frame.texture);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.uniform1i(this.kokoBezelLocations.frame, 0);
+
+      this.bindKokoTexture(1, textures[style.asset]);
+      gl.uniform1i(this.kokoBezelLocations.background, 1);
+
+      this.bindKokoTexture(2, textures[style.monitor]);
+      gl.uniform1i(this.kokoBezelLocations.monitor, 2);
+
+      this.bindKokoTexture(3, lighting.reflection);
+      gl.uniform1i(this.kokoBezelLocations.reflection, 3);
+
+      this.bindKokoTexture(4, lighting.ambient);
+      gl.uniform1i(this.kokoBezelLocations.ambient, 4);
+
+      gl.uniform2f(
+        this.kokoBezelLocations.outputSize,
+        viewport.width,
+        viewport.height,
+      );
+      gl.uniform1f(
+        this.kokoBezelLocations.frameAspect,
+        frame.width / frame.height,
+      );
+      gl.uniform1f(
+        this.kokoBezelLocations.apertureWarp,
+        this.settings.apertureWarp * 0.0018,
+      );
+      gl.uniform1f(this.kokoBezelLocations.styleMode, styleMode);
+      gl.uniform1f(
+        this.kokoBezelLocations.backgroundZoom,
+        style.backgroundZoom,
+      );
+      gl.uniform1f(
+        this.kokoBezelLocations.backgroundAspect,
+        textures[style.asset].width / textures[style.asset].height,
+      );
+      gl.uniform2f(
+        this.kokoBezelLocations.backgroundOffset,
+        style.backgroundOffset[0],
+        style.backgroundOffset[1],
+      );
+      gl.uniform1f(
+        this.kokoBezelLocations.backgroundImageEnabled,
+        style.backgroundImageEnabled ? 1 : 0,
+      );
+      gl.uniform1f(
+        this.kokoBezelLocations.flipY,
+        style.flipY ? 1 : 0,
+      );
+      gl.uniform2f(
+        this.kokoBezelLocations.screenMin,
+        style.screenMin[0],
+        style.screenMin[1],
+      );
+      gl.uniform2f(
+        this.kokoBezelLocations.screenMax,
+        style.screenMax[0],
+        style.screenMax[1],
+      );
+      gl.uniform1f(
+        this.kokoBezelLocations.contentAspect,
+        style.contentAspect,
+      );
+      gl.uniform1f(
+        this.kokoBezelLocations.contentZoom,
+        style.contentZoom,
+      );
+      gl.uniform2f(
+        this.kokoBezelLocations.contentOffset,
+        style.contentOffset[0],
+        style.contentOffset[1],
+      );
+      gl.uniform1f(
+        this.kokoBezelLocations.nightStrength,
+        style.nightStrength,
+      );
+      gl.uniform1f(
+        this.kokoBezelLocations.ambientOverBezel,
+        style.ambientOverBezel,
+      );
+      gl.uniform1f(
+        this.kokoBezelLocations.ambientOverBezelSize,
+        style.ambientOverBezelSize,
+      );
+      gl.uniform1f(
+        this.kokoBezelLocations.ambientAddOnBlack,
+        style.ambientAddOnBlack,
+      );
+      gl.uniform1f(
+        this.kokoBezelLocations.specularStrength,
+        style.specularStrength,
+      );
+      gl.uniform1f(
+        this.kokoBezelLocations.roughness,
+        style.roughness,
+      );
+      gl.uniform3f(
+        this.kokoBezelLocations.bezelColor,
+        style.bezelColor[0],
+        style.bezelColor[1],
+        style.bezelColor[2],
+      );
+      gl.uniform1f(
+        this.kokoBezelLocations.bezelContrast,
+        style.bezelContrast,
+      );
+      gl.uniform4f(this.kokoBezelLocations.contentCrop, ...crop);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
     }
 
@@ -1688,6 +2680,9 @@
       if (!this.settings.enabled || !this.video || !this.gl || this.video.readyState < 2) {
         return;
       }
+      if (this.settings.bezelStyle !== "off" && !this.kokoBezelTextures) {
+        return;
+      }
       if (CATALOG.getRetroArch(this.settings.preset) && !this.retroPipeline) {
         return;
       }
@@ -1702,14 +2697,18 @@
       let gpuQuery = null;
       try {
         gpuQuery = this.beginGpuTimer();
+        this.updateBezelCrop(now);
         const prepared = preparedSource || this.prepareSource();
         const source = this.uploadSource(prepared);
         const viewport = this.viewport(nativeWidth, nativeHeight);
-        const warpEnabled = this.settings.apertureWarp > 0;
+        const presentationEnabled = (
+          this.settings.apertureWarp > 0
+          || this.settings.bezelStyle !== "off"
+        );
         let filteredFrame = null;
 
         if (CATALOG.isBuiltin(this.settings.preset)) {
-          if (warpEnabled) {
+          if (presentationEnabled) {
             filteredFrame = this.ensurePresentationTarget(viewport.width, viewport.height);
             this.renderBuiltin(
               source,
@@ -1731,10 +2730,12 @@
             viewport,
             frameCount: this.frameCount,
             parameterValues: this.settings.shaderParameters,
-            presentToTarget: warpEnabled,
+            presentToTarget: presentationEnabled,
           });
         }
-        if (warpEnabled) {
+        if (this.settings.bezelStyle !== "off") {
+          this.renderKokoBezelPresentation(filteredFrame, viewport);
+        } else if (this.settings.apertureWarp > 0) {
           this.renderPresentation(filteredFrame, viewport);
         }
         this.endGpuTimer(gpuQuery);
@@ -1930,6 +2931,28 @@
         this.gl?.deleteTexture(this.presentationTarget.texture);
       }
       this.presentationTarget = null;
+      for (const target of [
+        this.kokoLowFrequencyTarget,
+        this.kokoReflectionPreTarget,
+        this.kokoReflectionTarget,
+        ...this.kokoAmbientTargets,
+      ]) {
+        if (!target) continue;
+        this.gl?.deleteFramebuffer(target.framebuffer);
+        this.gl?.deleteTexture(target.texture);
+      }
+      this.kokoLowFrequencyTarget = null;
+      this.kokoReflectionPreTarget = null;
+      this.kokoReflectionTarget = null;
+      this.kokoAmbientTargets = [null, null];
+      this.kokoAmbientIndex = 0;
+      if (this.kokoBezelTextures) {
+        for (const resource of Object.values(this.kokoBezelTextures)) {
+          this.gl?.deleteTexture(resource.texture);
+        }
+      }
+      this.kokoBezelTextures = null;
+      this.kokoBezelLoadPromise = null;
       this.stopFpsCounter();
       this.canvas?.remove();
       this.fpsOverlay?.remove();
@@ -1943,6 +2966,16 @@
       this.builtinLocations = null;
       this.presentationProgram = null;
       this.presentationLocations = null;
+      this.kokoLowFrequencyProgram = null;
+      this.kokoLowFrequencyLocations = null;
+      this.kokoReflectionPreProgram = null;
+      this.kokoReflectionPreLocations = null;
+      this.kokoReflectionBlurProgram = null;
+      this.kokoReflectionBlurLocations = null;
+      this.kokoAmbientProgram = null;
+      this.kokoAmbientLocations = null;
+      this.kokoBezelProgram = null;
+      this.kokoBezelLocations = null;
     }
 
     response() {
@@ -1964,6 +2997,11 @@
           primed: this.settings.audioTimingMs < 0 ? this.videoDelayPrimed : true,
           bufferedFrames: this.videoDelayFrames.length,
           error: this.audioTimingError,
+        },
+        bezelCrop: {
+          enabled: this.settings.bezelAutoCrop,
+          unavailable: this.bezelCropUnavailable,
+          ...this.bezelCrop,
         },
         parameters,
         engine: CATALOG.isBuiltin(this.settings.preset)

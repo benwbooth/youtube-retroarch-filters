@@ -101,6 +101,18 @@
         </label>
         <p class="hint">Curves the final picture like a rounded CRT aperture. Zero leaves the preset unchanged.</p>
 
+        <label class="field" for="bezel-style">
+          <span>TV bezel style</span>
+          <select id="bezel-style"></select>
+        </label>
+        <p class="hint">Includes Koko's generated monitor frames, every 1084S variant, and all bundled handheld overlays.</p>
+
+        <label class="check-field" for="bezel-auto-crop">
+          <span>Fill bezel (crop video borders)</span>
+          <input id="bezel-auto-crop" type="checkbox">
+        </label>
+        <p class="hint">Detects centered solid-color padding in captured gameplay and expands the active picture to the glass. Turn it off to preserve the complete encoded frame.</p>
+
         <div id="builtin-controls" class="control-group">
           <label class="field" for="intensity">
             <span>Effect strength <output id="intensity-value">70%</output></span>
@@ -150,6 +162,7 @@
     <script src="../shared/slang-presets.generated.js"></script>
     <script src="../shared/cg-presets.generated.js"></script>
     <script src="../shared/presets.js"></script>
+    <script src="../shared/koko-bezel-styles.js"></script>
     <script src="popup.js"></script>
   </body>
 </html>

@@ -2,7 +2,7 @@
 
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -15,7 +15,7 @@ function option(name, fallback) {
   return index >= 0 ? argumentsList[index + 1] : fallback;
 }
 
-const chromeBinary = process.env.CHROME || "google-chrome";
+const chromeBinary = process.env.CHROME || "brave";
 const preset = option("--preset", "libretro-slang:crt/crt-royale.slangp");
 const videoUrl = option("--url", "https://www.youtube.com/watch?v=jNQXAC9IVRw");
 const timeoutMilliseconds = Number(option("--timeout-ms", "90000"));
@@ -23,6 +23,22 @@ const inputHeight = Number(option("--input-height", "240"));
 const outputHeight = Number(option("--output-height", "720"));
 const aspectRatio = option("--aspect-ratio", "4:3");
 const apertureWarp = Number(option("--aperture-warp", "0"));
+const realMedia = argumentsList.includes("--real-media");
+const seekSeconds = Number(option("--seek", "-1"));
+const fixtureImagePath = option("--fixture-image", "");
+const fixtureImageBase64 = fixtureImagePath
+  ? (await readFile(fixtureImagePath)).toString("base64")
+  : "";
+const legacyTvBezel = ["1", "true", "yes", "on"].includes(
+  option("--tv-bezel", "false").toLowerCase(),
+);
+const bezelStyle = option(
+  "--bezel-style",
+  legacyTvBezel ? "1084s-curved" : "off",
+);
+const bezelAutoCrop = !["0", "false", "no", "off"].includes(
+  option("--bezel-auto-crop", "true").toLowerCase(),
+);
 const audioTimingMs = Number(option("--audio-timing-ms", "0"));
 const expectedTimingMode = audioTimingMs < 0
   ? "video-delay"
@@ -203,15 +219,57 @@ try {
     }
     if (!video) return { injected: false, message: "No YouTube video element" };
 
+    if (${realMedia}) {
+      video.muted = true;
+      const seekSeconds = ${seekSeconds};
+      if (seekSeconds >= 0) {
+        video.currentTime = seekSeconds;
+      }
+      await video.play().catch(() => undefined);
+      while (
+        Date.now() < deadline
+        && (
+          video.readyState < 2
+          || (
+            seekSeconds >= 0
+            && Math.abs(video.currentTime - seekSeconds) > 2
+          )
+        )
+      ) {
+        await new Promise((resolve) => setTimeout(resolve, 100));
+      }
+      await new Promise((resolve) => setTimeout(resolve, 750));
+      video.pause();
+      return {
+        injected: false,
+        readyState: video.readyState,
+        currentTime: video.currentTime,
+        duration: video.duration,
+        videoWidth: video.videoWidth,
+        videoHeight: video.videoHeight,
+      };
+    }
+
     // Headless YouTube often withholds CDN media, so use a deterministic
     // capture stream while retaining YouTube's real player DOM, content-script
     // boundary, extension resources, and CSS stacking.
+    const fixtureImageBase64 = ${JSON.stringify(fixtureImageBase64)};
+    let fixtureImage = null;
+    if (fixtureImageBase64) {
+      const binary = atob(fixtureImageBase64);
+      const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+      fixtureImage = await createImageBitmap(new Blob([bytes], { type: "image/png" }));
+    }
     const canvas = document.createElement("canvas");
-    canvas.width = 320;
-    canvas.height = 180;
+    canvas.width = fixtureImage?.width || 320;
+    canvas.height = fixtureImage?.height || 180;
     const context = canvas.getContext("2d");
     let frame = 0;
     const draw = () => {
+      if (fixtureImage) {
+        context.drawImage(fixtureImage, 0, 0);
+        return;
+      }
       context.fillStyle = \`hsl(\${frame % 360} 80% 42%)\`;
       context.fillRect(0, 0, canvas.width, canvas.height);
       context.fillStyle = "#fff";
@@ -253,6 +311,8 @@ try {
       audioTimingMs: ${audioTimingMs},
       aspectRatio: ${JSON.stringify(aspectRatio)},
       apertureWarp: ${apertureWarp},
+      bezelStyle: ${JSON.stringify(bezelStyle)},
+      bezelAutoCrop: ${bezelAutoCrop},
       shaderParameters: {},
     };
     await chrome.storage.sync.set({ settings });
@@ -405,6 +465,9 @@ try {
   const report = {
     extensionId,
     preset,
+    realMedia,
+    seekSeconds,
+    fixtureImagePath,
     media,
     response: {
       status: response.status,
@@ -412,6 +475,7 @@ try {
       engine: response.engine || "",
       settings: response.settings || null,
       timing: response.timing || null,
+      bezelCrop: response.bezelCrop || null,
       parameterCount: response.parameters?.length || 0,
     },
     dom,
