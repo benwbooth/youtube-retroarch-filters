@@ -33,6 +33,9 @@
   const BEZEL_CROP_SAMPLE_INTERVAL_MS = 500;
   const BEZEL_CROP_COLOR_TOLERANCE = 20;
   const BEZEL_CROP_MAX_MARGIN = 0.24;
+  const BEZEL_CROP_SAFETY_PIXELS = 4;
+  const BEZEL_CROP_STABILITY_PIXELS = 2;
+  const BEZEL_CROP_STABLE_SAMPLES = 3;
   const KOKO_BEZEL_ASSETS = KOKO.assets;
   const KOKO_BEZEL_STYLES = KOKO.byId;
   const KOKO_STYLE_MODES = Object.freeze({
@@ -1042,6 +1045,8 @@
       });
       this.bezelCrop = { left: 0, top: 0, right: 0, bottom: 0 };
       this.bezelCropInitialized = false;
+      this.bezelCropPending = null;
+      this.bezelCropPendingSamples = 0;
       this.bezelCropLastSample = -Infinity;
       this.bezelCropUnavailable = false;
       this.retroPipeline = null;
@@ -1132,6 +1137,7 @@
       this.resizeObserver = new ResizeObserver(() => this.resize());
       this.resizeObserver.observe(video);
       this.bindVideoEvent("loadeddata", () => {
+        this.resetBezelCrop();
         if (this.videoDelayMilliseconds() === 0) {
           this.render(performance.now());
         } else {
@@ -1151,6 +1157,7 @@
       this.bindVideoEvent("resize", () => this.resize());
       this.bindVideoEvent("play", () => this.startLoop());
       this.bindVideoEvent("emptied", () => {
+        this.resetBezelCrop();
         this.stopLoop();
         this.showOriginal("waiting");
       });
@@ -1823,10 +1830,7 @@
           this.gl.clearColor(0, 0, 0, 1);
         }
       }
-      if (
-        this.settings.bezelStyle !== previousBezelStyle
-        || this.settings.bezelAutoCrop !== previousBezelAutoCrop
-      ) {
+      if (this.settings.bezelAutoCrop !== previousBezelAutoCrop) {
         this.resetBezelCrop();
       }
 
@@ -1912,14 +1916,22 @@
     resetBezelCrop() {
       this.bezelCrop = { left: 0, top: 0, right: 0, bottom: 0 };
       this.bezelCropInitialized = false;
+      this.bezelCropPending = null;
+      this.bezelCropPendingSamples = 0;
       this.bezelCropLastSample = -Infinity;
       this.bezelCropUnavailable = false;
+    }
+
+    rejectBezelCropCandidate() {
+      this.bezelCropPending = null;
+      this.bezelCropPendingSamples = 0;
     }
 
     updateBezelCrop(now) {
       if (
         !this.settings.bezelAutoCrop
         || this.settings.bezelStyle === "off"
+        || this.bezelCropInitialized
         || this.bezelCropUnavailable
         || now - this.bezelCropLastSample < BEZEL_CROP_SAMPLE_INTERVAL_MS
       ) {
@@ -1974,6 +1986,7 @@
         Math.abs(color[2] - reference[2]),
       );
       if (corners.some((color) => colorDistance(color) > BEZEL_CROP_COLOR_TOLERANCE)) {
+        this.rejectBezelCropCandidate();
         return;
       }
 
@@ -2012,6 +2025,7 @@
         || top === maximumY
         || bottom === maximumY
       ) {
+        this.rejectBezelCropCandidate();
         return;
       }
 
@@ -2019,7 +2033,10 @@
         if (Math.abs(first - second) > Math.max(2, size * 0.035)) {
           return 0;
         }
-        const margin = Math.max(0, Math.min(first, second) - 1) / size;
+        const margin = Math.max(
+          0,
+          Math.min(first, second) - BEZEL_CROP_SAFETY_PIXELS,
+        ) / size;
         return margin >= 0.015 && margin <= BEZEL_CROP_MAX_MARGIN ? margin : 0;
       };
       const horizontal = symmetricMargin(left, right, width);
@@ -2030,20 +2047,23 @@
         top: vertical,
         bottom: vertical,
       };
-      if (!this.bezelCropInitialized) {
+      const previous = this.bezelCropPending;
+      const stable = previous && ["left", "top", "right", "bottom"].every((edge) => {
+        const size = edge === "left" || edge === "right" ? width : height;
+        return Math.abs(previous[edge] - candidate[edge])
+          <= BEZEL_CROP_STABILITY_PIXELS / size;
+      });
+      if (stable) {
+        this.bezelCropPendingSamples += 1;
+      } else {
+        this.bezelCropPending = candidate;
+        this.bezelCropPendingSamples = 1;
+      }
+      if (this.bezelCropPendingSamples >= BEZEL_CROP_STABLE_SAMPLES) {
+        // Apply one stable result atomically, then lock it for this video.
+        // Continuous scene-driven crop changes look like periodic stretching.
         this.bezelCrop = candidate;
         this.bezelCropInitialized = true;
-        return;
-      }
-
-      for (const edge of ["left", "top", "right", "bottom"]) {
-        const current = this.bezelCrop[edge];
-        const next = candidate[edge];
-        // Reveal newly detected edge content immediately. Increase cropping
-        // gradually so scene changes cannot make the picture jump.
-        this.bezelCrop[edge] = next <= current
-          ? next
-          : current + (next - current) * 0.2;
       }
     }
 
@@ -3001,6 +3021,8 @@
         bezelCrop: {
           enabled: this.settings.bezelAutoCrop,
           unavailable: this.bezelCropUnavailable,
+          locked: this.bezelCropInitialized,
+          pendingSamples: this.bezelCropPendingSamples,
           ...this.bezelCrop,
         },
         parameters,

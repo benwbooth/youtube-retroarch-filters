@@ -108,10 +108,10 @@
         <p class="hint">Includes Koko's generated monitor frames, every 1084S variant, and all bundled handheld overlays.</p>
 
         <label class="check-field" for="bezel-auto-crop">
-          <span>Fill bezel (crop video borders)</span>
+          <span>Detect and crop video borders</span>
           <input id="bezel-auto-crop" type="checkbox">
         </label>
-        <p class="hint">Detects centered solid-color padding in captured gameplay and expands the active picture to the glass. Turn it off to preserve the complete encoded frame.</p>
+        <p class="hint">Enabled by default. Detects stable centered padding once per video, preserves a safety margin, then locks the crop so playback does not keep stretching. Turn it off to keep the complete frame.</p>
 
         <div id="builtin-controls" class="control-group">
           <label class="field" for="intensity">

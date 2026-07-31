@@ -1,6 +1,6 @@
 const CATALOG = globalThis.RetroTubePresetCatalog;
 const KOKO = globalThis.RetroTubeKokoBezelStyles;
-const SOURCE_VERSION = "0.3.17";
+const SOURCE_VERSION = "0.3.18";
 const DEFAULT_SETTINGS = Object.freeze({
   enabled: true,
   preset: "crt-geom",

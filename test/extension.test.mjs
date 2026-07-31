@@ -225,6 +225,12 @@ test("RetroArch performance, timing, aspect-ratio, and player-stat controls are 
   assert.match(contentScript, /renderKokoBezelPresentation\(frame, viewport\)/);
   assert.match(contentScript, /this\.settings\.apertureWarp \* 0\.0018/);
   assert.match(contentScript, /updateBezelCrop\(now\)/);
+  assert.match(contentScript, /BEZEL_CROP_SAFETY_PIXELS = 4/);
+  assert.match(contentScript, /BEZEL_CROP_STABLE_SAMPLES = 3/);
+  assert.match(contentScript, /this\.bezelCropPendingSamples >= BEZEL_CROP_STABLE_SAMPLES/);
+  assert.match(contentScript, /this\.bezelCrop = candidate;/);
+  assert.match(contentScript, /bindVideoEvent\("loadeddata", \(\) => \{\s*this\.resetBezelCrop\(\)/);
+  assert.doesNotMatch(contentScript, /current \+ \(next - current\) \* 0\.2/);
   assert.match(contentScript, /className\s*=\s*"retrotube-fps"/);
   assert.match(contentScript, /this\.updateFps\(now\)/);
   assert.match(styles, /\.retrotube-fps\s*\{/);
