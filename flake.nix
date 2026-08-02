@@ -3,7 +3,7 @@
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/8110df5ad7abf5d4c0f6fb0f8f978390e77f9685";
 
-  outputs = { self, nixpkgs }:
+  outputs = inputs@{ self, nixpkgs }:
     let
       # NVIDIA's final Cg toolkit is only distributed for x86 Linux.
       systems = [ "x86_64-linux" ];
@@ -17,6 +17,12 @@
           };
         in {
           default = pkgs.mkShell {
+            FLAKE_INPUTS = builtins.concatStringsSep ":" (
+              map (input: input.outPath) (
+                builtins.attrValues (builtins.removeAttrs inputs [ "self" ])
+              )
+            );
+
             packages = with pkgs; [
               nodejs
               glslang
