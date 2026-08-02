@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
   "name": "RetroTube Shaders",
-  "version": "0.3.18",
+  "version": "0.3.19",
   "description": "Apply real RetroArch GLSL, Slang, and Cg shader presets to YouTube videos.",
-  "permissions": ["storage", "activeTab"],
+  "permissions": ["storage", "activeTab", "scripting"],
   "background": {
     "service_worker": "background/background.js"
   },

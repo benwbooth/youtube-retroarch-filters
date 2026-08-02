@@ -24,6 +24,7 @@ const outputHeight = Number(option("--output-height", "720"));
 const aspectRatio = option("--aspect-ratio", "4:3");
 const apertureWarp = Number(option("--aperture-warp", "0"));
 const realMedia = argumentsList.includes("--real-media");
+const toggleEnable = argumentsList.includes("--toggle-enable");
 const seekSeconds = Number(option("--seek", "-1"));
 const fixtureImagePath = option("--fixture-image", "");
 const fixtureImageBase64 = fixtureImagePath
@@ -300,7 +301,7 @@ try {
 
   let response = await popup.evaluate(`(async () => {
     const settings = {
-      enabled: true,
+      enabled: ${!toggleEnable},
       preset: ${JSON.stringify(preset)},
       intensity: 70,
       pixelSize: 3,
@@ -341,6 +342,7 @@ try {
           lastResponse = status;
           if (
             status?.status === "error"
+            || (status?.status === "disabled" && !settings.enabled)
             || (
               status?.status === "active"
               && (settings.audioTimingMs >= 0 || status.timing?.primed)
@@ -362,6 +364,34 @@ try {
       matchingTabs,
     };
   })()`);
+
+  if (toggleEnable) {
+    response = await popup.evaluate(`(async () => {
+      const toggle = document.querySelector("#enabled");
+      toggle.checked = true;
+      toggle.dispatchEvent(new Event("change", { bubbles: true }));
+      const deadline = Date.now() + ${timeoutMilliseconds};
+      while (Date.now() < deadline) {
+        const tabs = await chrome.tabs.query({});
+        const currentTab = await chrome.tabs.getCurrent();
+        const tab = tabs.find((candidate) => candidate.id !== currentTab?.id);
+        if (tab?.id) {
+          try {
+            const status = await chrome.tabs.sendMessage(tab.id, {
+              type: "RETROTUBE_STATUS",
+            });
+            if (status?.status === "active" || status?.status === "error") {
+              return status;
+            }
+          } catch {
+            // The popup is still injecting or initializing the renderer.
+          }
+        }
+        await new Promise((resolve) => setTimeout(resolve, 125));
+      }
+      return { status: "timeout", message: "Enable toggle did not activate RetroTube" };
+    })()`);
+  }
 
   if (audioTimingMs >= 0) {
     await youtube.evaluate(`(async () => {
@@ -466,6 +496,7 @@ try {
     extensionId,
     preset,
     realMedia,
+    toggleEnable,
     seekSeconds,
     fixtureImagePath,
     media,

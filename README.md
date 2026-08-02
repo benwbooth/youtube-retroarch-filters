@@ -4,6 +4,8 @@ RetroTube Shaders is a Chrome/Brave extension that applies real-time WebGL effec
 
 Everything used at runtime is packaged locally in this Manifest V3 extension. It has no runtime dependencies, remote scripts, or shader downloads.
 
+Opening the toolbar popup grants temporary access to the active tab. If a YouTube tab was already open when RetroTube was installed, reloaded, or updated, enabling the extension injects the packaged renderer into that tab immediately; a page reload is not required.
+
 ## Included presets
 
 - 619 runnable GLSLP presets from `libretro/glsl-shaders`
@@ -45,7 +47,7 @@ extracted folder somewhere permanent.
    that directly contains `manifest.json`.
 8. Pin **RetroTube Shaders** from the browser's Extensions menu if you want
    its CRT icon to remain visible on the toolbar.
-9. Open or reload a YouTube video, click the RetroTube icon, enable the
+9. Open a YouTube video, click the RetroTube icon, enable the
    extension, and choose a shader.
 
 If the browser reports that it cannot find or parse the manifest, the wrong
@@ -69,15 +71,17 @@ After downloading an update:
    identity and saved settings remain stable.
 2. Open `brave://extensions` or `chrome://extensions`.
 3. Click the reload button on the **RetroTube Shaders** card.
-4. Reload any already-open YouTube tabs.
+4. Open the RetroTube popup on any already-open YouTube tab so the updated
+   renderer can start there.
 
 When updating without Git, extract the new download and replace the contents
 of the existing extension folder while keeping that folder's path unchanged.
 
 ### Troubleshooting
 
-- **The menu says to reload YouTube:** reload the current video tab after
-  reloading or updating the extension.
+- **RetroTube was updated while YouTube was open:** open the toolbar popup and
+  enable RetroTube or change a setting. The packaged renderer is injected into
+  the active tab without reloading the video.
 - **A shader is active but the picture is black:** reload RetroTube on the
   extensions page, then reload YouTube. If it persists, select a different
   preset and report the exact preset name.
@@ -131,7 +135,7 @@ Important files:
 - `assets/icons/` contains the transparent CRT/play extension icon master and browser sizes.
 - `popup/` contains the extension menu and its dynamic version badge.
 
-After changing a runtime file, click the reload button for RetroTube Shaders on the browser's extensions page, then reload the YouTube tab.
+After changing a runtime file, click the reload button for RetroTube Shaders on the browser's extensions page, then open its popup on the YouTube tab.
 
 ## RetroArch compatibility
 

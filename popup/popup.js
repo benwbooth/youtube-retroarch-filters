@@ -1,6 +1,16 @@
 const CATALOG = globalThis.RetroTubePresetCatalog;
 const KOKO = globalThis.RetroTubeKokoBezelStyles;
-const SOURCE_VERSION = "0.3.18";
+const SOURCE_VERSION = "0.3.19";
+const CONTENT_SCRIPT_FILES = Object.freeze([
+  "shared/retroarch-presets.generated.js",
+  "shared/slang-presets.generated.js",
+  "shared/cg-presets.generated.js",
+  "shared/presets.js",
+  "shared/koko-bezel-styles.js",
+  "content/shaders.js",
+  "content/retroarch.js",
+  "content/content.js",
+]);
 const DEFAULT_SETTINGS = Object.freeze({
   enabled: true,
   preset: "crt-geom",
@@ -492,6 +502,17 @@ function isYouTubeTab(tab) {
   return /^https:\/\/(?:www|m)\.youtube\.com\//.test(tab?.url || "");
 }
 
+async function injectRuntime(tabId) {
+  await chrome.scripting.insertCSS({
+    target: { tabId },
+    files: ["content/content.css"],
+  });
+  await chrome.scripting.executeScript({
+    target: { tabId },
+    files: CONTENT_SCRIPT_FILES,
+  });
+}
+
 async function sendSettings(tab, settings, recoverMissingRuntime = false) {
   try {
     return await chrome.tabs.sendMessage(tab.id, {
@@ -503,8 +524,12 @@ async function sendSettings(tab, settings, recoverMissingRuntime = false) {
       throw initialError;
     }
 
-    setStatus("Refreshing the YouTube shader runtime…", "idle");
-    await chrome.tabs.reload(tab.id);
+    setStatus("Starting RetroTube on this tab…", "idle");
+    try {
+      await injectRuntime(tab.id);
+    } catch (injectionError) {
+      throw new Error(`Could not start RetroTube on this tab: ${injectionError.message}`);
+    }
     for (let attempt = 0; attempt < 80; attempt += 1) {
       await delay(125);
       try {
@@ -513,10 +538,10 @@ async function sendSettings(tab, settings, recoverMissingRuntime = false) {
           settings,
         });
       } catch {
-        // The manifest content scripts have not reached document_idle yet.
+        // The injected renderer is still initializing.
       }
     }
-    throw new Error("The YouTube shader runtime did not reload");
+    throw new Error("The YouTube shader runtime did not start");
   }
 }
 
@@ -526,7 +551,7 @@ async function applySettings(settings) {
 
   const tab = await getActiveTab();
   if (!tab?.id) {
-    setStatus("Open or reload a YouTube video", "idle");
+    setStatus("Open a YouTube video", "idle");
     return;
   }
 
@@ -541,14 +566,14 @@ async function applySettings(settings) {
     }
   } catch (error) {
     setStatus(isYouTubeTab(tab)
-      ? (error.message || "Reload this YouTube tab")
+      ? (error.message || "Could not start RetroTube on this tab")
       : "Open a YouTube video", "error");
   }
 }
 
 function showRendererStatus(response) {
   if (!response) {
-    setStatus("Reload this YouTube tab", "error");
+    setStatus("Could not reach RetroTube on this tab", "error");
     return;
   }
 
@@ -617,7 +642,7 @@ async function load() {
 
   const tab = await getActiveTab();
   if (!tab?.id) {
-    setStatus("Open or reload a YouTube video", "idle");
+    setStatus("Open a YouTube video", "idle");
     return;
   }
 
@@ -628,7 +653,19 @@ async function load() {
       renderParameters(response?.parameters || []);
     }
   } catch {
-    setStatus(isYouTubeTab(tab) ? "Reload this YouTube tab" : "Open a YouTube video", "error");
+    if (!isYouTubeTab(tab) || !settings.enabled) {
+      setStatus(isYouTubeTab(tab) ? "RetroTube is off" : "Open a YouTube video", "idle");
+      return;
+    }
+    try {
+      const response = await sendSettings(tab, settings, true);
+      showRendererStatus(response);
+      if (CATALOG.getRetroArch(settings.preset)) {
+        renderParameters(response?.parameters || []);
+      }
+    } catch (error) {
+      setStatus(error.message || "Could not start RetroTube on this tab", "error");
+    }
   }
 }
 

@@ -17,7 +17,7 @@ async function text(path) {
 
 test("manifest is a narrowly scoped Manifest V3 extension", () => {
   assert.equal(manifest.manifest_version, 3);
-  assert.deepEqual(manifest.permissions, ["storage", "activeTab"]);
+  assert.deepEqual(manifest.permissions, ["storage", "activeTab", "scripting"]);
   assert.deepEqual(Object.keys(manifest.icons), ["16", "32", "48", "128"]);
   assert.deepEqual(manifest.action.default_icon, manifest.icons);
   assert.deepEqual(manifest.content_scripts[0].matches, [
@@ -171,8 +171,19 @@ test("popup uses one searchable preset combobox and recovers stale YouTube tabs"
   assert.match(script, /aria-activedescendant/);
   assert.match(script, /tokens\.every\(\(token\) => haystack\.includes\(token\)\)/);
   assert.match(styles, /\.preset-group\s*\{/);
-  assert.match(script, /chrome\.tabs\.reload\(tab\.id\)/);
-  assert.match(script, /Refreshing the YouTube shader runtime/);
+  assert.match(script, /function injectRuntime\(tabId\)/);
+  assert.match(script, /chrome\.scripting\.insertCSS/);
+  assert.match(script, /chrome\.scripting\.executeScript/);
+  assert.match(script, /files:\s*CONTENT_SCRIPT_FILES/);
+  assert.match(script, /Starting RetroTube on this tab/);
+  assert.match(script, /const response = await sendSettings\(tab, settings, true\)/);
+  assert.doesNotMatch(script, /chrome\.tabs\.reload\(tab\.id\)/);
+  for (const file of manifest.content_scripts[0].js) {
+    assert.ok(script.includes(`"${file}"`), `popup injection should include ${file}`);
+  }
+  for (const file of manifest.content_scripts[0].css) {
+    assert.ok(script.includes(`"${file}"`), `popup injection should include ${file}`);
+  }
   assert.match(script, /chrome\.action\.setIcon/);
   assert.match(script, /updateToolbarState\(controls\.enabled\.checked\)/);
 });
